@@ -4,29 +4,236 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free Sample Demos — Shamsul Haq</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Arial, sans-serif; background: #f4f6f8; color: #1f2937; line-height: 1.6; }
-  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 60px; }
-  h1 { font-size: 30px; margin-bottom: 8px; }
-  p.sub { color: #4b5563; margin-bottom: 28px; }
-  a.card { display: block; background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 20px 22px; margin-bottom: 14px; text-decoration: none; color: inherit; }
-  a.card:hover { border-color: #2563eb; }
-  a.card strong { font-size: 18px; color: #111827; display: block; }
-  a.card span { color: #4b5563; font-size: 15px; }
-  footer { margin-top: 32px; color: #6b7280; font-size: 14px; }
+  body { font-family: 'Inter', Arial, sans-serif; background: #eef1f6; color: #1f2937; line-height: 1.6; }
+  /* ---------- Dashboard top bar ---------- */
+  .topbar {
+    background: linear-gradient(90deg, #0b1220, #14213d 60%, #1e2a4a);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 4px 20px rgba(11, 18, 32, 0.35);
+  }
+  .topbar-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand-mark {
+    width: 40px; height: 40px; flex: 0 0 40px;
+    display: grid; place-items: center;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 18px; font-weight: 700; color: #0b1220;
+    background: linear-gradient(135deg, #e8c766, #c9a227);
+    border-radius: 11px;
+    box-shadow: 0 2px 10px rgba(201, 162, 39, 0.45);
+  }
+  .brand-name { font-weight: 700; font-size: 16px; letter-spacing: 0.01em; white-space: nowrap; }
+  .brand-sub { font-size: 12px; color: #94a3b8; white-space: nowrap; }
+  .topbar-pill {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #f5d97a; background: rgba(201, 162, 39, 0.14);
+    border: 1px solid rgba(201, 162, 39, 0.45);
+    padding: 8px 14px; border-radius: 999px; white-space: nowrap;
+  }
+  /* ---------- Dashboard shell ---------- */
+  .shell { max-width: 1080px; margin: 0 auto; padding: 28px 24px 40px; }
+  /* ---------- Hero panel ---------- */
+  header.hero {
+    background: linear-gradient(135deg, #0b1220 0%, #111c33 45%, #1e2a4a 78%, #2b3a5e 100%);
+    color: #fff;
+    border-radius: 22px;
+    text-align: center;
+    padding: 64px 28px 60px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(11, 18, 32, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  header.hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201, 162, 39, 0.22), transparent 70%);
+    pointer-events: none;
+  }
+  header.hero::after {
+    content: "";
+    position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+    width: 72px; height: 3px;
+    background: linear-gradient(90deg, transparent, #c9a227, transparent);
+    border-radius: 2px;
+  }
+  .hero-inner { position: relative; max-width: 760px; margin: 0 auto; }
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+    color: #c9a227; border: 1px solid rgba(201, 162, 39, 0.45);
+    border-radius: 999px; padding: 7px 16px; margin-bottom: 22px;
+  }
+  h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(38px, 6vw, 56px);
+    font-weight: 700; line-height: 1.12; letter-spacing: -0.01em; margin-bottom: 16px;
+  }
+  p.sub { color: #cbd5e1; font-size: 18px; line-height: 1.7; max-width: 640px; margin: 0 auto; }
+  /* ---------- Stat tiles ---------- */
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    margin: 20px 0;
+  }
+  .stat {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    border-top: 3px solid #c9a227;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .stat:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12); }
+  .stat b {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 34px; line-height: 1; color: #0b1220; display: block; margin-bottom: 6px;
+  }
+  .stat span { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #64748b; }
+  /* ---------- Demos panel ---------- */
+  .panel {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 22px;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.07);
+    overflow: hidden;
+  }
+  .panel-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 22px 28px;
+    background: linear-gradient(90deg, #f8fafc, #ffffff);
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .panel-head h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; color: #0b1220; }
+  .panel-head p { font-size: 13px; color: #64748b; }
+  .count-pill {
+    font-size: 13px; font-weight: 700; color: #0b1220;
+    background: #f3e9c8; border: 1px solid #e3cd7d;
+    padding: 6px 13px; border-radius: 999px; white-space: nowrap;
+  }
+  .cards { display: grid; gap: 16px; padding: 24px 28px 28px; }
+  a.card {
+    display: block;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 22px 24px;
+    text-decoration: none; color: inherit;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease, background 0.28s ease;
+    position: relative;
+  }
+  a.card:hover, a.card:focus-visible {
+    transform: translateY(-6px);
+    background: #fff;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
+    border-color: #c9a227;
+    outline: none;
+  }
+  .card-top { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+  .card-icon {
+    width: 46px; height: 46px; flex: 0 0 46px;
+    display: grid; place-items: center;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 21px; font-weight: 700; color: #fff;
+    background: linear-gradient(135deg, #1e2a4a, #0b1220);
+    border-radius: 12px;
+  }
+  .card-badge {
+    margin-left: auto;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: #8a6d1b; background: #fdf6d8; border: 1px solid #ecd27a;
+    padding: 5px 11px; border-radius: 999px; white-space: nowrap;
+  }
+  .card-arrow { font-size: 22px; color: #c9a227; line-height: 1; }
+  a.card strong {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 21px; font-weight: 700; color: #111827;
+    display: block; margin-bottom: 6px;
+  }
+  a.card span { color: #4b5563; font-size: 15px; display: block; }
+  /* ---------- Dashboard footer panel ---------- */
+  footer {
+    margin-top: 20px;
+    background: #0b1220; color: #cbd5e1;
+    border-radius: 16px; padding: 22px 28px;
+    font-size: 14px; text-align: center;
+    box-shadow: 0 8px 24px rgba(11, 18, 32, 0.22);
+  }
+  footer a { color: #f5d97a; font-weight: 600; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  @media (max-width: 760px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .brand-sub { display: none; }
+  }
+  @media (max-width: 600px) {
+    .shell { padding: 18px 14px 28px; }
+    header.hero { padding: 48px 20px 44px; border-radius: 18px; }
+    .panel-head, .cards { padding-left: 18px; padding-right: 18px; }
+    .card-badge { display: none; }
+    .topbar-pill { display: none; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Free Sample Demos</h1>
-  <p class="sub">Small fixes I built for free, showing the before and after for each business. Each page is labelled a demo concept — not the business's live site.</p>
-  <a class="card" href="cabinet-167/"><strong>Cabinet 167 — Dental Practice, Lyon, France</strong><span>Finished legal notice (placeholders removed) + contact form</span></a>
-  <a class="card" href="hairworx/"><strong>Hairworx — Salon, Par, Cornwall, UK</strong><span>Corrected contact section (template email link fixed) + booking enquiry form</span></a>
-  <a class="card" href="kap-zone/"><strong>Kapsalon de Kap-Zone — Salon, Harderwijk, Netherlands</strong><span>Secure HTTPS-ready version + contact form + mobile-friendly</span></a>
-  <a class="card" href="jk-dwor/"><strong>JK Dwór — Manor Hotel &amp; Restaurant, Łomazy, Poland</strong><span>Online order / booking form (replaces SMS-only ordering)</span></a>
-  <a class="card" href="frisor-jonas/"><strong>Frisør Jonas — Salon, Aarhus, Denmark</strong><span>Updated © 2026 footer + contact / booking form</span></a>
-  <footer>Built by Shamsul Haq — Flask + React Web Developer. Contact: shamsulhaq7264@gmail.com</footer>
-</main>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">SH</span>
+      <span>
+        <span class="brand-name">Shamsul Haq</span><br>
+        <span class="brand-sub">Flask + React Web Developer</span>
+      </span>
+    </div>
+    <span class="topbar-pill">Demo Dashboard</span>
+  </div>
+</div>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">Free Sample Demos</span>
+      <h1>Free Sample Demos</h1>
+      <p class="sub">Small fixes I built for free, showing the before and after for each business. Each page is labelled a demo concept — not the business's live site.</p>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="Overview">
+    <div class="stat"><b>5</b><span>Sample Demos</span></div>
+    <div class="stat"><b>5</b><span>Countries</span></div>
+    <div class="stat"><b>3</b><span>Salons</span></div>
+    <div class="stat"><b>5</b><span>With a Form</span></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>All Demos</h2>
+        <p>Open a demo to see the before and after.</p>
+      </div>
+      <span class="count-pill">5 demos</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="cabinet-167/"><div class="card-top"><span class="card-icon">C</span><span class="card-badge">Demo</span><span class="card-arrow">→</span></div><strong>Cabinet 167 — Dental Practice, Lyon, France</strong><span>Finished legal notice (placeholders removed) + contact form</span></a>
+      <a class="card" href="hairworx/"><div class="card-top"><span class="card-icon">H</span><span class="card-badge">Demo</span><span class="card-arrow">→</span></div><strong>Hairworx — Salon, Par, Cornwall, UK</strong><span>Corrected contact section (template email link fixed) + booking enquiry form</span></a>
+      <a class="card" href="kap-zone/"><div class="card-top"><span class="card-icon">K</span><span class="card-badge">Demo</span><span class="card-arrow">→</span></div><strong>Kapsalon de Kap-Zone — Salon, Harderwijk, Netherlands</strong><span>Secure HTTPS-ready version + contact form + mobile-friendly</span></a>
+      <a class="card" href="jk-dwor/"><div class="card-top"><span class="card-icon">J</span><span class="card-badge">Demo</span><span class="card-arrow">→</span></div><strong>JK Dwór — Manor Hotel &amp; Restaurant, Łomazy, Poland</strong><span>Online order / booking form (replaces SMS-only ordering)</span></a>
+      <a class="card" href="frisor-jonas/"><div class="card-top"><span class="card-icon">F</span><span class="card-badge">Demo</span><span class="card-arrow">→</span></div><strong>Frisør Jonas — Salon, Aarhus, Denmark</strong><span>Updated © 2026 footer + contact / booking form</span></a>
+    </div>
+  </section>
+
+  <footer>Built by Shamsul Haq — Flask + React Web Developer. Contact: <a href="mailto:shamsulhaq7264@gmail.com">shamsulhaq7264@gmail.com</a></footer>
+</div>
 </body>
 </html>
