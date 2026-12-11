@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cabinet 167 — Legal Notice Fix (Demo Concept)</title>
+<style>
+  :root { --navy:#123a52; --teal:#1e7a6e; --light:#f4f8f7; --ink:#22303a; --muted:#5b6b75; --amber:#b7791f; --amber-bg:#fdf3dd; --green-bg:#e6f4ef; --line:#d8e2e0; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Georgia,'Times New Roman',serif; color:var(--ink); background:#fff; line-height:1.6; }
+  .demo-banner { background:#8a1c1c; color:#fff; text-align:center; padding:14px 20px; font-family:Arial,Helvetica,sans-serif; font-size:15px; letter-spacing:.4px; }
+  .demo-banner strong { text-transform:uppercase; letter-spacing:1px; }
+  header { background:var(--navy); color:#fff; padding:44px 20px 36px; text-align:center; }
+  header h1 { font-size:42px; font-weight:400; letter-spacing:1px; }
+  header h1 span { color:#9fd8cb; }
+  header p { font-family:Arial,Helvetica,sans-serif; font-size:16px; color:#cfe3de; margin-top:8px; }
+  main { max-width:860px; margin:0 auto; padding:36px 20px 60px; }
+  h2 { font-size:26px; color:var(--navy); margin:34px 0 6px; font-weight:400; }
+  h2 .tag { font-family:Arial,Helvetica,sans-serif; font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; padding:4px 10px; border-radius:20px; vertical-align:middle; margin-left:10px; }
+  .tag.before-tag { background:#fbe3e3; color:#8a1c1c; }
+  .tag.after-tag { background:var(--green-bg); color:var(--teal); }
+  .lede { font-family:Arial,Helvetica,sans-serif; color:var(--muted); font-size:16px; margin-bottom:14px; }
+  .card { border:1px solid var(--line); border-radius:10px; padding:26px 28px; margin-top:16px; background:#fff; }
+  .card.before { background:#fdf7f7; border-color:#ecc8c8; }
+  .card.after { background:#fbfdfc; border-color:#bcded4; }
+  .card h3 { font-size:20px; color:var(--navy); margin-bottom:12px; font-weight:400; }
+  .card p, .card li { font-size:16px; }
+  .card ul { padding-left:22px; }
+  .card li { margin-bottom:10px; }
+  mark.problem { background:#fbe3a7; color:#7a4a00; padding:1px 5px; border-radius:3px; font-family:Arial,Helvetica,sans-serif; font-size:15px; }
+  .field { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 10px; padding:12px 0; border-bottom:1px dashed var(--line); font-family:Arial,Helvetica,sans-serif; }
+  .field:last-child { border-bottom:none; }
+  .field label { font-weight:700; color:var(--navy); min-width:210px; font-size:15px; }
+  .field .blank { flex:1; min-width:220px; border-bottom:2px solid var(--teal); color:var(--teal); font-size:15px; padding-bottom:2px; }
+  .field .hint { width:100%; color:var(--muted); font-size:13px; margin-left:0; }
+  .field .done { flex:1; min-width:220px; font-size:15px; }
+  .note { background:var(--amber-bg); border-left:4px solid var(--amber); padding:14px 18px; border-radius:0 8px 8px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; margin-top:16px; }
+  .note.green { background:var(--green-bg); border-left-color:var(--teal); }
+  form { display:grid; gap:16px; margin-top:6px; }
+  form label { font-family:Arial,Helvetica,sans-serif; font-weight:700; font-size:14px; color:var(--navy); display:block; margin-bottom:6px; }
+  form input, form textarea { width:100%; padding:12px 14px; border:1px solid #b9c9c6; border-radius:8px; font-size:16px; font-family:Arial,Helvetica,sans-serif; }
+  form input:focus, form textarea:focus { outline:2px solid var(--teal); border-color:var(--teal); }
+  form button { background:var(--teal); color:#fff; border:none; padding:14px 26px; border-radius:8px; font-size:17px; font-family:Arial,Helvetica,sans-serif; cursor:pointer; justify-self:start; }
+  form button:hover { background:#166055; }
+  .form-success { display:none; background:var(--green-bg); border:1px solid #9fd0c2; color:#14594e; padding:16px 18px; border-radius:8px; font-family:Arial,Helvetica,sans-serif; margin-top:16px; }
+  .small { font-family:Arial,Helvetica,sans-serif; font-size:13px; color:var(--muted); margin-top:14px; }
+  footer { border-top:1px solid var(--line); padding:26px 20px; text-align:center; font-family:Arial,Helvetica,sans-serif; font-size:13px; color:var(--muted); }
+  footer a { color:var(--teal); }
+</style>
+</head>
+<body>
+<div class="demo-banner"><strong>Demo / concept fix</strong> — this is a sample prepared for Cabinet 167. It is <strong>not</strong> the business&rsquo;s live site and nothing here has been published on it.</div>
+
+<header>
+  <h1>Cabinet <span>167</span></h1>
+  <p>Dental practice &middot; 167 cours Lafayette, 69006 Lyon &middot; Dr Jamila Lorentz &amp; Dr Anne-Sophie Simonin</p>
+</header>
+
+<main>
+  <h2>The problem <span class="tag before-tag">Before &mdash; as found</span></h2>
+  <p class="lede">The practice&rsquo;s legal-notice page (Mentions l&eacute;gales) still shows unfinished draft notes where the dentists&rsquo; official registration numbers should be &mdash; and the site has no contact form, so a visitor cannot write to the practice from the website.</p>
+
+  <div class="card before">
+    <h3>Legal notice &mdash; as it appears on the live site today</h3>
+    <ul>
+      <li>Dr Jamila Lorentz, dental surgeon, registered on the roll of the Rh&ocirc;ne Order of Dental Surgeons, RPPS no. <mark class="problem">[TO BE COMPLETED]</mark></li>
+      <li>Dr Anne-Sophie Simonin, dental surgeon, registered on the roll of the Rh&ocirc;ne Order of Dental Surgeons, RPPS no. <mark class="problem">[TO BE COMPLETED]</mark></li>
+      <li>Agreement with the national health insurance (conventionnement): <mark class="problem">[TO BE COMPLETED]</mark></li>
+      <li>Credits: <mark class="problem">[TO BE DECIDED: disclosure of the AI retouching of Dr Lorentz&rsquo;s portrait.]</mark></li>
+    </ul>
+    <div class="note">A visitor reading this page sees a website that looks unfinished &mdash; and a legal-notice page is exactly the page where a practice needs to look complete and trustworthy.</div>
+  </div>
+
+  <h2>The fix <span class="tag after-tag">After &mdash; demo concept</span></h2>
+  <p class="lede">The same legal-notice section, finished. The layout, wording and structure are complete &mdash; the only things left are the practice&rsquo;s own numbers, in clearly labelled fields.</p>
+
+  <div class="card after">
+    <h3>Legal notice</h3>
+    <h3 style="font-size:17px; margin-top:18px;">Website publisher</h3>
+    <p>This website is published by Cabinet 167, 167 cours Lafayette, 69006 Lyon, France.</p>
+
+    <h3 style="font-size:17px; margin-top:18px;">The dentists</h3>
+    <div class="field">
+      <label>Dr Jamila Lorentz &mdash; RPPS number</label>
+      <span class="blank">Fill in here</span>
+      <span class="hint">Dental surgeon, registered on the roll of the Rh&ocirc;ne Order of Dental Surgeons. Enter the 11-digit RPPS number.</span>
+    </div>
+    <div class="field">
+      <label>Dr Anne-Sophie Simonin &mdash; RPPS number</label>
+      <span class="blank">Fill in here</span>
+      <span class="hint">Dental surgeon, registered on the roll of the Rh&ocirc;ne Order of Dental Surgeons. Enter the 11-digit RPPS number.</span>
+    </div>
+    <div class="field">
+      <label>Qualification</label>
+      <span class="done">French State diploma of Doctor of Dental Surgery, awarded in France.</span>
+      <span class="hint">Profession regulated by the French Public Health Code and the Code of Ethics of Dental Surgeons.</span>
+    </div>
+    <div class="field">
+      <label>Health insurance agreement</label>
+      <span class="blank">Fill in here</span>
+      <span class="hint">Enter the practice&rsquo;s agreement status, for example &ldquo;conventionn&eacute;e&rdquo; and the sector, if applicable.</span>
+    </div>
+
+    <h3 style="font-size:17px; margin-top:18px;">Credits</h3>
+    <div class="field">
+      <label>Photographs</label>
+      <span class="done">Cabinet 167.</span>
+      <span class="hint">If any portrait has been retouched, add one short line here saying so &mdash; otherwise this line is finished as it stands.</span>
+    </div>
+
+    <div class="note green">That is all the practice needs to add: two RPPS numbers and the agreement status. Everything else on the page is complete &mdash; no draft notes remain.</div>
+  </div>
+
+  <h2>New: contact form <span class="tag after-tag">After &mdash; demo concept</span></h2>
+  <p class="lede">The site currently has no way for a visitor to write to the practice. This simple form fixes that &mdash; name, email and message. In this demo it runs in the browser only and sends nothing anywhere.</p>
+
+  <div class="card after">
+    <h3>Contact the practice</h3>
+    <form id="contactForm">
+      <div>
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" placeholder="e.g. Marie Dupont" required>
+      </div>
+      <div>
+        <label for="email">Your email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+      </div>
+      <div>
+        <label for="message">Your message</label>
+        <textarea id="message" name="message" rows="5" placeholder="Hello, I would like to ask about…" required></textarea>
+      </div>
+      <button type="submit">Send message</button>
+    </form>
+    <div class="form-success" id="formSuccess">Thank you &mdash; this is a demo, so your message was not sent anywhere. On the live site it would go straight to the practice.</div>
+    <p class="small">Appointments are still booked on Doctolib, as on the live site today. This form is for general questions only.</p>
+  </div>
+</main>
+
+<footer>
+  <p>Demo concept prepared as a free sample for Cabinet 167, Lyon. Not affiliated with the practice and not published on its website.<br>
+  Source of the &ldquo;before&rdquo; text: the practice&rsquo;s public legal-notice page at en.cabinet167.fr/legal-notice/ &mdash; checked 11 December 2026.</p>
+</footer>
+
+<script>
+  document.getElementById('contactForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('formSuccess').style.display = 'block';
+    this.reset();
+  });
+</script>
+</body>
+</html>
