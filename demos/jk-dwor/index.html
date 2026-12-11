@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JK Dwór — Online Order &amp; Booking — DEMO</title>
+<style>
+  :root{--green:#2f4a2e;--gold:#b9975b;--cream:#f7f3ea;--ink:#22271f;--muted:#6b6f66;--line:#ddd5c2}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--cream);line-height:1.55}
+  .banner{background:#8a1f1f;color:#fff;text-align:center;padding:12px 16px;font-family:Arial,Helvetica,sans-serif;font-weight:bold;letter-spacing:.04em}
+  .banner small{display:block;font-weight:normal;opacity:.9;margin-top:2px}
+  header{background:var(--green);color:#fff;padding:44px 20px;text-align:center}
+  header h1{margin:0;font-size:42px;letter-spacing:.02em}
+  header p{margin:8px 0 0;color:#e8e2cf;font-family:Arial,Helvetica,sans-serif}
+  header .tag{color:var(--gold);font-style:italic}
+  main{max-width:920px;margin:0 auto;padding:28px 20px 60px}
+  section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px;margin-bottom:28px}
+  h2{color:var(--green);margin-top:0;font-size:26px}
+  h3{color:var(--green);margin-bottom:6px}
+  .before{border-left:6px solid #8a1f1f}
+  .before ul{margin:10px 0}
+  .before li{margin:6px 0}
+  .after{border-left:6px solid var(--green)}
+  .pill{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:4px 14px;font-family:Arial,sans-serif;font-size:13px;margin-right:8px}
+  .pill.red{background:#8a1f1f}
+  .note{font-family:Arial,Helvetica,sans-serif;font-size:14px;color:var(--muted)}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+  label{display:block;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;margin-bottom:5px}
+  input,select,textarea{width:100%;padding:11px 12px;border:1px solid #c9c2ab;border-radius:8px;font-size:16px;font-family:Arial,Helvetica,sans-serif;background:#fffdf6}
+  .full{grid-column:1/-1}
+  button{grid-column:1/-1;background:var(--green);color:#fff;border:none;border-radius:8px;padding:15px;font-size:18px;font-family:Georgia,serif;cursor:pointer}
+  button:hover{background:#243a23}
+  .success{display:none;background:#eef5e9;border:1px solid var(--green);border-radius:8px;padding:16px;margin-top:18px;font-family:Arial,Helvetica,sans-serif}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+  .step{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fffdf6}
+  .step b{color:var(--green)}
+  footer{text-align:center;color:var(--muted);font-family:Arial,Helvetica,sans-serif;font-size:13px;padding:0 20px 30px}
+  @media(max-width:640px){form,.steps{grid-template-columns:1fr}header h1{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="banner">DEMO / CONCEPT FIX — NOT THE BUSINESS'S LIVE SITE<small>This page shows how online ordering and booking could work for JK Dwór. Nothing here is connected to the real business and no request is sent anywhere.</small></div>
+
+<header>
+  <p class="tag">Manor hotel &amp; restaurant &middot; Łomazy, Poland</p>
+  <h1>JK Dwór</h1>
+  <p>Hotel &middot; Restaurant &middot; 50 hectares of forest, ponds and meadows</p>
+</header>
+
+<main>
+  <!-- BEFORE -->
+  <section class="before">
+    <span class="pill red">BEFORE — as found</span>
+    <h2>Orders can only be placed by SMS text message</h2>
+    <p>On the live site at <strong>jkdwor.pl</strong> there is no online ordering system and no online booking form at all. A guest who wants to order from the restaurant or book a table, a room or an event has to write and send a text message instead.</p>
+    <ul>
+      <li><strong>No online order form</strong> — nothing to fill in on the website.</li>
+      <li><strong>No booking form</strong> — no date, guest-count or room/table choice online.</li>
+      <li><strong>Everything by SMS</strong> — the guest must type the whole request by hand, and the manor must read and answer each message one by one.</li>
+      <li><strong>Easy to lose track</strong> — no written confirmation on screen, no clear record of what was asked for, and no simple way to change a request.</li>
+    </ul>
+    <p class="note">Source: the public website jkdwor.pl, checked 11 December 2026. The demo below changes only this one problem.</p>
+  </section>
+
+  <!-- AFTER -->
+  <section class="after">
+    <span class="pill">AFTER — the demo fix</span>
+    <h2>Book or order online in one minute</h2>
+    <p>One simple form, on the website, for everything a guest needs: a restaurant table, a room, or an event. The guest fills it in, sends it, and sees a confirmation straight away. No text message needed.</p>
+
+    <div class="steps">
+      <div class="step"><b>1. Choose</b><br>Pick restaurant table, room, or event.</div>
+      <div class="step"><b>2. Fill in</b><br>Name, email, date and number of guests.</div>
+      <div class="step"><b>3. Send</b><br>See a confirmation on screen right away.</div>
+    </div>
+
+    <form id="orderForm" action="#" onsubmit="return showConfirm(event)">
+      <div>
+        <label for="name">Your name *</label>
+        <input id="name" name="name" type="text" placeholder="e.g. Anna Kowalska" required>
+      </div>
+      <div>
+        <label for="email">Email *</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" required>
+      </div>
+      <div>
+        <label for="date">Date *</label>
+        <input id="date" name="date" type="date" required>
+      </div>
+      <div>
+        <label for="guests">Number of guests *</label>
+        <input id="guests" name="guests" type="number" min="1" max="60" value="2" required>
+      </div>
+      <div class="full">
+        <label for="type">Order / booking type *</label>
+        <select id="type" name="type" required>
+          <option value="">Please choose…</option>
+          <option>Restaurant table</option>
+          <option>Room booking</option>
+          <option>Event / celebration</option>
+        </select>
+      </div>
+      <div class="full">
+        <label for="requests">Special requests</label>
+        <textarea id="requests" name="requests" rows="4" placeholder="Anything the manor should know — for example arrival time, dietary needs, or a celebration."></textarea>
+      </div>
+      <button type="submit">Send booking / order request</button>
+    </form>
+
+    <div class="success" id="confirmBox" role="status">
+      <strong>Thank you — your request has been received (demo).</strong><br>
+      This is a front-end demo only, so nothing was sent to the manor. In the live version, the manor would reply by email to confirm your booking or order.
+    </div>
+    <p class="note">Demo note: this form is front-end only — it does not send data anywhere and does not take payment. No prices, dishes or room details are shown here, because none were added to this demo.</p>
+  </section>
+
+  <section>
+    <h2>What this fix changes — and what it does not</h2>
+    <p><strong>Changes:</strong> guests can order and book online, any time, without sending an SMS; every request arrives in the same written form, with the date, guest count and type already filled in.</p>
+    <p><strong>Does not change:</strong> the name, the look of the manor, the rooms, the restaurant or anything else on the site. This demo fixes only the missing online ordering and booking.</p>
+  </section>
+</main>
+
+<footer>
+  DEMO / concept fix — not the business's live site. JK Dwór is a real manor hotel and restaurant in Łomazy, Poland (jkdwor.pl). This demo was made as a free sample and is not live on their website.
+</footer>
+
+<script>
+function showConfirm(e){
+  e.preventDefault();
+  document.getElementById('confirmBox').style.display='block';
+  document.getElementById('confirmBox').scrollIntoView({behavior:'smooth',block:'center'});
+  return false;
+}
+</script>
+</body>
+</html>
