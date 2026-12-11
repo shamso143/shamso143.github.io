@@ -4,44 +4,140 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Frisør Jonas — Demo Fix: Updated Footer + Contact Form</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
+  :root{
+    --navy:#0f2a44; --navy-2:#163a5c; --navy-3:#1e4a73;
+    --ink:#17233a; --muted:#64748b; --muted-2:#8494a7;
+    --bg:#eef2f7; --card:#ffffff; --line:#e2e8f0; --line-soft:#eaf0f6;
+    --gold:#c9a86a; --red:#b91c1c; --red-bg:#fef2f2; --red-line:#fecaca;
+    --green:#15803d; --green-bg:#f0fdf4; --green-line:#bbf7d0;
+    --amber:#92400e; --amber-bg:#fffbeb;
+    --shadow:0 10px 30px rgba(15,42,68,.08), 0 2px 8px rgba(15,42,68,.05);
+    --shadow-lg:0 22px 50px rgba(15,42,68,.14), 0 4px 14px rgba(15,42,68,.07);
+    --radius:20px;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Georgia, 'Times New Roman', serif; color: #222; background: #f4f1ec; line-height: 1.6; }
-  .demo-banner { background: #b45309; color: #fff; text-align: center; padding: 14px 20px; font-family: Arial, sans-serif; font-size: 15px; font-weight: bold; letter-spacing: .5px; }
-  .demo-banner span { display: block; font-weight: normal; font-size: 13px; margin-top: 4px; }
-  header.hero { background: #1c2b3a; color: #fff; text-align: center; padding: 56px 20px 48px; }
-  header.hero h1 { font-size: 44px; letter-spacing: 2px; }
-  header.hero p.tagline { font-size: 19px; color: #d8c9a3; margin-top: 10px; font-style: italic; }
-  header.hero p.meta { font-family: Arial, sans-serif; font-size: 14px; color: #b9c4cf; margin-top: 18px; }
-  main { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
-  section.panel { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 28px 30px; margin-bottom: 36px; }
-  .label { display: inline-block; font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; letter-spacing: 1px; padding: 5px 12px; border-radius: 20px; margin-bottom: 16px; }
-  .label.before { background: #fde8e8; color: #991b1b; border: 1px solid #f5c2c2; }
-  .label.after { background: #e6f4ea; color: #166534; border: 1px solid #a7d7b5; }
-  h2 { font-size: 26px; margin-bottom: 10px; }
-  p { margin-bottom: 12px; }
-  .note { font-family: Arial, sans-serif; font-size: 14px; color: #555; }
-  /* --- BEFORE mock footer --- */
-  .mock-site { border: 1px solid #ccc; border-radius: 8px; overflow: hidden; margin-top: 18px; }
-  .mock-site .mock-head { background: #1c2b3a; color: #fff; padding: 16px 20px; font-size: 20px; letter-spacing: 1px; }
-  .mock-site .mock-body { padding: 22px 20px; background: #fafafa; }
-  .mock-site .mock-body h3 { font-size: 20px; margin-bottom: 6px; }
-  .mock-footer { background: #111; color: #bbb; padding: 18px 20px; font-family: Arial, sans-serif; font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-  .mock-footer .old { color: #f87171; font-weight: bold; }
-  .mock-footer .new { color: #4ade80; font-weight: bold; }
-  .no-form { background: #fff7ed; border: 1px dashed #d97706; border-radius: 8px; padding: 16px 18px; margin-top: 16px; font-family: Arial, sans-serif; font-size: 15px; }
-  .no-form strong { color: #92400e; }
-  /* --- AFTER: contact form --- */
-  form.contact { margin-top: 20px; }
-  form.contact label { display: block; font-family: Arial, sans-serif; font-weight: bold; font-size: 14px; margin: 14px 0 5px; }
-  form.contact input, form.contact textarea { width: 100%; padding: 11px 12px; border: 1px solid #bbb; border-radius: 6px; font-size: 16px; font-family: Arial, sans-serif; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  body::before { content:""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(720px 360px at 12% -6%, rgba(30,74,115,.14), transparent 62%),
+      radial-gradient(640px 340px at 92% 4%, rgba(201,168,106,.13), transparent 60%),
+      linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%); }
+
+  /* ---------- DEMO banner (kept prominent) ---------- */
+  .demo-banner { background: linear-gradient(90deg, #92400e, #b45309 48%, #92400e); color: #fff; text-align: center; padding: 15px 20px 14px; font-size: 15px; font-weight: 800; letter-spacing: 1.6px; box-shadow: 0 4px 18px rgba(146,64,14,.28); position: relative; z-index: 5; }
+  .demo-banner span { display: block; font-weight: 500; font-size: 13px; letter-spacing: .2px; margin-top: 5px; opacity: .95; }
+
+  /* ---------- Dashboard top bar ---------- */
+  .topbar { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+  .topbar-inner { max-width: 1080px; margin: 0 auto; padding: 13px 22px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand-mark { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 13px; display: grid; place-items: center; color: #fff; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: .5px; background: linear-gradient(145deg, var(--navy-3), var(--navy)); box-shadow: 0 8px 18px rgba(15,42,68,.28), inset 0 1px 0 rgba(255,255,255,.22); }
+  .brand-name { font-family: 'Poppins', sans-serif; font-size: 17px; font-weight: 700; line-height: 1.2; color: var(--navy); white-space: nowrap; }
+  .brand-sub { font-size: 12px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); }
+  .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pill { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; letter-spacing: .4px; padding: 8px 13px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--navy); box-shadow: 0 2px 8px rgba(15,42,68,.06); }
+  .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.18); }
+  .pill.demo { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+  /* ---------- Hero (dashboard header card) ---------- */
+  header.hero { max-width: 1080px; margin: 30px auto 0; padding: 0 22px; }
+  .hero-card { position: relative; overflow: hidden; background: linear-gradient(135deg, #0c2238 0%, var(--navy) 46%, var(--navy-3) 100%); color: #fff; border-radius: 26px; padding: 46px 44px 40px; box-shadow: var(--shadow-lg); }
+  .hero-card::before { content:""; position: absolute; width: 420px; height: 420px; right: -130px; top: -180px; border-radius: 50%; background: radial-gradient(circle, rgba(201,168,106,.34), transparent 68%); }
+  .hero-card::after { content:""; position: absolute; width: 300px; height: 300px; left: -90px; bottom: -170px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.10), transparent 68%); }
+  .hero-eyebrow { position: relative; display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase; color: #d8c9a3; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); padding: 7px 13px; border-radius: 999px; }
+  .hero-eyebrow::before { content:""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+  header.hero h1 { position: relative; font-family: 'Poppins', sans-serif; font-size: clamp(42px, 6vw, 64px); font-weight: 700; line-height: 1.04; letter-spacing: -.5px; margin-top: 20px; }
+  header.hero h1 em { font-style: normal; color: #d8c9a3; }
+  header.hero p.tagline { position: relative; font-size: 20px; font-weight: 500; color: #dbe7f2; margin-top: 12px; }
+  header.hero p.meta { position: relative; font-size: 14px; font-weight: 500; color: #a9bdd0; margin-top: 16px; }
+  header.hero p.meta strong { color: #fff; font-weight: 700; }
+  .hero-rule { position: relative; width: 64px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--gold), rgba(201,168,106,.15)); margin-top: 22px; }
+
+  /* ---------- Info tiles (dashboard) ---------- */
+  .tiles { max-width: 1080px; margin: 22px auto 0; padding: 0 22px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .tile { background: rgba(255,255,255,.92); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 20px 18px; box-shadow: var(--shadow); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; position: relative; overflow: hidden; }
+  .tile::after { content:""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--navy-3), var(--gold)); opacity: 0; transition: opacity .25s ease; }
+  .tile:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: #cbd5e1; }
+  .tile:hover::after { opacity: 1; }
+  .tile-icon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 18px; background: #eef4fa; color: var(--navy); border: 1px solid #dbe7f2; margin-bottom: 13px; }
+  .tile-kicker { font-size: 11px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); }
+  .tile-value { font-family: 'Poppins', sans-serif; font-size: 16.5px; font-weight: 600; line-height: 1.35; color: var(--navy); margin-top: 5px; }
+  .tile-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+  main { max-width: 1080px; margin: 0 auto; padding: 26px 22px 56px; }
+
+  /* ---------- Dashboard panels ---------- */
+  section.panel { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 0; margin-bottom: 30px; box-shadow: var(--shadow); overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }
+  section.panel:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 26px 30px 0; flex-wrap: wrap; }
+  .panel-body { padding: 18px 30px 30px; }
+  .label { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: 1.3px; padding: 8px 14px; border-radius: 999px; }
+  .label::before { content:""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .label.before { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-line); }
+  .label.after { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-line); }
+  .panel-count { font-size: 12.5px; font-weight: 700; color: var(--muted); background: #f1f5f9; border: 1px solid var(--line-soft); border-radius: 999px; padding: 8px 13px; white-space: nowrap; }
+  #before .panel-count { background: var(--red-bg); border-color: var(--red-line); color: var(--red); }
+  #after .panel-count { background: var(--green-bg); border-color: var(--green-line); color: var(--green); }
+  section.panel h2 { font-family: 'Poppins', sans-serif; font-size: 27px; font-weight: 700; letter-spacing: -.3px; color: var(--navy); margin-bottom: 10px; }
+  section.panel p { margin-bottom: 12px; color: #334155; font-size: 15.5px; }
+  section.panel p strong { color: var(--navy); }
+  .note { font-size: 14px; color: #555; }
+  .issue-list { display: grid; gap: 12px; margin: 16px 0 4px; }
+  .issue { display: flex; gap: 13px; align-items: flex-start; background: #f8fafc; border: 1px solid var(--line-soft); border-radius: 16px; padding: 16px 18px; transition: transform .2s ease, box-shadow .2s ease; }
+  .issue:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .issue-num { flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 800; color: #fff; background: linear-gradient(145deg, #dc2626, #991b1b); margin-top: 1px; }
+  #after .issue-num { background: linear-gradient(145deg, #16a34a, #166534); }
+  .issue p { margin: 0; }
+
+  /* --- BEFORE / AFTER mock site as a dashboard card --- */
+  .mock-site { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; margin-top: 20px; box-shadow: 0 8px 24px rgba(15,42,68,.08); background: #fff; }
+  .mock-site .mock-head { background: linear-gradient(90deg, var(--navy), var(--navy-3)); color: #fff; padding: 16px 22px; font-family: 'Poppins', sans-serif; font-size: 19px; font-weight: 600; letter-spacing: .4px; display: flex; align-items: center; gap: 10px; }
+  .mock-site .mock-head::before { content:""; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: 14px 0 0 rgba(255,255,255,.45), 28px 0 0 rgba(255,255,255,.25); }
+  .mock-site .mock-body { padding: 24px 22px 26px; background: linear-gradient(180deg, #fbfdff, #f6f9fc); }
+  .mock-site .mock-body h3 { font-family: 'Poppins', sans-serif; font-size: 21px; color: var(--navy); margin-bottom: 6px; }
+  .mock-footer { background: #0b1c2e; color: #cbd5e1; padding: 17px 22px; font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .mock-footer .old { color: #f87171; font-weight: 700; }
+  .mock-footer .new { color: #4ade80; font-weight: 700; }
+  .no-form { background: var(--amber-bg); border: 1px dashed #d97706; border-radius: 14px; padding: 16px 18px; margin-top: 18px; font-size: 15px; color: #44403c; }
+  .no-form strong { color: var(--amber); }
+
+  /* --- AFTER: contact form as a dashboard panel --- */
+  form.contact { margin-top: 22px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 24px 24px 22px; box-shadow: var(--shadow); }
+  .form-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .form-head-icon { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: var(--navy); color: #fff; font-size: 17px; }
+  .form-head h3 { font-family: 'Poppins', sans-serif; font-size: 17px; color: var(--navy); line-height: 1.25; }
+  .form-head p { font-size: 13px; color: var(--muted); margin: 0; }
+  form.contact label { display: block; font-weight: 700; font-size: 13.5px; color: var(--navy); margin: 16px 0 6px; }
+  form.contact input, form.contact textarea { width: 100%; padding: 13px 15px; border: 1.5px solid #dbe3ec; border-radius: 12px; font-size: 15.5px; font-family: 'Inter', sans-serif; color: var(--ink); background: #fbfdff; outline: none; transition: border-color .2s ease, box-shadow .2s ease, background .2s ease; }
+  form.contact input::placeholder, form.contact textarea::placeholder { color: #94a3b8; }
+  form.contact input:focus, form.contact textarea:focus { border-color: var(--navy-3); background: #fff; box-shadow: 0 0 0 4px rgba(30,74,115,.14); }
   form.contact textarea { min-height: 120px; resize: vertical; }
-  form.contact button { margin-top: 18px; background: #1c2b3a; color: #fff; border: none; padding: 13px 28px; font-size: 16px; border-radius: 6px; cursor: pointer; font-family: Arial, sans-serif; }
-  form.contact button:hover { background: #2c4258; }
-  .form-note { font-family: Arial, sans-serif; font-size: 13px; color: #666; margin-top: 10px; }
-  .form-success { display: none; background: #e6f4ea; border: 1px solid #a7d7b5; color: #166534; border-radius: 8px; padding: 14px 18px; margin-top: 18px; font-family: Arial, sans-serif; }
-  .hours { font-family: Arial, sans-serif; font-size: 14px; color: #444; background: #f4f1ec; border-radius: 8px; padding: 14px 18px; margin-top: 16px; }
-  footer.page-foot { text-align: center; font-family: Arial, sans-serif; font-size: 13px; color: #777; padding: 0 20px 40px; }
+  form.contact button { margin-top: 20px; background: linear-gradient(135deg, var(--navy-3), var(--navy)); color: #fff; border: none; padding: 14px 30px; font-size: 15.5px; font-weight: 700; border-radius: 12px; cursor: pointer; font-family: 'Inter', sans-serif; letter-spacing: .2px; box-shadow: 0 10px 22px rgba(15,42,68,.28); transition: transform .2s ease, box-shadow .2s ease, filter .2s ease; }
+  form.contact button:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 14px 28px rgba(15,42,68,.32); }
+  form.contact button:active { transform: translateY(0); }
+  .form-note { font-size: 13px; color: #666; margin-top: 12px; }
+  .form-success { display: none; background: var(--green-bg); border: 1px solid var(--green-line); color: var(--green); border-radius: 12px; padding: 14px 18px; margin-top: 18px; font-size: 15px; }
+  .hours { font-size: 14px; color: #444; background: linear-gradient(180deg, #f8fafc, #eef2f7); border: 1px solid var(--line-soft); border-radius: 14px; padding: 16px 18px; margin-top: 18px; }
+  .hours strong { color: var(--navy); }
+  footer.page-foot { text-align: center; font-size: 13px; color: #7a8a9c; padding: 0 20px 42px; max-width: 1080px; margin: 0 auto; }
+  footer.page-foot .foot-card { display: inline-block; background: rgba(255,255,255,.85); border: 1px solid var(--line); border-radius: 999px; padding: 10px 20px; box-shadow: var(--shadow); }
+
+  @media (max-width: 820px) {
+    .tiles { grid-template-columns: repeat(2, 1fr); }
+    .hero-card { padding: 36px 26px 32px; }
+    .panel-head, .panel-body { padding-left: 22px; padding-right: 22px; }
+    .topbar-right { margin-left: 0; }
+  }
+  @media (max-width: 520px) {
+    .tiles { grid-template-columns: 1fr; }
+    header.hero h1 { font-size: 40px; }
+    .mock-footer { flex-direction: column; }
+  }
 </style>
 </head>
 <body>
@@ -51,85 +147,153 @@
   <span>This page shows a proposed fix for Frisør Jonas. It is a free sample demo only and is not connected to the salon's real website.</span>
 </div>
 
+<nav class="topbar" aria-label="Demo dashboard">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">FJ</div>
+      <div>
+        <div class="brand-name">Frisør Jonas</div>
+        <div class="brand-sub">Aarhus N &middot; Demo Dashboard</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="pill demo">DEMO / CONCEPT FIX</span>
+      <span class="pill"><span class="dot"></span> Åbogade 3, 8200 Aarhus</span>
+    </div>
+  </div>
+</nav>
+
 <header class="hero">
-  <h1>Frisør Jonas</h1>
-  <p class="tagline">Quality-conscious hair salon in Aarhus N</p>
-  <p class="meta">Åbogade 3, 8200 Aarhus &nbsp;·&nbsp; Mon–Fri 9:30–18:00 &nbsp;·&nbsp; Sat 9:00–15:00 &nbsp;·&nbsp; Sun closed</p>
+  <div class="hero-card">
+    <span class="hero-eyebrow">Hair Salon &middot; Aarhus, Denmark</span>
+    <h1>Frisør <em>Jonas</em></h1>
+    <p class="tagline">Quality-conscious hair salon in Aarhus N</p>
+    <p class="meta"><strong>Åbogade 3, 8200 Aarhus</strong> &nbsp;·&nbsp; Mon–Fri 9:30–18:00 &nbsp;·&nbsp; Sat 9:00–15:00 &nbsp;·&nbsp; Sun closed</p>
+    <div class="hero-rule"></div>
+  </div>
 </header>
+
+<div class="tiles" aria-label="Salon details">
+  <div class="tile">
+    <div class="tile-icon">&#9873;</div>
+    <div class="tile-kicker">Location</div>
+    <div class="tile-value">Åbogade 3, 8200 Aarhus</div>
+    <div class="tile-sub">Next to Storcenter Nord</div>
+  </div>
+  <div class="tile">
+    <div class="tile-icon">&#128336;</div>
+    <div class="tile-kicker">Weekdays</div>
+    <div class="tile-value">Mon–Fri 9:30–18:00</div>
+    <div class="tile-sub">Saturday 9:00–15:00</div>
+  </div>
+  <div class="tile">
+    <div class="tile-icon">&#128197;</div>
+    <div class="tile-kicker">Sunday</div>
+    <div class="tile-value">Closed</div>
+    <div class="tile-sub">Mon–Sat — see hours below</div>
+  </div>
+  <div class="tile">
+    <div class="tile-icon">&#9993;</div>
+    <div class="tile-kicker">Email</div>
+    <div class="tile-value">info@frisoerjonas.dk</div>
+    <div class="tile-sub">Run by Nazir — 8 years of experience</div>
+  </div>
+</div>
 
 <main>
 
   <!-- ============ BEFORE ============ -->
   <section class="panel" id="before">
-    <span class="label before">BEFORE — AS FOUND ON THE LIVE SITE</span>
-    <h2>The problem</h2>
-    <p>Two small things make the salon's website look out of date:</p>
-    <p><strong>1. The footer still says &copy; 2023.</strong> The site has not been updated in three years, so a first-time visitor may wonder whether the salon is still open.</p>
-    <p><strong>2. There is no contact form.</strong> The live site contains no form at all — a visitor who wants to ask about a booking has to write an email by hand.</p>
-
-    <div class="mock-site">
-      <div class="mock-head">Frisør Jonas</div>
-      <div class="mock-body">
-        <h3>Welcome to Frisør Jonas</h3>
-        <p class="note">Quality-conscious hair salon in Aarhus N — run by Nazir, trained hairdresser with 8 years of experience, next to Storcenter Nord.</p>
-      </div>
-      <div class="mock-footer">
-        <span class="old">&copy; Frisør Jonas &ndash; 2023</span>
-        <span>info@frisoerjonas.dk</span>
-      </div>
+    <div class="panel-head">
+      <span class="label before">BEFORE — AS FOUND ON THE LIVE SITE</span>
+      <span class="panel-count">2 issues found</span>
     </div>
+    <div class="panel-body">
+      <h2>The problem</h2>
+      <p>Two small things make the salon's website look out of date:</p>
+      <div class="issue-list">
+        <div class="issue"><span class="issue-num">!</span><p><strong>1. The footer still says &copy; 2023.</strong> The site has not been updated in three years, so a first-time visitor may wonder whether the salon is still open.</p></div>
+        <div class="issue"><span class="issue-num">!</span><p><strong>2. There is no contact form.</strong> The live site contains no form at all — a visitor who wants to ask about a booking has to write an email by hand.</p></div>
+      </div>
 
-    <div class="no-form">
-      <strong>No contact form found:</strong> the live site's code contains zero &lt;form&gt; elements and zero input fields.
-      (Checked on the public site, frisoerjonas.dk.)
+      <div class="mock-site">
+        <div class="mock-head">Frisør Jonas</div>
+        <div class="mock-body">
+          <h3>Welcome to Frisør Jonas</h3>
+          <p class="note">Quality-conscious hair salon in Aarhus N — run by Nazir, trained hairdresser with 8 years of experience, next to Storcenter Nord.</p>
+        </div>
+        <div class="mock-footer">
+          <span class="old">&copy; Frisør Jonas &ndash; 2023</span>
+          <span>info@frisoerjonas.dk</span>
+        </div>
+      </div>
+
+      <div class="no-form">
+        <strong>No contact form found:</strong> the live site's code contains zero &lt;form&gt; elements and zero input fields.
+        (Checked on the public site, frisoerjonas.dk.)
+      </div>
     </div>
   </section>
 
   <!-- ============ AFTER ============ -->
   <section class="panel" id="after">
-    <span class="label after">AFTER — DEMO FIX (CONCEPT ONLY)</span>
-    <h2>The fix — same page, two changes</h2>
-    <p><strong>1. Updated footer:</strong> the copyright now reads &copy; 2026, with the salon's real public email address.</p>
-    <p><strong>2. New contact / booking-enquiry form:</strong> name, email and message — so customers can get in touch in seconds.</p>
-
-    <div class="mock-site">
-      <div class="mock-head">Frisør Jonas</div>
-      <div class="mock-body">
-        <h3>Welcome to Frisør Jonas</h3>
-        <p class="note">Quality-conscious hair salon in Aarhus N — run by Nazir, trained hairdresser with 8 years of experience, next to Storcenter Nord.</p>
-
-        <form class="contact" id="contactForm" action="#" method="post" onsubmit="return demoSubmit(event)">
-          <label for="name">Your name</label>
-          <input type="text" id="name" name="name" placeholder="e.g. Anna Jensen" required>
-
-          <label for="email">Your email</label>
-          <input type="email" id="email" name="email" placeholder="you@example.com" required>
-
-          <label for="message">Message / booking enquiry</label>
-          <textarea id="message" name="message" placeholder="Hi, I'd like to ask about a haircut appointment…" required></textarea>
-
-          <button type="submit">Send enquiry</button>
-          <p class="form-note">Demo form — front-end only. Nothing is sent anywhere in this demo.</p>
-        </form>
-        <div class="form-success" id="formSuccess">Thank you! This is a demo, so your message was not sent — on the live site it would go to info@frisoerjonas.dk.</div>
-      </div>
-      <div class="mock-footer">
-        <span class="new">&copy; Frisør Jonas &ndash; 2026</span>
-        <span>info@frisoerjonas.dk</span>
-      </div>
+    <div class="panel-head">
+      <span class="label after">AFTER — DEMO FIX (CONCEPT ONLY)</span>
+      <span class="panel-count">2 fixes applied</span>
     </div>
+    <div class="panel-body">
+      <h2>The fix — same page, two changes</h2>
+      <div class="issue-list">
+        <div class="issue"><span class="issue-num">&#10003;</span><p><strong>1. Updated footer:</strong> the copyright now reads &copy; 2026, with the salon's real public email address.</p></div>
+        <div class="issue"><span class="issue-num">&#10003;</span><p><strong>2. New contact / booking-enquiry form:</strong> name, email and message — so customers can get in touch in seconds.</p></div>
+      </div>
 
-    <div class="hours">
-      <strong>Opening hours (from the salon's public site):</strong><br>
-      Monday–Friday 9:30–18:00 &nbsp;·&nbsp; Saturday 9:00–15:00 &nbsp;·&nbsp; Sunday closed
+      <div class="mock-site">
+        <div class="mock-head">Frisør Jonas</div>
+        <div class="mock-body">
+          <h3>Welcome to Frisør Jonas</h3>
+          <p class="note">Quality-conscious hair salon in Aarhus N — run by Nazir, trained hairdresser with 8 years of experience, next to Storcenter Nord.</p>
+
+          <form class="contact" id="contactForm" action="#" method="post" onsubmit="return demoSubmit(event)">
+            <div class="form-head">
+              <div class="form-head-icon">&#9998;</div>
+              <div>
+                <h3>Contact / booking enquiry</h3>
+                <p>Name, email and message — get in touch in seconds.</p>
+              </div>
+            </div>
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" value="Jonas" required>
+
+            <label for="email">Your email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+            <label for="message">Message / booking enquiry</label>
+            <textarea id="message" name="message" placeholder="Hi, I'd like to ask about a haircut appointment…" required></textarea>
+
+            <button type="submit">Send enquiry</button>
+            <p class="form-note">Demo form — front-end only. Nothing is sent anywhere in this demo.</p>
+          </form>
+          <div class="form-success" id="formSuccess">Thank you! This is a demo, so your message was not sent — on the live site it would go to info@frisoerjonas.dk.</div>
+        </div>
+        <div class="mock-footer">
+          <span class="new">&copy; Frisør Jonas &ndash; 2026</span>
+          <span>info@frisoerjonas.dk</span>
+        </div>
+      </div>
+
+      <div class="hours">
+        <strong>Opening hours (from the salon's public site):</strong><br>
+        Monday–Friday 9:30–18:00 &nbsp;·&nbsp; Saturday 9:00–15:00 &nbsp;·&nbsp; Sunday closed
+      </div>
     </div>
   </section>
 
 </main>
 
 <footer class="page-foot">
-  Free sample demo prepared for Frisør Jonas, Aarhus — concept fix only, not the business's live site.<br>
-  Salon details shown here come only from the salon's public website (frisoerjonas.dk).
+  <span class="foot-card">Free sample demo prepared for Frisør Jonas, Aarhus — concept fix only, not the business's live site.<br>
+  Salon details shown here come only from the salon's public website (frisoerjonas.dk).</span>
 </footer>
 
 <script>
