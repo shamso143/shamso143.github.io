@@ -4,65 +4,136 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hairworx — Contact Fix Demo | Par, Cornwall</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Georgia, 'Times New Roman', serif; background: #f7f3ee; color: #2b2b2b; line-height: 1.6; }
-  .demo-banner { background: #8a6d3b; color: #fff; text-align: center; padding: 14px 20px; font-family: Arial, sans-serif; font-size: 15px; letter-spacing: .04em; }
-  .demo-banner strong { text-transform: uppercase; }
-  header { background: #1f3a3d; color: #f7f3ee; text-align: center; padding: 48px 20px 40px; }
-  header h1 { font-size: 52px; letter-spacing: .12em; font-weight: normal; }
-  header p { font-family: Arial, sans-serif; font-size: 17px; color: #cfe0d8; margin-top: 8px; }
-  header .award { display: inline-block; margin-top: 16px; font-family: Arial, sans-serif; font-size: 13px; border: 1px solid #c9a86a; color: #e8d5a8; padding: 6px 14px; border-radius: 20px; }
-  main { max-width: 880px; margin: 0 auto; padding: 40px 20px 60px; }
-  section { background: #fff; border: 1px solid #e3ddd2; border-radius: 10px; padding: 32px 34px; margin-bottom: 28px; }
-  h2 { font-size: 28px; color: #1f3a3d; margin-bottom: 6px; font-weight: normal; }
-  .tag { display: inline-block; font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; margin-bottom: 14px; }
-  .tag.before { background: #fbe9e7; color: #b3261e; }
-  .tag.after { background: #e6f4ea; color: #1e7b34; }
-  p { margin-bottom: 14px; }
-  .code-box { background: #fafafa; border: 1px dashed #c9a86a; border-radius: 6px; padding: 16px 18px; font-family: 'Courier New', monospace; font-size: 16px; margin: 14px 0; word-break: break-all; }
-  .code-box .bad { color: #b3261e; font-weight: bold; }
-  .code-box .good { color: #1e7b34; font-weight: bold; }
-  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0; }
-  .contact-card { background: #f7f3ee; border-radius: 8px; padding: 18px; font-family: Arial, sans-serif; }
-  .contact-card h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: #8a6d3b; margin-bottom: 6px; }
-  .contact-card p { font-size: 16px; margin: 0; }
-  .contact-card a { color: #1f3a3d; font-weight: bold; }
-  form label { display: block; font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; margin: 14px 0 5px; }
-  form input, form select, form textarea { width: 100%; padding: 11px 12px; border: 1px solid #c9c2b4; border-radius: 6px; font-size: 15px; font-family: Arial, sans-serif; }
+  :root {
+    --gold: #c9a86a; --gold-light: #e8d5a8; --gold-deep: #a8843f;
+    --ink: #12100e; --panel: #1b1815; --panel-2: #221e1a; --panel-3: #262019;
+    --cream: #f7f3ee; --muted: #a89e90; --muted-dark: #6b6257;
+    --line: rgba(201,168,106,.22); --line-soft: rgba(201,168,106,.14);
+    --red: #e07856; --red-bg: rgba(224,120,86,.12); --red-line: rgba(224,120,86,.45);
+    --green: #5ec98a; --green-bg: rgba(94,201,138,.12); --green-line: rgba(94,201,138,.45);
+    --shadow: 0 18px 45px rgba(0,0,0,.38); --radius: 18px;
+  }
+  body { font-family: 'Inter', Arial, sans-serif; background: #0f0d0b; color: #efe9df; line-height: 1.65; }
+  a { color: var(--gold-light); }
+  /* --- DEMO banner: prominent, stays on top --- */
+  .demo-banner { background: linear-gradient(90deg, #8a6d3b, #b9975b, #8a6d3b); color: #fff; text-align: center; padding: 15px 20px; font-size: 15px; letter-spacing: .04em; border-bottom: 2px solid #e8d5a8; box-shadow: 0 4px 18px rgba(0,0,0,.4); position: relative; z-index: 10; }
+  .demo-banner strong { text-transform: uppercase; letter-spacing: .08em; }
+  /* --- Dashboard top bar --- */
+  .topbar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 28px; background: rgba(18,16,14,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .topbar .brand { display: flex; align-items: center; gap: 12px; }
+  .topbar .mark { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(135deg, #c9a86a, #8a6d3b); color: #171310; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 22px; box-shadow: 0 6px 16px rgba(201,168,106,.35); }
+  .topbar .brand b { font-family: 'Playfair Display', Georgia, serif; font-size: 19px; letter-spacing: .14em; display: block; line-height: 1.1; }
+  .topbar .brand span { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .topbar .status { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--gold-light); background: var(--panel-2); border: 1px solid var(--line); padding: 8px 14px; border-radius: 999px; white-space: nowrap; }
+  .topbar .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(94,201,138,.25); }
+  /* --- Hero --- */
+  header.hero { background: radial-gradient(900px 420px at 20% 0%, rgba(201,168,106,.28), transparent 60%), radial-gradient(700px 380px at 90% 20%, rgba(120,90,40,.35), transparent 60%), linear-gradient(160deg, #241d16 0%, #171310 55%, #0f0d0b 100%); text-align: center; padding: 64px 20px 58px; border-bottom: 1px solid var(--line); }
+  header.hero .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
+  header.hero h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(48px, 8vw, 84px); letter-spacing: .1em; font-weight: 600; line-height: 1.05; margin: 14px 0 10px; background: linear-gradient(180deg, #fff8e7, #e8d5a8 55%, #c9a86a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  header.hero p { font-size: 18px; color: #d8cfc0; }
+  header.hero .award { display: inline-block; margin-top: 20px; font-size: 13px; font-weight: 600; letter-spacing: .04em; border: 1px solid var(--gold); color: var(--gold-light); padding: 8px 18px; border-radius: 999px; background: rgba(201,168,106,.1); box-shadow: 0 0 0 4px rgba(201,168,106,.06); }
+  /* --- Dashboard shell --- */
+  main { max-width: 1020px; margin: 0 auto; padding: 36px 20px 64px; }
+  .stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+  .stat-tile { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line-soft); border-radius: 16px; padding: 18px 18px 16px; box-shadow: var(--shadow); transition: transform .25s ease, border-color .25s ease; }
+  .stat-tile:hover { transform: translateY(-3px); border-color: rgba(201,168,106,.5); }
+  .stat-tile .k { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .stat-tile .v { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; line-height: 1.3; color: #f5efe4; }
+  .stat-tile .s { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  /* --- Dashboard panels --- */
+  section.panel { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 0; margin-bottom: 24px; box-shadow: var(--shadow); overflow: hidden; transition: transform .25s ease, border-color .25s ease; }
+  section.panel:hover { transform: translateY(-2px); border-color: rgba(201,168,106,.38); }
+  .panel-head { display: flex; align-items: center; gap: 12px; padding: 20px 28px 0; }
+  .panel-head .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(201,168,106,.18); flex: none; }
+  .panel-head .dot.red { background: var(--red); box-shadow: 0 0 0 4px rgba(224,120,86,.18); }
+  .panel-head .dot.green { background: var(--green); box-shadow: 0 0 0 4px rgba(94,201,138,.18); }
+  .panel-body { padding: 16px 28px 30px; }
+  h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 29px; color: #f5efe4; margin-bottom: 8px; font-weight: 600; line-height: 1.25; }
+  .panel-body > h2 { margin-top: 6px; }
+  p { margin-bottom: 14px; color: #d8cfc0; }
+  p strong, strong { color: #fff; }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; margin-bottom: 4px; }
+  .tag.before { background: var(--red-bg); color: #f2a78f; border: 1px solid var(--red-line); }
+  .tag.after { background: var(--green-bg); color: #8fe3ae; border: 1px solid var(--green-line); }
+  section.panel.before-panel { border-color: var(--red-line); background: linear-gradient(180deg, rgba(224,120,86,.09), var(--panel) 55%); }
+  section.panel.after-panel { border-color: var(--green-line); background: linear-gradient(180deg, rgba(94,201,138,.09), var(--panel) 55%); }
+  .code-box { background: #0d0b09; border: 1px dashed var(--gold); border-radius: 12px; padding: 18px 20px; font-family: 'Courier New', monospace; font-size: 15.5px; margin: 16px 0; word-break: break-all; color: #e8e0d0; box-shadow: inset 0 2px 10px rgba(0,0,0,.5); }
+  .code-box .bad { color: #ff8a70; font-weight: bold; }
+  .code-box .good { color: #7ee2a5; font-weight: bold; }
+  /* --- Info tiles (contact) --- */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0 8px; }
+  .contact-card { background: rgba(247,243,238,.05); border: 1px solid var(--line-soft); border-radius: 14px; padding: 20px; transition: transform .25s ease, border-color .25s ease, background .25s ease; }
+  .contact-card:hover { transform: translateY(-3px); border-color: rgba(201,168,106,.55); background: rgba(201,168,106,.08); }
+  .contact-card h3 { font-size: 11.5px; text-transform: uppercase; letter-spacing: .14em; color: var(--gold); margin-bottom: 8px; }
+  .contact-card p { font-size: 16px; margin: 0; color: #f0e9db; }
+  .contact-card a { color: var(--gold-light); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(232,213,168,.4); }
+  .contact-card a:hover { color: #fff; border-color: #fff; }
+  /* --- Form panel --- */
+  .form-title { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; color: #f5efe4; margin-top: 26px; }
+  form label { display: block; font-size: 13.5px; font-weight: 600; margin: 16px 0 6px; color: #e8e0d0; }
+  form input, form select, form textarea { width: 100%; padding: 13px 14px; border: 1px solid rgba(201,168,106,.3); border-radius: 10px; font-size: 15px; font-family: 'Inter', Arial, sans-serif; background: #0d0b09; color: #f5efe4; outline: none; transition: border-color .2s ease, box-shadow .2s ease; }
+  form input::placeholder, form textarea::placeholder { color: #8a8073; }
+  form input:focus, form select:focus, form textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,106,.22); }
   form textarea { min-height: 110px; resize: vertical; }
-  form button { margin-top: 20px; background: #1f3a3d; color: #fff; border: none; padding: 13px 30px; font-size: 16px; border-radius: 6px; cursor: pointer; font-family: Arial, sans-serif; }
-  form button:hover { background: #2c5458; }
-  .note { font-family: Arial, sans-serif; font-size: 13px; color: #6b6257; }
-  .success { display: none; background: #e6f4ea; color: #1e7b34; border-radius: 6px; padding: 14px 16px; font-family: Arial, sans-serif; margin-top: 16px; }
-  footer { text-align: center; padding: 26px 20px 40px; font-family: Arial, sans-serif; font-size: 13px; color: #6b6257; }
-  footer a { color: #1f3a3d; }
-  @media (max-width: 640px) { header h1 { font-size: 36px; } .contact-grid { grid-template-columns: 1fr; } section { padding: 24px 20px; } }
+  form button { margin-top: 22px; background: linear-gradient(135deg, #d9b877, #a8843f); color: #171310; border: none; padding: 14px 32px; font-size: 16px; font-weight: 700; border-radius: 999px; cursor: pointer; font-family: 'Inter', Arial, sans-serif; letter-spacing: .02em; box-shadow: 0 10px 24px rgba(201,168,106,.35); transition: transform .2s ease, box-shadow .2s ease, filter .2s ease; }
+  form button:hover { transform: translateY(-2px); filter: brightness(1.07); box-shadow: 0 14px 30px rgba(201,168,106,.45); }
+  .note { font-size: 13px; color: var(--muted); }
+  .success { display: none; background: var(--green-bg); color: #8fe3ae; border: 1px solid var(--green-line); border-radius: 10px; padding: 14px 16px; margin-top: 16px; }
+  footer { text-align: center; padding: 28px 20px 44px; font-size: 13px; color: var(--muted); }
+  footer a { color: var(--gold-light); }
+  @media (max-width: 720px) {
+    .topbar { padding: 12px 16px; } .topbar .status { display: none; }
+    .stat-strip { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .panel-head, .panel-body { padding-left: 20px; padding-right: 20px; }
+    header.hero { padding: 48px 16px 44px; }
+  }
 </style>
 </head>
 <body>
 <div class="demo-banner"><strong>Demo / concept fix</strong> — this page is a free-sample demo made to show one fix. It is <strong>not</strong> the business&rsquo;s live site.</div>
 
-<header>
+<div class="topbar">
+  <div class="brand"><span class="mark">H</span><div><b>HAIRWORX</b><span>Par &middot; Cornwall</span></div></div>
+  <div class="status">Contact Fix &middot; Demo Dashboard</div>
+</div>
+
+<header class="hero">
+  <div class="eyebrow">Hair, Beauty &amp; Wellness Salon</div>
   <h1>HAIRWORX</h1>
   <p>Hair, Beauty &amp; Wellness Salon &mdash; Par, Cornwall</p>
   <span class="award">Gold Winner &mdash; British Hair &amp; Beauty Awards 2025</span>
 </header>
 
 <main>
+  <div class="stat-strip">
+    <div class="stat-tile"><div class="k">Award</div><div class="v">Gold Winner 2025</div><div class="s">British Hair &amp; Beauty Awards</div></div>
+    <div class="stat-tile"><div class="k">Visit the salon</div><div class="v">Harbour Road, Par</div><div class="s">Cornwall, PL24 2BB</div></div>
+    <div class="stat-tile"><div class="k">Opening times</div><div class="v">Tue&ndash;Fri 9am&ndash;5pm</div><div class="s">Wed until 8pm &middot; Sat 8.30am&ndash;2.30pm</div></div>
+    <div class="stat-tile"><div class="k">Email</div><div class="v">reception@hairworxpar.co.uk</div><div class="s">Real public email address</div></div>
+  </div>
+
   <!-- BEFORE -->
-  <section>
-    <span class="tag before">Before &mdash; as found on the live site</span>
+  <section class="panel before-panel">
+    <div class="panel-head"><span class="dot red"></span><span class="tag before">Before &mdash; as found on the live site</span></div>
+    <div class="panel-body">
     <h2>The problem: a leftover template email</h2>
     <p>The live website at <strong>www.hairworxpar.co.uk</strong> still contains a leftover template link that was never replaced. In the site&rsquo;s footer area a mail link points to a placeholder address:</p>
     <div class="code-box">&lt;a href=&quot;mailto:<span class="bad">info@mysite.com</span>&quot;&gt;info@mysite.com&lt;/a&gt;</div>
     <p><strong>info@mysite.com</strong> is the default placeholder address that comes with the website template. It is not a Hairworx address, so a visitor who clicks it would be writing to an address the salon does not own &mdash; and their enquiry would go nowhere.</p>
     <p class="note">Found on the live homepage (checked 11 December 2026): the page source contains one <code>mailto:info@mysite.com</code> link.</p>
+    </div>
   </section>
 
   <!-- AFTER -->
-  <section>
-    <span class="tag after">After &mdash; the demo fix</span>
+  <section class="panel after-panel">
+    <div class="panel-head"><span class="dot green"></span><span class="tag after">After &mdash; the demo fix</span></div>
+    <div class="panel-body">
     <h2>Corrected contact section</h2>
     <p>The fix is a single, simple change: replace the placeholder with the salon&rsquo;s real public email address, already shown elsewhere on the site, and present the contact details clearly.</p>
 
@@ -87,11 +158,11 @@
       </div>
     </div>
 
-    <h2 style="font-size:22px; margin-top: 8px;">Send a booking enquiry</h2>
+    <h2 class="form-title">Send a booking enquiry</h2>
     <p class="note">Front-end demo form only &mdash; it does not send anything. On the live site it would email the salon at reception@hairworxpar.co.uk.</p>
     <form id="enquiry-form">
       <label for="name">Your name</label>
-      <input id="name" name="name" type="text" placeholder="e.g. Jane Smith" required>
+      <input id="name" name="name" type="text" value="Hairworx" required>
       <label for="email">Your email</label>
       <input id="email" name="email" type="email" placeholder="you@example.com" required>
       <label for="service">Service you&rsquo;re interested in</label>
@@ -114,13 +185,17 @@
         document.getElementById('success').style.display = 'block';
       });
     </script>
+    </div>
   </section>
 
-  <section>
+  <section class="panel">
+    <div class="panel-head"><span class="dot"></span><span class="tag after" style="background:rgba(201,168,106,.14); color:#e8d5a8; border:1px solid rgba(201,168,106,.45);">Summary</span></div>
+    <div class="panel-body">
     <h2 style="font-size:22px;">What changed &mdash; and what didn&rsquo;t</h2>
     <p><strong>Changed:</strong> one email link &mdash; the placeholder <code>info@mysite.com</code> replaced with the salon&rsquo;s real address <code>reception@hairworxpar.co.uk</code> &mdash; plus a clear contact section and a simple enquiry form so visitors can reach the salon in one click.</p>
     <p><strong>Unchanged:</strong> everything else. Same business name, same services, same address and opening times from the salon&rsquo;s own site. No rebrand, no new claims.</p>
     <p class="note">This is a free-sample concept demo. Nothing on this page is live on Hairworx&rsquo;s website, and nothing has been sent to the business.</p>
+    </div>
   </section>
 </main>
 
