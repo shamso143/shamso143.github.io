@@ -4,52 +4,119 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kapsalon de Kap-Zone — Secure Demo (Concept Fix)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  :root{
+    --bg:#eef2f0; --panel:#ffffff; --ink:#0f1f18; --muted:#5b6b62;
+    --dark:#0a1512; --dark2:#10241c; --dark3:#16382b;
+    --green:#16a34a; --green-bright:#22c55e; --green-soft:#dcfce7; --green-deep:#14532d;
+    --red:#dc2626; --amber:#d97706; --red-soft:#fef2f2; --amber-soft:#fffbeb;
+    --line:#e2e8e4; --shadow:0 18px 40px rgba(10,21,18,.12); --shadow-sm:0 8px 22px rgba(10,21,18,.08);
+    --radius:20px;
+  }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:Georgia,'Times New Roman',serif;color:#2b2b2b;background:#f7f3ee;line-height:1.6}
-  .demo-banner{background:#8a1f1f;color:#fff;text-align:center;padding:12px 16px;font-family:Arial,sans-serif;font-size:15px;font-weight:bold;letter-spacing:.4px}
-  .demo-banner span{display:block;font-weight:normal;font-size:13px;opacity:.92}
-  header{background:#1f3a2d;color:#fff;text-align:center;padding:44px 20px 36px}
-  header h1{font-size:42px;letter-spacing:1px}
-  header p{font-family:Arial,sans-serif;font-size:17px;opacity:.92;margin-top:8px}
-  .secure-bar{background:#e8f5e9;border-bottom:3px solid #2e7d32;font-family:Arial,sans-serif;padding:12px 20px;text-align:center;font-size:16px;color:#1b5e20}
-  .secure-bar .lock{font-size:20px}
-  .secure-bar code{background:#fff;border:1px solid #a5d6a7;border-radius:4px;padding:2px 8px;font-size:15px}
-  main{max-width:960px;margin:0 auto;padding:32px 20px 48px}
-  section{background:#fff;border:1px solid #e0d8cf;border-radius:10px;padding:28px;margin-bottom:28px}
-  h2{color:#1f3a2d;font-size:26px;margin-bottom:12px}
-  h2 .tag{font-family:Arial,sans-serif;font-size:12px;vertical-align:middle;background:#eee;border-radius:4px;padding:3px 8px;margin-left:8px;letter-spacing:1px}
-  .before{border-left:6px solid #c62828}
-  .before h2{color:#8a1f1f}
-  .after{border-left:6px solid #2e7d32}
-  .warn-box{background:#fdecea;border:1px solid #e57373;border-radius:8px;padding:16px 18px;font-family:Arial,sans-serif;margin:14px 0}
-  .warn-box b{color:#8a1f1f}
-  .browser-mock{border:1px solid #ccc;border-radius:8px;overflow:hidden;font-family:Arial,sans-serif;margin:14px 0}
-  .browser-mock .bar{background:#ececec;padding:10px 14px;font-size:14px;color:#555}
-  .browser-mock .bar .not-secure{color:#c62828;font-weight:bold}
-  .browser-mock .body{padding:18px;background:#fff;color:#444}
-  .ok{color:#2e7d32;font-weight:bold}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:radial-gradient(900px 420px at 85% -10%,rgba(34,197,94,.14),transparent 60%),radial-gradient(700px 380px at 0% 0%,rgba(16,163,74,.08),transparent 55%),var(--bg);line-height:1.65}
+  a{color:var(--green-deep)}
+  /* DEMO banner — kept prominent */
+  .demo-banner{background:linear-gradient(90deg,#7f1d1d,#991b1b 55%,#7f1d1d);color:#fff;text-align:center;padding:14px 18px 13px;font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;letter-spacing:1.4px;box-shadow:0 4px 18px rgba(127,29,29,.35);position:relative;z-index:5}
+  .demo-banner span{display:block;font-family:'Inter',sans-serif;font-weight:400;font-size:13px;letter-spacing:.2px;opacity:.94;margin-top:3px}
+  /* Dashboard top bar */
+  .topbar{position:sticky;top:0;z-index:10;background:rgba(10,21,18,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.09);color:#fff}
+  .topbar-inner{max-width:1060px;margin:0 auto;padding:13px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand-mark{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:linear-gradient(135deg,#22c55e,#15803d);display:grid;place-items:center;font-family:'Poppins',sans-serif;font-weight:800;font-size:17px;color:#fff;box-shadow:0 6px 16px rgba(34,197,94,.45)}
+  .brand-name{font-family:'Poppins',sans-serif;font-weight:700;font-size:16px;line-height:1.25;white-space:nowrap}
+  .brand-sub{font-size:12px;color:#a7d8b8;letter-spacing:.4px}
+  .topbar-spacer{flex:1}
+  .topbar-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.45);color:#bbf7d0;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:600;letter-spacing:.3px;white-space:nowrap}
+  .topbar-pill .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.22)}
+  .topbar-pill.demo{color:#fecaca;background:rgba(220,38,38,.16);border-color:rgba(248,113,113,.5)}
+  /* Hero — dark gradient dashboard header */
+  header{background:linear-gradient(135deg,#07120e 0%,#0d2b1e 48%,#14532d 78%,#166534 100%);color:#fff;text-align:center;padding:64px 22px 58px;position:relative;overflow:hidden}
+  header::before{content:"";position:absolute;inset:0;background:radial-gradient(520px 240px at 50% 0%,rgba(34,197,94,.28),transparent 70%),radial-gradient(420px 220px at 88% 90%,rgba(255,255,255,.07),transparent 60%)}
+  header>*{position:relative}
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:#d1fae5}
+  header h1{font-family:'Poppins',sans-serif;font-size:clamp(36px,6vw,58px);font-weight:800;line-height:1.08;letter-spacing:-.5px;margin:20px 0 12px;text-shadow:0 4px 24px rgba(0,0,0,.35)}
+  header h1 em{font-style:normal;color:#4ade80}
+  header p{font-size:17px;opacity:.93;max-width:640px;margin:0 auto}
+  .hero-actions{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .hero-btn{display:inline-block;background:#22c55e;color:#052e16;border-radius:999px;padding:12px 24px;font-family:'Poppins',sans-serif;font-weight:700;font-size:14.5px;text-decoration:none;box-shadow:0 10px 26px rgba(34,197,94,.4);transition:transform .2s ease,box-shadow .2s ease}
+  .hero-btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(34,197,94,.5)}
+  .hero-btn.ghost{background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.28);box-shadow:none}
+  .hero-btn.ghost:hover{background:rgba(255,255,255,.16)}
+  /* Secure strip */
+  .secure-bar{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 20px;text-align:center;font-size:15px;color:#14532d;box-shadow:0 6px 18px rgba(10,21,18,.05)}
+  .secure-bar .lock{font-size:19px}
+  .secure-bar code{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:999px;padding:4px 12px;font-size:14px;color:#166534}
+  main{max-width:1060px;margin:0 auto;padding:36px 20px 52px}
+  /* Dashboard stat / info tiles */
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+  .tile{background:linear-gradient(180deg,#ffffff,#f8faf9);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;box-shadow:var(--shadow-sm);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+  .tile:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#86efac}
+  .tile-icon{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:19px;margin-bottom:11px;background:#dcfce7;color:#166534}
+  .tile-icon.red{background:#fee2e2;color:#991b1b}
+  .tile-value{font-family:'Poppins',sans-serif;font-size:21px;font-weight:700;line-height:1.2;color:var(--ink)}
+  .tile-label{font-size:13px;color:var(--muted);margin-top:3px}
+  /* Dashboard panels */
+  section{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:0;margin-bottom:28px;box-shadow:var(--shadow-sm);overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+  section:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .panel-head{display:flex;align-items:center;gap:14px;padding:22px 28px 18px;border-bottom:1px solid #eef2f0;background:linear-gradient(180deg,#fbfdfc,#ffffff)}
+  .panel-head .panel-icon{width:44px;height:44px;flex:0 0 44px;border-radius:13px;display:grid;place-items:center;font-size:21px;background:#dcfce7;color:#166534}
+  .panel-head h2{font-family:'Poppins',sans-serif;color:var(--dark2);font-size:24px;line-height:1.25;margin:0}
+  .panel-head .tag{font-family:'Inter',sans-serif;font-size:11px;font-weight:700;vertical-align:middle;background:#eef2f0;border:1px solid #dbe4de;color:#475569;border-radius:999px;padding:4px 10px;margin-left:8px;letter-spacing:1.2px;white-space:nowrap}
+  .panel-body{padding:24px 28px 28px}
+  .before{border-top:5px solid var(--red)}
+  .before .panel-head{background:linear-gradient(180deg,#fff7f7,#ffffff)}
+  .before .panel-icon{background:#fee2e2;color:#991b1b}
+  .before h2{color:#7f1d1d}
+  .before .tag{background:#fee2e2;border-color:#fecaca;color:#991b1b}
+  .after{border-top:5px solid var(--green)}
+  .after .panel-head{background:linear-gradient(180deg,#f6fef9,#ffffff)}
+  .after .panel-icon{background:#dcfce7;color:#166534}
+  .after .tag{background:#dcfce7;border-color:#bbf7d0;color:#166534}
+  .warn-box{background:var(--red-soft);border:1px solid #fecaca;border-left:5px solid var(--red);border-radius:12px;padding:16px 18px;margin:16px 0}
+  .warn-box b{color:#7f1d1d}
+  .browser-mock{border:1px solid #e5e7eb;border-radius:14px;overflow:hidden;margin:16px 0;box-shadow:var(--shadow-sm)}
+  .browser-mock .bar{background:#f3f4f6;padding:11px 15px;font-size:14px;color:#555;display:flex;align-items:center;gap:10px}
+  .browser-mock .bar .dots{display:inline-flex;gap:6px}
+  .browser-mock .bar .dots i{width:11px;height:11px;border-radius:50%;background:#d1d5db;display:block}
+  .browser-mock .bar .not-secure{color:#b91c1c;font-weight:700}
+  .browser-mock .body{padding:20px;background:#fff;color:#444}
+  .ok{color:#15803d;font-weight:700}
   ul{margin:10px 0 10px 22px}
   li{margin-bottom:6px}
-  .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:14px}
-  .card{border:1px solid #e0d8cf;border-radius:8px;padding:18px;background:#faf7f2}
-  .card h3{color:#1f3a2d;margin-bottom:6px;font-size:19px}
-  .card p{font-family:Arial,sans-serif;font-size:14px}
-  form{font-family:Arial,sans-serif;margin-top:14px}
-  label{display:block;font-weight:bold;margin:14px 0 5px;font-size:14px}
-  input,textarea{width:100%;padding:12px;border:1px solid #bbb;border-radius:6px;font-size:15px;font-family:Arial,sans-serif}
-  input:focus,textarea:focus{outline:2px solid #2e7d32;border-color:#2e7d32}
-  button{background:#1f3a2d;color:#fff;border:none;border-radius:6px;padding:13px 28px;font-size:16px;cursor:pointer;margin-top:18px}
-  button:hover{background:#2e7d32}
-  .form-note{font-size:13px;color:#666;margin-top:12px}
-  #form-ok{display:none;background:#e8f5e9;border:1px solid #2e7d32;color:#1b5e20;border-radius:8px;padding:16px;margin-top:16px;font-family:Arial,sans-serif}
-  footer{text-align:center;font-family:Arial,sans-serif;font-size:13px;color:#777;padding:24px 16px 32px}
-  footer a{color:#1f3a2d}
+  .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:18px}
+  .card{border:1px solid var(--line);border-radius:16px;padding:20px;background:linear-gradient(180deg,#fbfdfc,#f4faf6);box-shadow:var(--shadow-sm);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#86efac}
+  .card h3{font-family:'Poppins',sans-serif;color:var(--dark2);margin-bottom:7px;font-size:18px}
+  .card p{font-size:14px;color:var(--muted)}
+  .card .card-icon{width:38px;height:38px;border-radius:10px;background:#dcfce7;color:#166534;display:grid;place-items:center;font-size:18px;margin-bottom:12px}
+  form{margin-top:6px}
+  label{display:block;font-weight:600;margin:16px 0 6px;font-size:14px;color:var(--dark2)}
+  input,textarea{width:100%;padding:13px 14px;border:1.5px solid #cbd5d1;border-radius:12px;font-size:15px;font-family:'Inter',sans-serif;background:#fbfdfc;color:var(--ink);transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+  input:focus,textarea:focus{outline:none;border-color:var(--green);background:#fff;box-shadow:0 0 0 4px rgba(34,197,94,.16)}
+  button{background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;border:none;border-radius:999px;padding:14px 30px;font-family:'Poppins',sans-serif;font-size:15.5px;font-weight:700;cursor:pointer;margin-top:20px;box-shadow:0 10px 24px rgba(34,197,94,.35);transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+  button:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(34,197,94,.45);filter:brightness(1.03)}
+  .form-note{font-size:13px;color:#6b7280;margin-top:14px}
+  #form-ok{display:none;background:#f0fdf4;border:1px solid #86efac;border-left:5px solid var(--green);color:#14532d;border-radius:12px;padding:16px 18px;margin-top:18px}
+  footer{text-align:center;font-size:13px;color:#6b7280;padding:26px 16px 34px}
+  footer a{color:var(--green-deep)}
+  footer .foot-card{max-width:1060px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow-sm)}
+  @media (max-width:760px){
+    .tiles{grid-template-columns:repeat(2,1fr)}
+    .panel-head{padding:20px 20px 16px}
+    .panel-body{padding:20px}
+    .panel-head h2{font-size:21px}
+    .brand-sub{display:none}
+  }
   @media (max-width:600px){
-    header h1{font-size:30px}
-    header{padding:32px 16px 26px}
-    section{padding:20px 16px}
-    h2{font-size:22px}
+    header{padding:50px 16px 44px}
+    .tiles{grid-template-columns:1fr 1fr;gap:12px}
+    .tile-value{font-size:18px}
+    .topbar-pill.demo{display:none}
   }
 </style>
 </head>
@@ -57,48 +124,81 @@
 <div class="demo-banner">DEMO / CONCEPT FIX — NOT THE BUSINESS'S LIVE SITE
 <span>This page shows how the fix would look. It is a free-sample demo only and is not live on kapzone.nl.</span></div>
 
+<nav class="topbar" aria-label="Demo dashboard top bar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">KZ</div>
+      <div>
+        <div class="brand-name">Kapsalon de Kap-Zone</div>
+        <div class="brand-sub">Secure demo dashboard &middot; Harderwijk</div>
+      </div>
+    </div>
+    <div class="topbar-spacer"></div>
+    <span class="topbar-pill"><span class="dot"></span> 🔒 Secure &middot; HTTPS</span>
+    <span class="topbar-pill demo">DEMO</span>
+  </div>
+</nav>
+
 <header>
-  <h1>Kapsalon de Kap-Zone</h1>
+  <span class="hero-eyebrow">🔒 Secure &middot; Modern &middot; Dashboard Demo</span>
+  <h1>Kapsalon de <em>Kap-Zone</em></h1>
   <p>Hair salon in Harderwijk, Netherlands — a familiar name in Harderwijk for more than 20 years.</p>
+  <div class="hero-actions">
+    <a class="hero-btn" href="#after">See the secure version ↓</a>
+    <a class="hero-btn ghost" href="#contact">Contact the salon</a>
+  </div>
 </header>
 
 <div class="secure-bar"><span class="lock">🔒</span> <strong>Secure connection</strong> &nbsp; <code>https://www.kapzone.nl/</code> &nbsp;— padlock shown, connection encrypted</div>
 
 <main>
 
+  <!-- Dashboard info tiles — facts taken only from the page text below -->
+  <div class="tiles" aria-label="At a glance">
+    <div class="tile"><div class="tile-icon">✂️</div><div class="tile-value">20+ years</div><div class="tile-label">A familiar name in Harderwijk</div></div>
+    <div class="tile"><div class="tile-icon">🔒</div><div class="tile-value">HTTPS</div><div class="tile-label">Padlock shown, connection encrypted</div></div>
+    <div class="tile"><div class="tile-icon red">⚠</div><div class="tile-value">Not Secure</div><div class="tile-label">The problem on the live site today</div></div>
+    <div class="tile"><div class="tile-icon">✉️</div><div class="tile-value">Contact form</div><div class="tile-label">Messages go to kapzone@kapzone.nl</div></div>
+  </div>
+
   <!-- BEFORE -->
-  <section class="before">
-    <h2>BEFORE — as found <span class="tag">THE PROBLEM</span></h2>
+  <section class="before" id="before">
+    <div class="panel-head"><div class="panel-icon">⚠</div><h2>BEFORE — as found <span class="tag">THE PROBLEM</span></h2></div>
+    <div class="panel-body">
     <p>The salon's real website is served over <strong>plain HTTP only</strong> — there is no HTTPS version. When visitors open it, the browser shows a <strong>“Not Secure”</strong> warning next to the address:</p>
     <div class="browser-mock">
-      <div class="bar"><span class="not-secure">⚠ Not Secure</span> &nbsp;|&nbsp; http://www.kapzone.nl/</div>
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="not-secure">⚠ Not Secure</span> &nbsp;|&nbsp; http://www.kapzone.nl/</div>
       <div class="body">Welcome to the hair salon in Harderwijk…<br><em>(the live site, as found — plain HTTP, no padlock)</em></div>
     </div>
     <div class="warn-box"><b>Why it matters:</b> the “Not Secure” warning makes the salon look unsafe to new visitors, and anything typed on the site is not encrypted. Many people leave a site as soon as they see that warning — before they ever book an appointment.</div>
     <p>The demo below shows the same salon page rebuilt as a secure, modern, HTTPS-ready version — with a working contact form so visitors can get in touch.</p>
+    </div>
   </section>
 
   <!-- AFTER -->
-  <section class="after">
-    <h2>AFTER — the secure version <span class="tag">DEMO FIX</span></h2>
+  <section class="after" id="after">
+    <div class="panel-head"><div class="panel-icon">🔒</div><h2>AFTER — the secure version <span class="tag">DEMO FIX</span></h2></div>
+    <div class="panel-body">
     <p><span class="ok">✔ Served over HTTPS</span> — padlock in the address bar, connection encrypted, no “Not Secure” warning.<br>
     <span class="ok">✔ Mobile-friendly</span> — the page adjusts to phones and tablets (responsive layout).<br>
     <span class="ok">✔ Contact form</span> — visitors can send a message without hunting for an email address.</p>
 
     <div class="services">
-      <div class="card"><h3>Hair Salon</h3><p>Welcome to our hair salon in Harderwijk. Appointments are made by arrangement — book your visit and we will take care of the rest.</p></div>
-      <div class="card"><h3>Nails &amp; Gel Polish</h3><p>We also do nails with gel polish (Joëlle Boone). See the Gellak page on the salon's site for more information.</p></div>
-      <div class="card"><h3>Jewellery Webshop</h3><p>Tara Boone has a jewellery webshop — see the “Sieraden webshop” page on the salon's site for more information.</p></div>
+      <div class="card"><div class="card-icon">✂️</div><h3>Hair Salon</h3><p>Welcome to our hair salon in Harderwijk. Appointments are made by arrangement — book your visit and we will take care of the rest.</p></div>
+      <div class="card"><div class="card-icon">💅</div><h3>Nails &amp; Gel Polish</h3><p>We also do nails with gel polish (Joëlle Boone). See the Gellak page on the salon's site for more information.</p></div>
+      <div class="card"><div class="card-icon">💎</div><h3>Jewellery Webshop</h3><p>Tara Boone has a jewellery webshop — see the “Sieraden webshop” page on the salon's site for more information.</p></div>
+    </div>
     </div>
   </section>
 
   <!-- CONTACT FORM -->
-  <section class="after">
-    <h2>Contact the salon <span class="tag">NEW IN THIS DEMO</span></h2>
+  <section class="after" id="contact">
+    <div class="panel-head"><div class="panel-icon">✉️</div><h2>Contact the salon <span class="tag">NEW IN THIS DEMO</span></h2></div>
+    <div class="panel-body">
     <p>Send a message to the salon. Messages go to the salon's public email address, <a href="mailto:kapzone@kapzone.nl">kapzone@kapzone.nl</a>.</p>
     <form id="contact-form">
       <label for="name">Your name</label>
-      <input type="text" id="name" name="name" placeholder="Your name" required>
+      <input type="text" id="name" name="name" value="Kapsalon de Kap-Zone" required>
       <label for="email">Your email</label>
       <input type="email" id="email" name="email" placeholder="you@example.com" required>
       <label for="message">Your message</label>
@@ -107,13 +207,16 @@
     </form>
     <div id="form-ok">Thank you — your message is ready to send. (Demo form: front-end only. On the live site this would send your message to kapzone@kapzone.nl.)</div>
     <p class="form-note">Demo note: this form is front-end only and does not send email from this demo page. It shows how the contact form would look and work on the secure version of the site.</p>
+    </div>
   </section>
 
 </main>
 
 <footer>
+  <div class="foot-card">
   Demo / concept fix for Kapsalon de Kap-Zone, Harderwijk — free sample, not the business's live site.<br>
   The salon's live site remains at http://www.kapzone.nl/ until the business chooses to move it to HTTPS.
+  </div>
 </footer>
 
 <script>
