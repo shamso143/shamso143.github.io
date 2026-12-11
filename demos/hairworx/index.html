@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hairworx — Contact Fix Demo | Par, Cornwall</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: #f7f3ee; color: #2b2b2b; line-height: 1.6; }
+  .demo-banner { background: #8a6d3b; color: #fff; text-align: center; padding: 14px 20px; font-family: Arial, sans-serif; font-size: 15px; letter-spacing: .04em; }
+  .demo-banner strong { text-transform: uppercase; }
+  header { background: #1f3a3d; color: #f7f3ee; text-align: center; padding: 48px 20px 40px; }
+  header h1 { font-size: 52px; letter-spacing: .12em; font-weight: normal; }
+  header p { font-family: Arial, sans-serif; font-size: 17px; color: #cfe0d8; margin-top: 8px; }
+  header .award { display: inline-block; margin-top: 16px; font-family: Arial, sans-serif; font-size: 13px; border: 1px solid #c9a86a; color: #e8d5a8; padding: 6px 14px; border-radius: 20px; }
+  main { max-width: 880px; margin: 0 auto; padding: 40px 20px 60px; }
+  section { background: #fff; border: 1px solid #e3ddd2; border-radius: 10px; padding: 32px 34px; margin-bottom: 28px; }
+  h2 { font-size: 28px; color: #1f3a3d; margin-bottom: 6px; font-weight: normal; }
+  .tag { display: inline-block; font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; margin-bottom: 14px; }
+  .tag.before { background: #fbe9e7; color: #b3261e; }
+  .tag.after { background: #e6f4ea; color: #1e7b34; }
+  p { margin-bottom: 14px; }
+  .code-box { background: #fafafa; border: 1px dashed #c9a86a; border-radius: 6px; padding: 16px 18px; font-family: 'Courier New', monospace; font-size: 16px; margin: 14px 0; word-break: break-all; }
+  .code-box .bad { color: #b3261e; font-weight: bold; }
+  .code-box .good { color: #1e7b34; font-weight: bold; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0; }
+  .contact-card { background: #f7f3ee; border-radius: 8px; padding: 18px; font-family: Arial, sans-serif; }
+  .contact-card h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: #8a6d3b; margin-bottom: 6px; }
+  .contact-card p { font-size: 16px; margin: 0; }
+  .contact-card a { color: #1f3a3d; font-weight: bold; }
+  form label { display: block; font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; margin: 14px 0 5px; }
+  form input, form select, form textarea { width: 100%; padding: 11px 12px; border: 1px solid #c9c2b4; border-radius: 6px; font-size: 15px; font-family: Arial, sans-serif; }
+  form textarea { min-height: 110px; resize: vertical; }
+  form button { margin-top: 20px; background: #1f3a3d; color: #fff; border: none; padding: 13px 30px; font-size: 16px; border-radius: 6px; cursor: pointer; font-family: Arial, sans-serif; }
+  form button:hover { background: #2c5458; }
+  .note { font-family: Arial, sans-serif; font-size: 13px; color: #6b6257; }
+  .success { display: none; background: #e6f4ea; color: #1e7b34; border-radius: 6px; padding: 14px 16px; font-family: Arial, sans-serif; margin-top: 16px; }
+  footer { text-align: center; padding: 26px 20px 40px; font-family: Arial, sans-serif; font-size: 13px; color: #6b6257; }
+  footer a { color: #1f3a3d; }
+  @media (max-width: 640px) { header h1 { font-size: 36px; } .contact-grid { grid-template-columns: 1fr; } section { padding: 24px 20px; } }
+</style>
+</head>
+<body>
+<div class="demo-banner"><strong>Demo / concept fix</strong> — this page is a free-sample demo made to show one fix. It is <strong>not</strong> the business&rsquo;s live site.</div>
+
+<header>
+  <h1>HAIRWORX</h1>
+  <p>Hair, Beauty &amp; Wellness Salon &mdash; Par, Cornwall</p>
+  <span class="award">Gold Winner &mdash; British Hair &amp; Beauty Awards 2025</span>
+</header>
+
+<main>
+  <!-- BEFORE -->
+  <section>
+    <span class="tag before">Before &mdash; as found on the live site</span>
+    <h2>The problem: a leftover template email</h2>
+    <p>The live website at <strong>www.hairworxpar.co.uk</strong> still contains a leftover template link that was never replaced. In the site&rsquo;s footer area a mail link points to a placeholder address:</p>
+    <div class="code-box">&lt;a href=&quot;mailto:<span class="bad">info@mysite.com</span>&quot;&gt;info@mysite.com&lt;/a&gt;</div>
+    <p><strong>info@mysite.com</strong> is the default placeholder address that comes with the website template. It is not a Hairworx address, so a visitor who clicks it would be writing to an address the salon does not own &mdash; and their enquiry would go nowhere.</p>
+    <p class="note">Found on the live homepage (checked 11 December 2026): the page source contains one <code>mailto:info@mysite.com</code> link.</p>
+  </section>
+
+  <!-- AFTER -->
+  <section>
+    <span class="tag after">After &mdash; the demo fix</span>
+    <h2>Corrected contact section</h2>
+    <p>The fix is a single, simple change: replace the placeholder with the salon&rsquo;s real public email address, already shown elsewhere on the site, and present the contact details clearly.</p>
+
+    <div class="code-box">&lt;a href=&quot;mailto:<span class="good">reception@hairworxpar.co.uk</span>&quot;&gt;reception@hairworxpar.co.uk&lt;/a&gt;</div>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>Email</h3>
+        <p><a href="mailto:reception@hairworxpar.co.uk">reception@hairworxpar.co.uk</a></p>
+      </div>
+      <div class="contact-card">
+        <h3>Visit the salon</h3>
+        <p>Harbour Road, Par, Cornwall, PL24 2BB</p>
+      </div>
+      <div class="contact-card">
+        <h3>Opening times</h3>
+        <p>Tue&ndash;Fri 9am&ndash;5pm (Wed until 8pm)<br>Sat 8.30am&ndash;2.30pm<br>Mon &amp; Sun closed</p>
+      </div>
+      <div class="contact-card">
+        <h3>Follow Hairworx</h3>
+        <p><a href="https://www.instagram.com/hairworxpar/" target="_blank" rel="noopener">Instagram</a> &middot; <a href="https://www.facebook.com/hairworxparcornwall/" target="_blank" rel="noopener">Facebook</a></p>
+      </div>
+    </div>
+
+    <h2 style="font-size:22px; margin-top: 8px;">Send a booking enquiry</h2>
+    <p class="note">Front-end demo form only &mdash; it does not send anything. On the live site it would email the salon at reception@hairworxpar.co.uk.</p>
+    <form id="enquiry-form">
+      <label for="name">Your name</label>
+      <input id="name" name="name" type="text" placeholder="e.g. Jane Smith" required>
+      <label for="email">Your email</label>
+      <input id="email" name="email" type="email" placeholder="you@example.com" required>
+      <label for="service">Service you&rsquo;re interested in</label>
+      <select id="service" name="service">
+        <option>Hair &mdash; cut, colour or styling</option>
+        <option>Hair extensions / wig services</option>
+        <option>Beauty, cosmetics or tanning</option>
+        <option>Floatation / holistic therapies</option>
+        <option>Medical &amp; specialist skin services</option>
+        <option>Something else</option>
+      </select>
+      <label for="message">Your message</label>
+      <textarea id="message" name="message" placeholder="Tell us what you&rsquo;d like to book, and a day or time that suits you."></textarea>
+      <button type="submit">Send enquiry</button>
+      <div class="success" id="success">Thank you &mdash; this is a demo, so nothing was sent. On the live site your enquiry would go to reception@hairworxpar.co.uk.</div>
+    </form>
+    <script>
+      document.getElementById('enquiry-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('success').style.display = 'block';
+      });
+    </script>
+  </section>
+
+  <section>
+    <h2 style="font-size:22px;">What changed &mdash; and what didn&rsquo;t</h2>
+    <p><strong>Changed:</strong> one email link &mdash; the placeholder <code>info@mysite.com</code> replaced with the salon&rsquo;s real address <code>reception@hairworxpar.co.uk</code> &mdash; plus a clear contact section and a simple enquiry form so visitors can reach the salon in one click.</p>
+    <p><strong>Unchanged:</strong> everything else. Same business name, same services, same address and opening times from the salon&rsquo;s own site. No rebrand, no new claims.</p>
+    <p class="note">This is a free-sample concept demo. Nothing on this page is live on Hairworx&rsquo;s website, and nothing has been sent to the business.</p>
+  </section>
+</main>
+
+<footer>
+  Demo concept for Hairworx, Par, Cornwall &mdash; see the live site at
+  <a href="https://www.hairworxpar.co.uk/">www.hairworxpar.co.uk</a>.
+  This demo page is not affiliated with or endorsed by the salon.
+</footer>
+</body>
+</html>
