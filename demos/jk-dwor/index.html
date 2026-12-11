@@ -4,126 +4,354 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JK Dwór — Online Order &amp; Booking — DEMO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--green:#2f4a2e;--gold:#b9975b;--cream:#f7f3ea;--ink:#22271f;--muted:#6b6f66;--line:#ddd5c2}
+  :root{
+    --green:#223a20;
+    --green-deep:#152417;
+    --green-soft:#2f4a2e;
+    --gold:#c9a45c;
+    --gold-bright:#e6c87a;
+    --gold-soft:#f3e7c8;
+    --cream:#f7f3ea;
+    --cream-soft:#fdfbf5;
+    --ink:#22271f;
+    --muted:#6b6f66;
+    --line:#e2d9c1;
+    --red:#8a1f1f;
+    --red-bg:#fdf1f0;
+    --red-line:#e5b8b4;
+    --green-bg:#eef5e9;
+    --green-line:#bcd6ae;
+    --shadow:0 10px 30px rgba(21,36,23,.12);
+    --shadow-sm:0 4px 14px rgba(21,36,23,.08);
+    --radius:16px;
+  }
   *{box-sizing:border-box}
-  body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--cream);line-height:1.55}
-  .banner{background:#8a1f1f;color:#fff;text-align:center;padding:12px 16px;font-family:Arial,Helvetica,sans-serif;font-weight:bold;letter-spacing:.04em}
-  .banner small{display:block;font-weight:normal;opacity:.9;margin-top:2px}
-  header{background:var(--green);color:#fff;padding:44px 20px;text-align:center}
-  header h1{margin:0;font-size:42px;letter-spacing:.02em}
-  header p{margin:8px 0 0;color:#e8e2cf;font-family:Arial,Helvetica,sans-serif}
-  header .tag{color:var(--gold);font-style:italic}
-  main{max-width:920px;margin:0 auto;padding:28px 20px 60px}
-  section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px;margin-bottom:28px}
-  h2{color:var(--green);margin-top:0;font-size:26px}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Inter',Arial,Helvetica,sans-serif;color:var(--ink);background:linear-gradient(180deg,#f3ecdb 0%,var(--cream) 240px);line-height:1.6}
+  h1,h2,h3{font-family:'Playfair Display',Georgia,serif}
+
+  /* ---------- DEMO banner ---------- */
+  .banner{background:linear-gradient(90deg,#6d1414,#8a1f1f 50%,#6d1414);color:#fff;text-align:center;padding:14px 18px;font-weight:700;letter-spacing:.05em;font-size:15px;border-bottom:3px solid var(--gold);box-shadow:0 4px 18px rgba(138,31,31,.35)}
+  .banner small{display:block;font-weight:500;opacity:.92;margin-top:3px;font-size:13px;letter-spacing:0}
+
+  /* ---------- Dashboard top bar ---------- */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(21,36,23,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,164,92,.45);box-shadow:0 6px 24px rgba(0,0,0,.25)}
+  .topbar-inner{max-width:1120px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand-mark{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:linear-gradient(135deg,var(--gold),#a9833f);color:#1a241a;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:800;font-size:20px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+  .brand-name{color:#fff;font-family:'Playfair Display',serif;font-size:21px;font-weight:700;letter-spacing:.03em;line-height:1.15;white-space:nowrap}
+  .brand-sub{color:var(--gold);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+  .topbar nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  .topbar nav a{color:#dfe6d8;text-decoration:none;font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:999px;transition:all .2s ease}
+  .topbar nav a:hover{background:rgba(201,164,92,.18);color:#fff}
+  .topbar nav a.active{background:linear-gradient(135deg,var(--gold),#a9833f);color:#1a241a}
+  .demo-chip{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:#1a241a;background:var(--gold-bright);border-radius:999px;padding:6px 12px;white-space:nowrap}
+
+  /* ---------- Hero ---------- */
+  header{background:radial-gradient(1000px 420px at 50% -10%,#3d5c35 0%,var(--green) 55%,var(--green-deep) 100%);color:#fff;padding:72px 24px 84px;text-align:center;position:relative;overflow:hidden}
+  header::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 220px at 50% 0%,rgba(201,164,92,.22),transparent 70%);pointer-events:none}
+  header::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(920px,90%);height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .hero-inner{position:relative;max-width:860px;margin:0 auto}
+  header .tag{color:var(--gold);font-style:italic;font-family:'Playfair Display',serif;font-size:19px;margin:0 0 10px;letter-spacing:.02em}
+  header h1{margin:0;font-size:clamp(48px,8vw,84px);font-weight:800;line-height:1.02;letter-spacing:.01em;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+  header h1 span{background:linear-gradient(120deg,#f3e2ae,var(--gold) 60%,#c9a45c);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-rule{width:84px;height:3px;margin:22px auto 16px;background:linear-gradient(90deg,transparent,var(--gold),transparent);border-radius:2px}
+  header p.lead{margin:0 auto;color:#e8e2cf;font-size:18px;max-width:640px}
+  .hero-cta{margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;text-decoration:none;border-radius:999px;padding:13px 26px;font-weight:700;font-size:15px;transition:all .2s ease;cursor:pointer;border:1px solid transparent}
+  .btn-gold{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:#1a241a;box-shadow:0 8px 22px rgba(201,164,92,.45)}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(201,164,92,.55)}
+  .btn-ghost{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.35)}
+  .btn-ghost:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+
+  /* ---------- Dashboard shell ---------- */
+  main{max-width:1120px;margin:0 auto;padding:0 24px 70px}
+  .dash-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;margin-top:-44px;position:relative;z-index:5}
+
+  /* ---------- Stat / info tiles ---------- */
+  .tiles{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .tile{background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 20px 16px;position:relative;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+  .tile:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(21,36,23,.18)}
+  .tile::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--gold-bright))}
+  .tile-icon{width:42px;height:42px;border-radius:12px;background:var(--green-bg);border:1px solid var(--green-line);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px}
+  .tile-label{font-size:11.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+  .tile-value{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:var(--green);margin-top:4px;line-height:1.25}
+  .tile-note{font-size:13.5px;color:var(--muted);margin-top:3px}
+
+  /* ---------- Panels ---------- */
+  section{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+  section:hover{box-shadow:0 16px 38px rgba(21,36,23,.16)}
+  .panel-head{padding:22px 28px 0;display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+  .panel-head .icon{width:46px;height:46px;flex:0 0 46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px}
+  .panel-body{padding:18px 28px 28px}
+  .panel-body p:first-child{margin-top:0}
+  h2{color:var(--green);margin:0;font-size:27px;line-height:1.25}
   h3{color:var(--green);margin-bottom:6px}
-  .before{border-left:6px solid #8a1f1f}
-  .before ul{margin:10px 0}
-  .before li{margin:6px 0}
-  .after{border-left:6px solid var(--green)}
-  .pill{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:4px 14px;font-family:Arial,sans-serif;font-size:13px;margin-right:8px}
-  .pill.red{background:#8a1f1f}
-  .note{font-family:Arial,Helvetica,sans-serif;font-size:14px;color:var(--muted)}
-  form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
-  label{display:block;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;margin-bottom:5px}
-  input,select,textarea{width:100%;padding:11px 12px;border:1px solid #c9c2ab;border-radius:8px;font-size:16px;font-family:Arial,Helvetica,sans-serif;background:#fffdf6}
+  .panel-kicker{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 4px}
+  .note{font-size:14px;color:var(--muted)}
+
+  .pill{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:5px 15px;font-size:12.5px;font-weight:700;letter-spacing:.06em;margin-bottom:4px}
+  .pill.red{background:var(--red)}
+
+  /* BEFORE / AFTER dashboard cards */
+  .before{grid-column:1/7;border-top:5px solid var(--red);background:linear-gradient(180deg,var(--red-bg) 0%,#fff 130px)}
+  .before .panel-head .icon{background:#f7e3e2;border:1px solid var(--red-line)}
+  .before h2{color:var(--red)}
+  .before ul{margin:12px 0;padding-left:0;list-style:none}
+  .before li{margin:0 0 12px;padding:12px 14px 12px 38px;position:relative;background:#fff;border:1px solid var(--red-line);border-radius:10px;font-size:15px}
+  .before li::before{content:"✕";position:absolute;left:13px;top:12px;color:var(--red);font-weight:800}
+  .before li strong{color:var(--red)}
+
+  .after{grid-column:7/13;border-top:5px solid var(--green);background:linear-gradient(180deg,var(--green-bg) 0%,#fff 130px)}
+  .after .panel-head .icon{background:var(--green-bg);border:1px solid var(--green-line)}
+  .after h2{color:var(--green)}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 6px}
+  .step{border:1px solid var(--line);border-radius:12px;padding:16px 14px;background:var(--cream-soft);transition:transform .2s ease,box-shadow .2s ease;position:relative}
+  .step:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+  .step-num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#a9833f);color:#fff;font-weight:800;font-size:13px;align-items:center;justify-content:center;margin-bottom:8px}
+  .step b{color:var(--green);font-family:'Playfair Display',serif;font-size:16.5px}
+  .step p{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+
+  /* ---------- Form panel ---------- */
+  .form-panel{grid-column:1/-1}
+  .form-panel .panel-head .icon{background:var(--gold-soft);border:1px solid #e5d3a4}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+  .field{background:var(--cream-soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px;transition:border-color .2s ease,box-shadow .2s ease}
+  .field:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,92,.25);background:#fff}
+  label{display:block;font-size:13.5px;font-weight:700;margin-bottom:6px;color:var(--green)}
+  input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cfc6a9;border-radius:9px;font-size:15.5px;font-family:'Inter',Arial,sans-serif;background:#fff;color:var(--ink);transition:border-color .2s ease,box-shadow .2s ease}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,92,.28)}
   .full{grid-column:1/-1}
-  button{grid-column:1/-1;background:var(--green);color:#fff;border:none;border-radius:8px;padding:15px;font-size:18px;font-family:Georgia,serif;cursor:pointer}
-  button:hover{background:#243a23}
-  .success{display:none;background:#eef5e9;border:1px solid var(--green);border-radius:8px;padding:16px;margin-top:18px;font-family:Arial,Helvetica,sans-serif}
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
-  .step{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fffdf6}
-  .step b{color:var(--green)}
-  footer{text-align:center;color:var(--muted);font-family:Arial,Helvetica,sans-serif;font-size:13px;padding:0 20px 30px}
-  @media(max-width:640px){form,.steps{grid-template-columns:1fr}header h1{font-size:32px}}
+  button{grid-column:1/-1;background:linear-gradient(135deg,#3a5c34,var(--green));color:#fff;border:none;border-radius:999px;padding:16px;font-size:17px;font-family:'Playfair Display',serif;font-weight:700;letter-spacing:.03em;cursor:pointer;box-shadow:0 10px 24px rgba(47,74,46,.4);transition:all .2s ease}
+  button:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(47,74,46,.5);background:linear-gradient(135deg,#456a3d,#243a23)}
+  .success{display:none;background:var(--green-bg);border:1px solid var(--green);border-radius:12px;padding:18px 20px;margin-top:20px}
+  .success strong{color:var(--green);font-family:'Playfair Display',serif;font-size:17px}
+
+  /* ---------- Wide info panel ---------- */
+  .wide-panel{grid-column:1/-1}
+  .wide-panel .panel-head .icon{background:var(--gold-soft);border:1px solid #e5d3a4}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .compare-card{border-radius:12px;padding:18px 20px;font-size:15px}
+  .compare-card.good{background:var(--green-bg);border:1px solid var(--green-line)}
+  .compare-card.same{background:var(--cream-soft);border:1px solid var(--line)}
+  .compare-card h3{margin:0 0 6px;font-size:18px}
+  .compare-card p{margin:0}
+
+  footer{max-width:1120px;margin:0 auto;text-align:center;color:var(--muted);font-size:13px;padding:0 24px 34px}
+  footer .foot-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;box-shadow:var(--shadow-sm)}
+  footer strong{color:var(--green)}
+
+  @media(max-width:900px){
+    .tiles{grid-template-columns:repeat(2,1fr)}
+    .before,.after{grid-column:1/-1}
+    .compare{grid-template-columns:1fr}
+  }
+  @media(max-width:640px){
+    form,.steps{grid-template-columns:1fr}
+    header{padding:56px 20px 70px}
+    header h1{font-size:44px}
+    .panel-head,.panel-body{padding-left:20px;padding-right:20px}
+    .tiles{grid-template-columns:1fr}
+    .topbar nav{display:none}
+  }
 </style>
 </head>
 <body>
 <div class="banner">DEMO / CONCEPT FIX — NOT THE BUSINESS'S LIVE SITE<small>This page shows how online ordering and booking could work for JK Dwór. Nothing here is connected to the real business and no request is sent anywhere.</small></div>
 
+<!-- Dashboard top bar -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">JK</div>
+      <div>
+        <div class="brand-name">JK Dwór</div>
+        <div class="brand-sub">Manor Hotel &amp; Restaurant</div>
+      </div>
+    </div>
+    <span class="demo-chip">● DEMO</span>
+    <nav>
+      <a href="#before">Before</a>
+      <a href="#after">After</a>
+      <a href="#booking" class="active">Book / Order</a>
+    </nav>
+  </div>
+</div>
+
 <header>
-  <p class="tag">Manor hotel &amp; restaurant &middot; Łomazy, Poland</p>
-  <h1>JK Dwór</h1>
-  <p>Hotel &middot; Restaurant &middot; 50 hectares of forest, ponds and meadows</p>
+  <div class="hero-inner">
+    <p class="tag">Manor hotel &amp; restaurant &middot; Łomazy, Poland</p>
+    <h1>JK <span>Dwór</span></h1>
+    <div class="hero-rule"></div>
+    <p class="lead">Hotel &middot; Restaurant &middot; 50 hectares of forest, ponds and meadows</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#booking">Book or Order Online</a>
+      <a class="btn btn-ghost" href="#before">See What Changes</a>
+    </div>
+  </div>
 </header>
 
 <main>
-  <!-- BEFORE -->
-  <section class="before">
-    <span class="pill red">BEFORE — as found</span>
-    <h2>Orders can only be placed by SMS text message</h2>
-    <p>On the live site at <strong>jkdwor.pl</strong> there is no online ordering system and no online booking form at all. A guest who wants to order from the restaurant or book a table, a room or an event has to write and send a text message instead.</p>
-    <ul>
-      <li><strong>No online order form</strong> — nothing to fill in on the website.</li>
-      <li><strong>No booking form</strong> — no date, guest-count or room/table choice online.</li>
-      <li><strong>Everything by SMS</strong> — the guest must type the whole request by hand, and the manor must read and answer each message one by one.</li>
-      <li><strong>Easy to lose track</strong> — no written confirmation on screen, no clear record of what was asked for, and no simple way to change a request.</li>
-    </ul>
-    <p class="note">Source: the public website jkdwor.pl, checked 11 December 2026. The demo below changes only this one problem.</p>
-  </section>
+  <div class="dash-grid">
 
-  <!-- AFTER -->
-  <section class="after">
-    <span class="pill">AFTER — the demo fix</span>
-    <h2>Book or order online in one minute</h2>
-    <p>One simple form, on the website, for everything a guest needs: a restaurant table, a room, or an event. The guest fills it in, sends it, and sees a confirmation straight away. No text message needed.</p>
-
-    <div class="steps">
-      <div class="step"><b>1. Choose</b><br>Pick restaurant table, room, or event.</div>
-      <div class="step"><b>2. Fill in</b><br>Name, email, date and number of guests.</div>
-      <div class="step"><b>3. Send</b><br>See a confirmation on screen right away.</div>
+    <!-- Info tiles -->
+    <div class="tiles">
+      <div class="tile">
+        <div class="tile-icon">🏰</div>
+        <div class="tile-label">Property</div>
+        <div class="tile-value">Manor Hotel</div>
+        <div class="tile-note">Hotel &amp; restaurant in Łomazy, Poland</div>
+      </div>
+      <div class="tile">
+        <div class="tile-icon">🌲</div>
+        <div class="tile-label">Grounds</div>
+        <div class="tile-value">50 Hectares</div>
+        <div class="tile-note">Forest, ponds and meadows</div>
+      </div>
+      <div class="tile">
+        <div class="tile-icon">🍽️</div>
+        <div class="tile-label">Booking</div>
+        <div class="tile-value">Table · Room · Event</div>
+        <div class="tile-note">All three in one online form</div>
+      </div>
+      <div class="tile">
+        <div class="tile-icon">⚡</div>
+        <div class="tile-label">Time to Book</div>
+        <div class="tile-value">One Minute</div>
+        <div class="tile-note">No text message needed</div>
+      </div>
     </div>
 
-    <form id="orderForm" action="#" onsubmit="return showConfirm(event)">
-      <div>
-        <label for="name">Your name *</label>
-        <input id="name" name="name" type="text" placeholder="e.g. Anna Kowalska" required>
+    <!-- BEFORE -->
+    <section class="before" id="before">
+      <div class="panel-head">
+        <div class="icon">✕</div>
+        <div>
+          <p class="panel-kicker">Current situation</p>
+          <span class="pill red">BEFORE — as found</span>
+          <h2>Orders can only be placed by SMS text message</h2>
+        </div>
       </div>
-      <div>
-        <label for="email">Email *</label>
-        <input id="email" name="email" type="email" placeholder="you@example.com" required>
+      <div class="panel-body">
+        <p>On the live site at <strong>jkdwor.pl</strong> there is no online ordering system and no online booking form at all. A guest who wants to order from the restaurant or book a table, a room or an event has to write and send a text message instead.</p>
+        <ul>
+          <li><strong>No online order form</strong> — nothing to fill in on the website.</li>
+          <li><strong>No booking form</strong> — no date, guest-count or room/table choice online.</li>
+          <li><strong>Everything by SMS</strong> — the guest must type the whole request by hand, and the manor must read and answer each message one by one.</li>
+          <li><strong>Easy to lose track</strong> — no written confirmation on screen, no clear record of what was asked for, and no simple way to change a request.</li>
+        </ul>
+        <p class="note">Source: the public website jkdwor.pl, checked 11 December 2026. The demo below changes only this one problem.</p>
       </div>
-      <div>
-        <label for="date">Date *</label>
-        <input id="date" name="date" type="date" required>
-      </div>
-      <div>
-        <label for="guests">Number of guests *</label>
-        <input id="guests" name="guests" type="number" min="1" max="60" value="2" required>
-      </div>
-      <div class="full">
-        <label for="type">Order / booking type *</label>
-        <select id="type" name="type" required>
-          <option value="">Please choose…</option>
-          <option>Restaurant table</option>
-          <option>Room booking</option>
-          <option>Event / celebration</option>
-        </select>
-      </div>
-      <div class="full">
-        <label for="requests">Special requests</label>
-        <textarea id="requests" name="requests" rows="4" placeholder="Anything the manor should know — for example arrival time, dietary needs, or a celebration."></textarea>
-      </div>
-      <button type="submit">Send booking / order request</button>
-    </form>
+    </section>
 
-    <div class="success" id="confirmBox" role="status">
-      <strong>Thank you — your request has been received (demo).</strong><br>
-      This is a front-end demo only, so nothing was sent to the manor. In the live version, the manor would reply by email to confirm your booking or order.
-    </div>
-    <p class="note">Demo note: this form is front-end only — it does not send data anywhere and does not take payment. No prices, dishes or room details are shown here, because none were added to this demo.</p>
-  </section>
+    <!-- AFTER -->
+    <section class="after" id="after">
+      <div class="panel-head">
+        <div class="icon">✓</div>
+        <div>
+          <p class="panel-kicker">The demo fix</p>
+          <span class="pill">AFTER — the demo fix</span>
+          <h2>Book or order online in one minute</h2>
+        </div>
+      </div>
+      <div class="panel-body">
+        <p>One simple form, on the website, for everything a guest needs: a restaurant table, a room, or an event. The guest fills it in, sends it, and sees a confirmation straight away. No text message needed.</p>
 
-  <section>
-    <h2>What this fix changes — and what it does not</h2>
-    <p><strong>Changes:</strong> guests can order and book online, any time, without sending an SMS; every request arrives in the same written form, with the date, guest count and type already filled in.</p>
-    <p><strong>Does not change:</strong> the name, the look of the manor, the rooms, the restaurant or anything else on the site. This demo fixes only the missing online ordering and booking.</p>
-  </section>
+        <div class="steps">
+          <div class="step"><span class="step-num">1</span><br><b>Choose</b><p>Pick restaurant table, room, or event.</p></div>
+          <div class="step"><span class="step-num">2</span><br><b>Fill in</b><p>Name, email, date and number of guests.</p></div>
+          <div class="step"><span class="step-num">3</span><br><b>Send</b><p>See a confirmation on screen right away.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORM PANEL -->
+    <section class="form-panel" id="booking">
+      <div class="panel-head">
+        <div class="icon">✎</div>
+        <div>
+          <p class="panel-kicker">Online booking &amp; ordering</p>
+          <h2>Your booking / order request</h2>
+        </div>
+      </div>
+      <div class="panel-body">
+        <p class="note" style="margin-top:0">Fill in the form below — it takes about one minute.</p>
+        <form id="orderForm" action="#" onsubmit="return showConfirm(event)">
+          <div class="field">
+            <label for="name">Your name *</label>
+            <input id="name" name="name" type="text" value="JK Dwór" required>
+          </div>
+          <div class="field">
+            <label for="email">Email *</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required>
+          </div>
+          <div class="field">
+            <label for="date">Date *</label>
+            <input id="date" name="date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="guests">Number of guests *</label>
+            <input id="guests" name="guests" type="number" min="1" max="60" value="2" required>
+          </div>
+          <div class="field full">
+            <label for="type">Order / booking type *</label>
+            <select id="type" name="type" required>
+              <option value="">Please choose…</option>
+              <option>Restaurant table</option>
+              <option>Room booking</option>
+              <option>Event / celebration</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="requests">Special requests</label>
+            <textarea id="requests" name="requests" rows="4" placeholder="Anything the manor should know — for example arrival time, dietary needs, or a celebration."></textarea>
+          </div>
+          <button type="submit">Send booking / order request</button>
+        </form>
+
+        <div class="success" id="confirmBox" role="status">
+          <strong>Thank you — your request has been received (demo).</strong><br>
+          This is a front-end demo only, so nothing was sent to the manor. In the live version, the manor would reply by email to confirm your booking or order.
+        </div>
+        <p class="note">Demo note: this form is front-end only — it does not send data anywhere and does not take payment. No prices, dishes or room details are shown here, because none were added to this demo.</p>
+      </div>
+    </section>
+
+    <!-- WHAT CHANGES PANEL -->
+    <section class="wide-panel">
+      <div class="panel-head">
+        <div class="icon">◈</div>
+        <div>
+          <p class="panel-kicker">Summary</p>
+          <h2>What this fix changes — and what it does not</h2>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="compare">
+          <div class="compare-card good">
+            <h3>✓ Changes</h3>
+            <p>Guests can order and book online, any time, without sending an SMS; every request arrives in the same written form, with the date, guest count and type already filled in.</p>
+          </div>
+          <div class="compare-card same">
+            <h3>— Does not change</h3>
+            <p>The name, the look of the manor, the rooms, the restaurant or anything else on the site. This demo fixes only the missing online ordering and booking.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
 </main>
 
 <footer>
-  DEMO / concept fix — not the business's live site. JK Dwór is a real manor hotel and restaurant in Łomazy, Poland (jkdwor.pl). This demo was made as a free sample and is not live on their website.
+  <div class="foot-card">
+    <strong>DEMO / concept fix</strong> — not the business's live site. JK Dwór is a real manor hotel and restaurant in Łomazy, Poland (jkdwor.pl). This demo was made as a free sample and is not live on their website.
+  </div>
 </footer>
 
 <script>
