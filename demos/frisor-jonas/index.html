@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frisør Jonas — Demo Fix: Updated Footer + Contact Form</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, 'Times New Roman', serif; color: #222; background: #f4f1ec; line-height: 1.6; }
+  .demo-banner { background: #b45309; color: #fff; text-align: center; padding: 14px 20px; font-family: Arial, sans-serif; font-size: 15px; font-weight: bold; letter-spacing: .5px; }
+  .demo-banner span { display: block; font-weight: normal; font-size: 13px; margin-top: 4px; }
+  header.hero { background: #1c2b3a; color: #fff; text-align: center; padding: 56px 20px 48px; }
+  header.hero h1 { font-size: 44px; letter-spacing: 2px; }
+  header.hero p.tagline { font-size: 19px; color: #d8c9a3; margin-top: 10px; font-style: italic; }
+  header.hero p.meta { font-family: Arial, sans-serif; font-size: 14px; color: #b9c4cf; margin-top: 18px; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+  section.panel { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 28px 30px; margin-bottom: 36px; }
+  .label { display: inline-block; font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; letter-spacing: 1px; padding: 5px 12px; border-radius: 20px; margin-bottom: 16px; }
+  .label.before { background: #fde8e8; color: #991b1b; border: 1px solid #f5c2c2; }
+  .label.after { background: #e6f4ea; color: #166534; border: 1px solid #a7d7b5; }
+  h2 { font-size: 26px; margin-bottom: 10px; }
+  p { margin-bottom: 12px; }
+  .note { font-family: Arial, sans-serif; font-size: 14px; color: #555; }
+  /* --- BEFORE mock footer --- */
+  .mock-site { border: 1px solid #ccc; border-radius: 8px; overflow: hidden; margin-top: 18px; }
+  .mock-site .mock-head { background: #1c2b3a; color: #fff; padding: 16px 20px; font-size: 20px; letter-spacing: 1px; }
+  .mock-site .mock-body { padding: 22px 20px; background: #fafafa; }
+  .mock-site .mock-body h3 { font-size: 20px; margin-bottom: 6px; }
+  .mock-footer { background: #111; color: #bbb; padding: 18px 20px; font-family: Arial, sans-serif; font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .mock-footer .old { color: #f87171; font-weight: bold; }
+  .mock-footer .new { color: #4ade80; font-weight: bold; }
+  .no-form { background: #fff7ed; border: 1px dashed #d97706; border-radius: 8px; padding: 16px 18px; margin-top: 16px; font-family: Arial, sans-serif; font-size: 15px; }
+  .no-form strong { color: #92400e; }
+  /* --- AFTER: contact form --- */
+  form.contact { margin-top: 20px; }
+  form.contact label { display: block; font-family: Arial, sans-serif; font-weight: bold; font-size: 14px; margin: 14px 0 5px; }
+  form.contact input, form.contact textarea { width: 100%; padding: 11px 12px; border: 1px solid #bbb; border-radius: 6px; font-size: 16px; font-family: Arial, sans-serif; }
+  form.contact textarea { min-height: 120px; resize: vertical; }
+  form.contact button { margin-top: 18px; background: #1c2b3a; color: #fff; border: none; padding: 13px 28px; font-size: 16px; border-radius: 6px; cursor: pointer; font-family: Arial, sans-serif; }
+  form.contact button:hover { background: #2c4258; }
+  .form-note { font-family: Arial, sans-serif; font-size: 13px; color: #666; margin-top: 10px; }
+  .form-success { display: none; background: #e6f4ea; border: 1px solid #a7d7b5; color: #166534; border-radius: 8px; padding: 14px 18px; margin-top: 18px; font-family: Arial, sans-serif; }
+  .hours { font-family: Arial, sans-serif; font-size: 14px; color: #444; background: #f4f1ec; border-radius: 8px; padding: 14px 18px; margin-top: 16px; }
+  footer.page-foot { text-align: center; font-family: Arial, sans-serif; font-size: 13px; color: #777; padding: 0 20px 40px; }
+</style>
+</head>
+<body>
+
+<div class="demo-banner">
+  DEMO / CONCEPT FIX — NOT THE BUSINESS'S LIVE SITE
+  <span>This page shows a proposed fix for Frisør Jonas. It is a free sample demo only and is not connected to the salon's real website.</span>
+</div>
+
+<header class="hero">
+  <h1>Frisør Jonas</h1>
+  <p class="tagline">Quality-conscious hair salon in Aarhus N</p>
+  <p class="meta">Åbogade 3, 8200 Aarhus &nbsp;·&nbsp; Mon–Fri 9:30–18:00 &nbsp;·&nbsp; Sat 9:00–15:00 &nbsp;·&nbsp; Sun closed</p>
+</header>
+
+<main>
+
+  <!-- ============ BEFORE ============ -->
+  <section class="panel" id="before">
+    <span class="label before">BEFORE — AS FOUND ON THE LIVE SITE</span>
+    <h2>The problem</h2>
+    <p>Two small things make the salon's website look out of date:</p>
+    <p><strong>1. The footer still says &copy; 2023.</strong> The site has not been updated in three years, so a first-time visitor may wonder whether the salon is still open.</p>
+    <p><strong>2. There is no contact form.</strong> The live site contains no form at all — a visitor who wants to ask about a booking has to write an email by hand.</p>
+
+    <div class="mock-site">
+      <div class="mock-head">Frisør Jonas</div>
+      <div class="mock-body">
+        <h3>Welcome to Frisør Jonas</h3>
+        <p class="note">Quality-conscious hair salon in Aarhus N — run by Nazir, trained hairdresser with 8 years of experience, next to Storcenter Nord.</p>
+      </div>
+      <div class="mock-footer">
+        <span class="old">&copy; Frisør Jonas &ndash; 2023</span>
+        <span>info@frisoerjonas.dk</span>
+      </div>
+    </div>
+
+    <div class="no-form">
+      <strong>No contact form found:</strong> the live site's code contains zero &lt;form&gt; elements and zero input fields.
+      (Checked on the public site, frisoerjonas.dk.)
+    </div>
+  </section>
+
+  <!-- ============ AFTER ============ -->
+  <section class="panel" id="after">
+    <span class="label after">AFTER — DEMO FIX (CONCEPT ONLY)</span>
+    <h2>The fix — same page, two changes</h2>
+    <p><strong>1. Updated footer:</strong> the copyright now reads &copy; 2026, with the salon's real public email address.</p>
+    <p><strong>2. New contact / booking-enquiry form:</strong> name, email and message — so customers can get in touch in seconds.</p>
+
+    <div class="mock-site">
+      <div class="mock-head">Frisør Jonas</div>
+      <div class="mock-body">
+        <h3>Welcome to Frisør Jonas</h3>
+        <p class="note">Quality-conscious hair salon in Aarhus N — run by Nazir, trained hairdresser with 8 years of experience, next to Storcenter Nord.</p>
+
+        <form class="contact" id="contactForm" action="#" method="post" onsubmit="return demoSubmit(event)">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" placeholder="e.g. Anna Jensen" required>
+
+          <label for="email">Your email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+          <label for="message">Message / booking enquiry</label>
+          <textarea id="message" name="message" placeholder="Hi, I'd like to ask about a haircut appointment…" required></textarea>
+
+          <button type="submit">Send enquiry</button>
+          <p class="form-note">Demo form — front-end only. Nothing is sent anywhere in this demo.</p>
+        </form>
+        <div class="form-success" id="formSuccess">Thank you! This is a demo, so your message was not sent — on the live site it would go to info@frisoerjonas.dk.</div>
+      </div>
+      <div class="mock-footer">
+        <span class="new">&copy; Frisør Jonas &ndash; 2026</span>
+        <span>info@frisoerjonas.dk</span>
+      </div>
+    </div>
+
+    <div class="hours">
+      <strong>Opening hours (from the salon's public site):</strong><br>
+      Monday–Friday 9:30–18:00 &nbsp;·&nbsp; Saturday 9:00–15:00 &nbsp;·&nbsp; Sunday closed
+    </div>
+  </section>
+
+</main>
+
+<footer class="page-foot">
+  Free sample demo prepared for Frisør Jonas, Aarhus — concept fix only, not the business's live site.<br>
+  Salon details shown here come only from the salon's public website (frisoerjonas.dk).
+</footer>
+
+<script>
+  function demoSubmit(e) {
+    e.preventDefault();
+    document.getElementById('formSuccess').style.display = 'block';
+    document.getElementById('contactForm').reset();
+    return false;
+  }
+</script>
+
+</body>
+</html>
