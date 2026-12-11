@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kapsalon de Kap-Zone — Secure Demo (Concept Fix)</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Georgia,'Times New Roman',serif;color:#2b2b2b;background:#f7f3ee;line-height:1.6}
+  .demo-banner{background:#8a1f1f;color:#fff;text-align:center;padding:12px 16px;font-family:Arial,sans-serif;font-size:15px;font-weight:bold;letter-spacing:.4px}
+  .demo-banner span{display:block;font-weight:normal;font-size:13px;opacity:.92}
+  header{background:#1f3a2d;color:#fff;text-align:center;padding:44px 20px 36px}
+  header h1{font-size:42px;letter-spacing:1px}
+  header p{font-family:Arial,sans-serif;font-size:17px;opacity:.92;margin-top:8px}
+  .secure-bar{background:#e8f5e9;border-bottom:3px solid #2e7d32;font-family:Arial,sans-serif;padding:12px 20px;text-align:center;font-size:16px;color:#1b5e20}
+  .secure-bar .lock{font-size:20px}
+  .secure-bar code{background:#fff;border:1px solid #a5d6a7;border-radius:4px;padding:2px 8px;font-size:15px}
+  main{max-width:960px;margin:0 auto;padding:32px 20px 48px}
+  section{background:#fff;border:1px solid #e0d8cf;border-radius:10px;padding:28px;margin-bottom:28px}
+  h2{color:#1f3a2d;font-size:26px;margin-bottom:12px}
+  h2 .tag{font-family:Arial,sans-serif;font-size:12px;vertical-align:middle;background:#eee;border-radius:4px;padding:3px 8px;margin-left:8px;letter-spacing:1px}
+  .before{border-left:6px solid #c62828}
+  .before h2{color:#8a1f1f}
+  .after{border-left:6px solid #2e7d32}
+  .warn-box{background:#fdecea;border:1px solid #e57373;border-radius:8px;padding:16px 18px;font-family:Arial,sans-serif;margin:14px 0}
+  .warn-box b{color:#8a1f1f}
+  .browser-mock{border:1px solid #ccc;border-radius:8px;overflow:hidden;font-family:Arial,sans-serif;margin:14px 0}
+  .browser-mock .bar{background:#ececec;padding:10px 14px;font-size:14px;color:#555}
+  .browser-mock .bar .not-secure{color:#c62828;font-weight:bold}
+  .browser-mock .body{padding:18px;background:#fff;color:#444}
+  .ok{color:#2e7d32;font-weight:bold}
+  ul{margin:10px 0 10px 22px}
+  li{margin-bottom:6px}
+  .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:14px}
+  .card{border:1px solid #e0d8cf;border-radius:8px;padding:18px;background:#faf7f2}
+  .card h3{color:#1f3a2d;margin-bottom:6px;font-size:19px}
+  .card p{font-family:Arial,sans-serif;font-size:14px}
+  form{font-family:Arial,sans-serif;margin-top:14px}
+  label{display:block;font-weight:bold;margin:14px 0 5px;font-size:14px}
+  input,textarea{width:100%;padding:12px;border:1px solid #bbb;border-radius:6px;font-size:15px;font-family:Arial,sans-serif}
+  input:focus,textarea:focus{outline:2px solid #2e7d32;border-color:#2e7d32}
+  button{background:#1f3a2d;color:#fff;border:none;border-radius:6px;padding:13px 28px;font-size:16px;cursor:pointer;margin-top:18px}
+  button:hover{background:#2e7d32}
+  .form-note{font-size:13px;color:#666;margin-top:12px}
+  #form-ok{display:none;background:#e8f5e9;border:1px solid #2e7d32;color:#1b5e20;border-radius:8px;padding:16px;margin-top:16px;font-family:Arial,sans-serif}
+  footer{text-align:center;font-family:Arial,sans-serif;font-size:13px;color:#777;padding:24px 16px 32px}
+  footer a{color:#1f3a2d}
+  @media (max-width:600px){
+    header h1{font-size:30px}
+    header{padding:32px 16px 26px}
+    section{padding:20px 16px}
+    h2{font-size:22px}
+  }
+</style>
+</head>
+<body>
+<div class="demo-banner">DEMO / CONCEPT FIX — NOT THE BUSINESS'S LIVE SITE
+<span>This page shows how the fix would look. It is a free-sample demo only and is not live on kapzone.nl.</span></div>
+
+<header>
+  <h1>Kapsalon de Kap-Zone</h1>
+  <p>Hair salon in Harderwijk, Netherlands — a familiar name in Harderwijk for more than 20 years.</p>
+</header>
+
+<div class="secure-bar"><span class="lock">🔒</span> <strong>Secure connection</strong> &nbsp; <code>https://www.kapzone.nl/</code> &nbsp;— padlock shown, connection encrypted</div>
+
+<main>
+
+  <!-- BEFORE -->
+  <section class="before">
+    <h2>BEFORE — as found <span class="tag">THE PROBLEM</span></h2>
+    <p>The salon's real website is served over <strong>plain HTTP only</strong> — there is no HTTPS version. When visitors open it, the browser shows a <strong>“Not Secure”</strong> warning next to the address:</p>
+    <div class="browser-mock">
+      <div class="bar"><span class="not-secure">⚠ Not Secure</span> &nbsp;|&nbsp; http://www.kapzone.nl/</div>
+      <div class="body">Welcome to the hair salon in Harderwijk…<br><em>(the live site, as found — plain HTTP, no padlock)</em></div>
+    </div>
+    <div class="warn-box"><b>Why it matters:</b> the “Not Secure” warning makes the salon look unsafe to new visitors, and anything typed on the site is not encrypted. Many people leave a site as soon as they see that warning — before they ever book an appointment.</div>
+    <p>The demo below shows the same salon page rebuilt as a secure, modern, HTTPS-ready version — with a working contact form so visitors can get in touch.</p>
+  </section>
+
+  <!-- AFTER -->
+  <section class="after">
+    <h2>AFTER — the secure version <span class="tag">DEMO FIX</span></h2>
+    <p><span class="ok">✔ Served over HTTPS</span> — padlock in the address bar, connection encrypted, no “Not Secure” warning.<br>
+    <span class="ok">✔ Mobile-friendly</span> — the page adjusts to phones and tablets (responsive layout).<br>
+    <span class="ok">✔ Contact form</span> — visitors can send a message without hunting for an email address.</p>
+
+    <div class="services">
+      <div class="card"><h3>Hair Salon</h3><p>Welcome to our hair salon in Harderwijk. Appointments are made by arrangement — book your visit and we will take care of the rest.</p></div>
+      <div class="card"><h3>Nails &amp; Gel Polish</h3><p>We also do nails with gel polish (Joëlle Boone). See the Gellak page on the salon's site for more information.</p></div>
+      <div class="card"><h3>Jewellery Webshop</h3><p>Tara Boone has a jewellery webshop — see the “Sieraden webshop” page on the salon's site for more information.</p></div>
+    </div>
+  </section>
+
+  <!-- CONTACT FORM -->
+  <section class="after">
+    <h2>Contact the salon <span class="tag">NEW IN THIS DEMO</span></h2>
+    <p>Send a message to the salon. Messages go to the salon's public email address, <a href="mailto:kapzone@kapzone.nl">kapzone@kapzone.nl</a>.</p>
+    <form id="contact-form">
+      <label for="name">Your name</label>
+      <input type="text" id="name" name="name" placeholder="Your name" required>
+      <label for="email">Your email</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" required>
+      <label for="message">Your message</label>
+      <textarea id="message" name="message" rows="5" placeholder="Hello, I would like to make an appointment…" required></textarea>
+      <button type="submit">Send message</button>
+    </form>
+    <div id="form-ok">Thank you — your message is ready to send. (Demo form: front-end only. On the live site this would send your message to kapzone@kapzone.nl.)</div>
+    <p class="form-note">Demo note: this form is front-end only and does not send email from this demo page. It shows how the contact form would look and work on the secure version of the site.</p>
+  </section>
+
+</main>
+
+<footer>
+  Demo / concept fix for Kapsalon de Kap-Zone, Harderwijk — free sample, not the business's live site.<br>
+  The salon's live site remains at http://www.kapzone.nl/ until the business chooses to move it to HTTPS.
+</footer>
+
+<script>
+  document.getElementById('contact-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('form-ok').style.display = 'block';
+    this.reset();
+  });
+</script>
+</body>
+</html>
