@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AERLIN — KPI Copy Fix Demo | Berlin, Germany</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --sky: #0284c7; --sky-soft: #38bdf8; --sky-deep: #075985; --steel: #334155; --steel-soft: #64748b;
+    --bg: #f2f6f9; --panel: #ffffff; --panel-2: #f8fafc; --panel-3: #eef4f8;
+    --ink: #0f172a; --muted: #475569; --muted-dark: #94a3b8;
+    --line: rgba(2,132,199,.35); --line-soft: rgba(15,23,42,.10);
+    --green: #16a34a; --green-bg: rgba(22,163,74,.09); --green-line: rgba(22,163,74,.45);
+    --red: #dc2626; --red-bg: rgba(220,38,38,.08); --red-line: rgba(220,38,38,.45);
+    --amber: #d97706; --amber-bg: rgba(217,119,6,.09); --amber-line: rgba(217,119,6,.45);
+    --radius: 16px;
+  }
+  body { font-family: 'Inter', Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  a { color: var(--sky); }
+  /* --- DEMO banner --- */
+  .demo-banner { background: linear-gradient(90deg, #075985, #0284c7, #075985); color: #fff; text-align: center; padding: 13px 20px; font-size: 14px; letter-spacing: .03em; border-bottom: 2px solid #38bdf8; }
+  .demo-banner strong { text-transform: uppercase; letter-spacing: .08em; }
+  /* --- Top bar --- */
+  .topbar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 28px; background: rgba(242,246,249,.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line-soft); }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .mark { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: linear-gradient(135deg, #0284c7, #075985); color: #fff; box-shadow: 0 6px 18px rgba(2,132,199,.4); }
+  .brand b { font-size: 17px; letter-spacing: .14em; display: block; line-height: 1.15; text-transform: uppercase; }
+  .brand span { font-size: 12px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+  .topbar .pill { font-size: 12px; font-weight: 600; color: var(--sky-deep); border: 1px solid var(--line); background: rgba(2,132,199,.08); padding: 6px 12px; border-radius: 999px; }
+  /* --- Hero --- */
+  .hero { max-width: 1080px; margin: 0 auto; padding: 56px 24px 8px; }
+  .hero .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--sky-deep); border: 1px solid var(--line); background: rgba(2,132,199,.07); padding: 7px 14px; border-radius: 999px; margin-bottom: 20px; }
+  .hero h1 { font-size: 44px; line-height: 1.12; font-weight: 800; letter-spacing: -.02em; max-width: 840px; }
+  .hero h1 em { font-style: normal; color: var(--sky); }
+  .hero p.lead { margin-top: 16px; font-size: 17px; color: var(--muted); max-width: 800px; }
+  .hero p.lead b { color: var(--ink); }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .meta .chip { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); background: var(--panel); border: 1px solid var(--line-soft); padding: 8px 13px; border-radius: 999px; }
+  .meta .chip svg { flex: none; }
+  /* --- Sections --- */
+  .section { max-width: 1080px; margin: 0 auto; padding: 34px 24px 8px; }
+  .section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .section-head .tag { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 6px 11px; border-radius: 8px; }
+  .tag-before { color: var(--red); background: var(--red-bg); border: 1px solid var(--red-line); }
+  .tag-after { color: var(--green); background: var(--green-bg); border: 1px solid var(--green-line); }
+  .section-head h2 { font-size: 24px; font-weight: 800; letter-spacing: -.01em; }
+  .section-sub { color: var(--muted); font-size: 15px; margin-bottom: 18px; max-width: 840px; }
+  .card { background: var(--panel); border: 1px solid var(--line-soft); border-radius: var(--radius); overflow: hidden; box-shadow: 0 2px 10px rgba(15,23,42,.05); }
+  .card-before { border-color: var(--red-line); }
+  .card-after { border-color: var(--green-line); }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line-soft); background: var(--panel-2); }
+  .card-head b { font-size: 15px; }
+  .card-head .mini { font-size: 12px; color: var(--muted); }
+  .card-body { padding: 20px; }
+  /* --- KPI cards --- */
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .kpi { position: relative; background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 14px; padding: 22px; overflow: hidden; }
+  .kpi.bad { border-color: var(--red-line); }
+  .kpi.good { border-color: var(--green-line); }
+  .kpi .k-icon { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 14px; background: rgba(2,132,199,.10); color: var(--sky); }
+  .kpi.bad .k-icon { background: var(--red-bg); color: var(--red); }
+  .kpi.good .k-icon { background: var(--green-bg); color: var(--green); }
+  .kpi .k-label { font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .kpi h3 { font-size: 21px; line-height: 1.35; font-weight: 700; }
+  .kpi h3 mark { background: rgba(220,38,38,.16); color: var(--red); padding: 1px 5px; border-radius: 5px; }
+  .kpi.good h3 mark { background: rgba(22,163,74,.14); color: var(--green); padding: 1px 5px; border-radius: 5px; }
+  .kpi p { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+  .kpi .k-count { margin-top: 14px; font-size: 12.5px; color: var(--muted-dark); font-family: 'JetBrains Mono', monospace; }
+  .kpi .k-count.bad-count { color: var(--red); font-weight: 600; }
+  .kpi .k-count.good-count { color: var(--green); font-weight: 600; }
+  .issues { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 16px; }
+  .issue { display: flex; gap: 11px; background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 12px; padding: 14px 15px; }
+  .issue .ic { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--red-bg); color: var(--red); }
+  .issue.good .ic { background: var(--green-bg); color: var(--green); }
+  .issue b { display: block; font-size: 14px; margin-bottom: 2px; }
+  .issue span { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .verified-badge { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; color: var(--green); background: var(--green-bg); border: 1px solid var(--green-line); padding: 6px 11px; border-radius: 999px; }
+  .footnote { margin-top: 16px; padding: 14px 16px; background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 12px; font-size: 13.5px; color: var(--muted); display: flex; gap: 10px; align-items: flex-start; }
+  .footnote svg { flex: none; margin-top: 2px; color: var(--green); }
+  .footnote b { color: var(--ink); }
+  .quote-strip { margin-top: 16px; background: var(--panel-3); border: 1px dashed var(--red-line); border-radius: 12px; padding: 14px 16px; font-size: 13.5px; color: var(--muted); }
+  .quote-strip code { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--ink); background: #fff; border: 1px solid var(--line-soft); padding: 2px 7px; border-radius: 6px; }
+  /* --- Summary --- */
+  .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .summary-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 32px; } }
+  .sum-card { background: var(--panel); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 20px; box-shadow: 0 2px 10px rgba(15,23,42,.05); }
+  .sum-card h3 { font-size: 15px; margin-bottom: 12px; display: flex; align-items: center; gap: 9px; }
+  .sum-card ul { list-style: none; }
+  .sum-card li { display: flex; gap: 9px; font-size: 14px; color: var(--muted); padding: 6px 0; line-height: 1.55; }
+  .sum-card li svg { flex: none; margin-top: 3px; }
+  .sum-card li b { color: var(--ink); }
+  footer { max-width: 1080px; margin: 0 auto; padding: 40px 24px 48px; color: var(--muted-dark); font-size: 13px; text-align: center; }
+  footer .rule { height: 1px; background: var(--line-soft); margin-bottom: 22px; }
+</style>
+</head>
+<body>
+
+<div class="demo-banner"><strong>Demo / Concept Fix</strong> — this page is a free-sample demo made to show one fix. It is <u>not</u> the business&rsquo;s live site.</div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19h19"/><path d="M4 16.5 20 6.5c.8-.5.4-1.6-.6-1.5L5 7.5 3 15.5c-.2 1 .9 1.6 1.7 1Z"/><path d="M9 13.5 13 9"/></svg>
+    </div>
+    <div><b>AERLIN</b><span>Flying-wing aircraft &middot; Berlin</span></div>
+  </div>
+  <div class="pill">KPI copy fix &middot; Demo</div>
+</header>
+
+<section class="hero">
+  <div class="kicker">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    Prepared for AERLIN &middot; 12 December 2026
+  </div>
+  <h1>Your KPI section says <em>&ldquo;Fuel cosumption&rdquo;</em> &mdash; twice.</h1>
+  <p class="lead">On <b>aerlin.com</b>, the KPI section &mdash; the numbers that sell a flying-wing aircraft &mdash; carries a spelling typo in <b>&ldquo;Fuel cosumption low cruise&rdquo;</b>, repeated twice, and an inconsistent heading, <b>&ldquo;Multiple aviation market.&rdquo;</b>, sitting right next to the correct <b>&ldquo;Multiple aviation markets.&rdquo;</b> AERLIN is a <b>flying-wing aircraft startup founded in 2025</b> with a <b>seed round in September 2026</b>: right now, investors and partners are reading these pages closely, and a typo in the headline figures is the kind of small thing that makes a careful reader doubt the big numbers. The fix below corrects the copy and makes the headings consistent &mdash; nothing else touched.</p>
+  <div class="meta">
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Found live on aerlin.com</span>
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> &ldquo;cosumption&rdquo; confirmed 2&times; in the KPI section</span>
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> No live site changed</span>
+  </div>
+</section>
+
+<!-- BEFORE -->
+<section class="section">
+  <div class="section-head"><span class="tag tag-before">Before</span><h2>As it is live today</h2></div>
+  <p class="section-sub">The KPI section on aerlin.com, exactly as visitors see it &mdash; the two problem lines quoted verbatim, with where each one appears.</p>
+  <div class="card card-before">
+    <div class="card-head"><b>aerlin.com &middot; KPI section</b><span class="mini">Verified live 12 December 2026</span></div>
+    <div class="card-body">
+      <div class="kpis">
+        <div class="kpi bad">
+          <div class="k-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 9.7 12 2.7 12 2.7Z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/></svg></div>
+          <div class="k-label">KPI &middot; Efficiency</div>
+          <h3>Fuel <mark>cosumption</mark> low cruise</h3>
+          <p>The efficiency headline of the flying wing &mdash; spelled wrong.</p>
+          <div class="k-count bad-count">Typo appears &times;2 in the KPI section</div>
+        </div>
+        <div class="kpi bad">
+          <div class="k-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg></div>
+          <div class="k-label">KPI &middot; Markets</div>
+          <h3>Multiple aviation <mark>market.</mark></h3>
+          <p>Missing the plural &ldquo;s&rdquo; &mdash; and inconsistent with the correct version used elsewhere on the same page.</p>
+          <div class="k-count bad-count">Appears &times;1 &mdash; correct form appears &times;1</div>
+        </div>
+      </div>
+      <div class="quote-strip">Quoted verbatim from the live KPI section: <code>Fuel cosumption low cruise</code> (&times;2) and <code>Multiple aviation market.</code> (&times;1, alongside the correct <code>Multiple aviation markets.</code> &times;1).</div>
+      <div class="issues">
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>
+          <div><b>Twice, not once</b><span>&ldquo;cosumption&rdquo; repeats in the KPI section, so it reads as carelessness rather than a one-off slip.</span></div>
+        </div>
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></div>
+          <div><b>Inconsistent headings</b><span>&ldquo;market.&rdquo; and &ldquo;markets.&rdquo; both appear &mdash; the section contradicts itself.</span></div>
+        </div>
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <div><b>Worst possible moment</b><span>After a September 2026 seed round, investors and partners are reading the KPI figures first.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AFTER -->
+<section class="section">
+  <div class="section-head"><span class="tag tag-after">After &mdash; the demo fix</span><h2>The same KPI cards, corrected</h2></div>
+  <p class="section-sub">Same cards, same order, same meaning &mdash; spelling fixed, headings consistent, dashboard-style polish with an icon on every card.</p>
+  <div class="card card-after">
+    <div class="card-head">
+      <b>aerlin.com &middot; KPI section &mdash; corrected</b>
+      <span class="verified-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Copy verified</span>
+    </div>
+    <div class="card-body">
+      <div class="kpis">
+        <div class="kpi good">
+          <div class="k-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 9.7 12 2.7 12 2.7Z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/></svg></div>
+          <div class="k-label">KPI &middot; Efficiency</div>
+          <h3>Fuel <mark>consumption</mark> low cruise</h3>
+          <p>The efficiency headline of the flying wing &mdash; spelled correctly, in both places it appears.</p>
+          <div class="k-count good-count">Corrected in both occurrences (&times;2)</div>
+        </div>
+        <div class="kpi good">
+          <div class="k-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg></div>
+          <div class="k-label">KPI &middot; Markets</div>
+          <h3>Multiple aviation <mark>markets.</mark></h3>
+          <p>One consistent plural heading across the whole section &mdash; matching the correct version already on the page.</p>
+          <div class="k-count good-count">Now consistent &mdash; &ldquo;markets.&rdquo; everywhere</div>
+        </div>
+      </div>
+      <div class="footnote">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14l-3-3"/></svg>
+        <div><b>Honest note:</b> only the two quoted lines were corrected &mdash; no figures, claims or other copy were added or changed, because no other KPI values were part of this fix. The card labels (&ldquo;Efficiency&rdquo;, &ldquo;Markets&rdquo;) are short topic lines added only to keep the dashboard layout tidy.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section class="section">
+  <div class="section-head"><h2>Summary</h2></div>
+  <p class="section-sub">What changed &mdash; and what didn&rsquo;t.</p>
+  <div class="summary-grid">
+    <div class="sum-card">
+      <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Changed</h3>
+      <ul>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>&ldquo;cosumption&rdquo; &rarr; &ldquo;consumption&rdquo;</b> &mdash; fixed in both occurrences in the KPI section.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>&ldquo;Multiple aviation market.&rdquo; &rarr; &ldquo;Multiple aviation markets.&rdquo;</b> &mdash; headings now consistent everywhere.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Cards polished</b> &mdash; dashboard-style KPI cards with an icon, label and consistent spacing on every card.</span></li>
+      </ul>
+    </div>
+    <div class="sum-card">
+      <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg> Unchanged</h3>
+      <ul>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Same KPI meaning</b> &mdash; no figures, claims or other copy added or changed.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Same company facts</b> &mdash; flying-wing aircraft startup, founded 2025, Berlin, seed round September 2026.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Hero headings untouched</b> &mdash; the letter-spaced hero headings are an intentional animation, not a bug, and were not flagged or changed.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="rule"></div>
+  This is a free-sample concept demo prepared by Shamsul Haq (Flask + React Web Developer) for AERLIN, Berlin. Nothing on this page is live on aerlin.com, and nothing has been sent to the business. Demo date: 12 December 2026.
+</footer>
+
+</body>
+</html>
