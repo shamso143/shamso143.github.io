@@ -32,75 +32,6 @@
   .demo-banner .ic { width: 16px; height: 16px; color: #fecaca; }
   .screen { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 
-  /* ================= LOGIN SCREEN (first-demo login language) ================= */
-  .login-screen { flex: 1; min-height: 0; position: relative; overflow-y: auto; overflow-x: hidden; background: linear-gradient(180deg, #04081a 0%, #050b1f 55%, #070d24 100%); display: flex; flex-direction: column; }
-  .login-bg { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-  .login-bg .blob { position: absolute; border-radius: 50%; filter: blur(70px); }
-  .login-bg .blob.b1 { width: 680px; height: 440px; right: -140px; top: 40px; background: radial-gradient(closest-side, rgba(99,102,241,.5), transparent); }
-  .login-bg .blob.b2 { width: 580px; height: 400px; left: -180px; bottom: -80px; background: radial-gradient(closest-side, rgba(14,165,233,.38), transparent); }
-  .login-bg .dots { position: absolute; right: 38%; top: 26%; width: 92px; height: 72px; background-image: radial-gradient(rgba(56,189,248,.55) 1.6px, transparent 1.6px); background-size: 15px 15px; opacity: .7; }
-  .login-bg .chart { position: absolute; right: 5.5%; top: 12%; width: 130px; height: 130px; opacity: .95; filter: drop-shadow(0 0 18px rgba(99,102,241,.55)); }
-  .login-bg .waves { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 150px; }
-  .login-bg .dots-bl { position: absolute; left: 28px; bottom: 20px; display: flex; gap: 10px; }
-  .login-bg .dots-bl i { width: 8px; height: 8px; border-radius: 50%; background: rgba(56,189,248,.7); }
-  .login-head { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 44px 14px; }
-  .login-brand { display: flex; align-items: center; gap: 14px; }
-  .login-brand .mark { width: 52px; height: 52px; border-radius: 15px; background: linear-gradient(135deg, #22d3ee, #6366f1 60%, #a855f7); display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 23px; color: #04121f; box-shadow: 0 8px 26px rgba(56,189,248,.45); }
-  .login-brand b { font-family: 'Space Grotesk', sans-serif; font-size: 27px; letter-spacing: .01em; color: #fff; line-height: 1.1; }
-  .login-brand b em { font-style: normal; color: var(--cyan); }
-  .login-brand span { display: block; font-size: 13px; color: #c3d2ee; font-weight: 500; margin-top: 2px; }
-  .login-menu { display: flex; align-items: center; gap: 12px; }
-  .login-nav { display: flex; align-items: center; background: rgba(10,16,34,.72); border: 1px solid rgba(148,163,184,.28); border-radius: 999px; padding: 6px; }
-  .login-nav .nav-item { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; font-size: 15px; font-weight: 600; color: #dbe7fb; white-space: nowrap; }
-  .login-nav .nav-item .ic { width: 17px; height: 17px; color: #e8eefb; }
-  .login-nav .nav-item + .nav-item { border-left: 1px solid rgba(148,163,184,.22); }
-  .nav-portal { display: inline-flex; align-items: center; gap: 9px; padding: 11px 22px; border-radius: 999px; font-size: 15px; font-weight: 700; color: #e9d5ff; background: rgba(139,92,246,.1); border: 1.5px solid rgba(168,85,247,.75); box-shadow: 0 0 18px rgba(139,92,246,.35); white-space: nowrap; }
-  .nav-portal .ic { width: 17px; height: 17px; color: #c084fc; }
-  .login-glowline { position: relative; z-index: 2; height: 2px; background: linear-gradient(90deg, transparent, rgba(56,189,248,.9) 20%, rgba(129,140,248,.9) 60%, transparent); box-shadow: 0 0 18px rgba(56,189,248,.8); }
-  .login-body { position: relative; z-index: 2; flex: 1; display: grid; grid-template-columns: 1.12fr .88fr; gap: 44px; align-items: start; max-width: 1240px; width: 100%; margin: 0 auto; padding: 30px 44px 60px; }
-  .login-badge { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #7dd3fc; border: 1.5px solid rgba(56,189,248,.7); border-radius: 999px; padding: 9px 20px; background: rgba(56,189,248,.08); box-shadow: 0 0 24px rgba(56,189,248,.35), inset 0 0 18px rgba(56,189,248,.12); }
-  .login-badge .ic { width: 18px; height: 18px; }
-  .login-title { font-size: 44px; line-height: 1.05; margin: 20px 0 12px; color: #fff; letter-spacing: -.01em; }
-  .login-title .grad { background: linear-gradient(90deg, #38bdf8, #60a5fa 55%, #818cf8); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .login-sub { font-size: 17px; color: #c3d2ee; max-width: 560px; }
-  .cred-card { margin-top: 24px; background: linear-gradient(160deg, rgba(15,26,52,.92), rgba(9,15,32,.92)); border: 1.5px solid rgba(56,189,248,.5); border-radius: 20px; padding: 22px 24px; box-shadow: 0 0 0 1px rgba(56,189,248,.12), 0 0 42px rgba(14,165,233,.28), var(--shadow); }
-  .cred-card h3 { font-size: 20px; display: flex; align-items: center; gap: 12px; margin-bottom: 16px; color: #fff; }
-  .cred-card h3 .ok { width: 32px; height: 32px; flex: none; border-radius: 50%; background: linear-gradient(135deg, #0ea5e9, #2563eb); display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 4px 14px rgba(14,165,233,.5); }
-  .cred-card h3 .ok .ic { width: 18px; height: 18px; }
-  .cred-card h3 .hl { color: var(--cyan); }
-  .cred-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: rgba(8,13,28,.75); border: 1px solid rgba(148,163,184,.28); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
-  .cred-row .who { display: flex; align-items: center; gap: 14px; min-width: 0; }
-  .cred-row .ric { width: 44px; height: 44px; flex: none; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; }
-  .cred-row .ric .ic { width: 22px; height: 22px; }
-  .cred-row .ric.blue { background: linear-gradient(135deg, #0ea5e9, #2563eb); box-shadow: 0 6px 16px rgba(14,165,233,.45); }
-  .cred-row .ric.violet { background: linear-gradient(135deg, #7c3aed, #a855f7); box-shadow: 0 6px 16px rgba(168,85,247,.45); }
-  .cred-row .lbl { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); display: block; }
-  .cred-row code { font-size: 18px; font-weight: 700; color: #fff; font-family: 'Inter', monospace; word-break: break-all; }
-  .copy-btn { flex: none; font: inherit; font-size: 14px; font-weight: 700; padding: 10px 16px; border-radius: 10px; margin: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; color: #fff; border: none; }
-  .copy-btn .ic { width: 15px; height: 15px; }
-  .copy-btn.blue { background: linear-gradient(135deg, #0ea5e9, #2563eb); box-shadow: 0 6px 16px rgba(14,165,233,.4); }
-  .copy-btn.violet { background: linear-gradient(135deg, #7c3aed, #a855f7); box-shadow: 0 6px 16px rgba(168,85,247,.4); }
-  .copy-btn.copied { background: rgba(74,222,128,.25); color: #86efac; border: 1px solid rgba(74,222,128,.5); box-shadow: none; }
-  .cred-note { margin-top: 14px; color: var(--muted); font-size: 14px; display: flex; align-items: flex-start; gap: 10px; }
-  .cred-note .ic { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--cyan); }
-  .signin-card { margin-top: 34px; background: linear-gradient(160deg, rgba(24,20,56,.92), rgba(10,15,32,.92)); border: 1.5px solid rgba(139,92,246,.55); border-radius: 20px; padding: 26px 28px 28px; box-shadow: 0 0 0 1px rgba(139,92,246,.12), 0 0 42px rgba(139,92,246,.3), var(--shadow); }
-  .signin-card label { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15px; margin: 16px 0 8px; color: #e8eefb; }
-  .signin-card label:first-child { margin-top: 0; }
-  .signin-card label .ic { width: 18px; height: 18px; color: var(--cyan); }
-  .signin-card .field { position: relative; }
-  .signin-card .field .fic { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 19px; height: 19px; color: var(--muted); pointer-events: none; }
-  .signin-card .field .fic .ic { width: 19px; height: 19px; }
-  .signin-card .field input { width: 100%; background: rgba(8,13,28,.85); border: 1px solid rgba(148,163,184,.35); padding: 13px 15px 13px 46px; font-size: 15px; border-radius: 12px; color: var(--text); font: inherit; transition: border-color .2s ease, box-shadow .2s ease; }
-  .signin-card .field input:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(56,189,248,.25); }
-  .signin-card button[type="submit"] { width: 100%; justify-content: center; background: linear-gradient(90deg, #0ea5e9, #6366f1 50%, #a855f7); margin-top: 22px; padding: 14px; font-size: 17px; font-weight: 800; border-radius: 14px; border: none; color: #fff; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 12px 30px rgba(99,102,241,.5); }
-  .signin-card button[type="submit"] .ic { width: 18px; height: 18px; }
-  .login-success { display: none; margin-top: 16px; background: var(--green-bg); border: 1px solid var(--green-line); border-radius: 12px; padding: 12px 16px; color: #bbf7d0; font-weight: 600; font-size: 14px; align-items: center; gap: 10px; }
-  .login-success.show { display: flex; }
-  .login-success .ic { width: 20px; height: 20px; flex: none; color: var(--green); }
-  .login-hint { display: none; margin-top: 14px; color: #fca5a5; font-size: 14px; font-weight: 600; align-items: center; gap: 8px; }
-  .login-hint.show { display: flex; }
-  .login-hint .ic { width: 16px; height: 16px; flex: none; }
-
   /* ================= DASHBOARD / CHAT SCREEN =================
      Layout structure from Sir's black+gold image (sidebar + topbar + hero +
      greeting + 5 pill questions + composer), rendered in the first demo's
@@ -147,7 +78,9 @@
   .content { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 14px 20px 0; }
   .chat-view { flex: 1; min-height: 0; display: flex; flex-direction: column; }
   /* --- Hero banner --- */
-  .hero { flex: none; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 24px; background: radial-gradient(700px 260px at 15% 0%, rgba(99,102,241,.35), transparent 60%), radial-gradient(600px 240px at 90% 100%, rgba(56,189,248,.25), transparent 55%), linear-gradient(160deg, #0d1730, #0a0f1e); box-shadow: var(--shadow); display: flex; align-items: center; justify-content: space-between; gap: 20px; overflow: hidden; }
+  .hero { flex: none; border: 1px solid var(--line); border-radius: var(--radius); background: radial-gradient(700px 260px at 15% 0%, rgba(99,102,241,.35), transparent 60%), radial-gradient(600px 240px at 90% 100%, rgba(56,189,248,.25), transparent 55%), linear-gradient(160deg, #0d1730, #0a0f1e); box-shadow: var(--shadow); overflow: hidden; }
+  .hero-body { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 24px; }
+  .hero-strip { display: none; }
   .hero h2 { font-size: 31px; line-height: 1.1; }
   .hero h2 .grad { background: linear-gradient(90deg, #fff, var(--cyan-light) 55%, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hero p.sub { color: #c3d2ee; font-size: 15px; margin-top: 6px; }
@@ -233,13 +166,6 @@
   .close-btn { margin-top: 22px; width: 100%; background: linear-gradient(90deg, var(--cyan), var(--violet)); color: #06121f; font: inherit; font-weight: 800; font-size: 15px; padding: 12px; border: none; border-radius: 12px; cursor: pointer; }
   .overlay-card .foot { margin-top: 16px; font-size: 12px; color: var(--muted-dark); text-align: center; }
   @media (max-width: 900px) {
-    .login-body { grid-template-columns: 1fr; gap: 24px; padding: 26px 22px 60px; }
-    .login-title { font-size: 34px; }
-    .signin-card { margin-top: 0; }
-    .login-head { padding: 16px 22px 12px; flex-wrap: wrap; }
-    .login-nav { display: none; }
-    .login-bg .chart { width: 90px; height: 90px; top: 9%; }
-    .login-bg .dots { display: none; }
     .tiles { grid-template-columns: 1fr 1fr; }
     .uc-grid { grid-template-columns: 1fr; }
     .hero h2 { font-size: 26px; }
@@ -258,6 +184,35 @@
     .content { padding: 12px 12px 0; }
     .tiles { grid-template-columns: 1fr 1fr; }
   }
+  /* --- Mobile-first fixes (Sir's phone check, 12 Dec 2026): the big hero banner
+     pushed the chat off the screen, so on phones the hero becomes a slim strip
+     (tap to expand), the pills become one scrollable row, and the chat is
+     visible on load. Desktop layout is untouched. --- */
+  @media (max-width: 720px) {
+    .topbar { gap: 8px; padding: 10px 12px; }
+    .topbar h1 { font-size: 18px; }
+    .avatar { width: 34px; height: 34px; }
+    .top-btn { padding: 8px 9px; }
+    .top-btn .btn-text { display: none; }
+    .demo-banner { font-size: 11px; padding: 7px 10px; }
+    .content { padding: 10px 12px 0; }
+    .hero { padding: 0; }
+    .hero-strip { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; background: transparent; border: none; color: var(--text); font: inherit; font-size: 14px; font-weight: 600; padding: 10px 14px; cursor: pointer; text-align: left; }
+    .hero-strip .grad { background: linear-gradient(90deg, #fff, var(--cyan-light) 55%, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-strip .chev { transition: transform .2s ease; color: var(--cyan); flex: none; }
+    .hero-strip .chev .ic { width: 18px; height: 18px; }
+    .hero.expanded .hero-strip .chev { transform: rotate(180deg); }
+    .hero-body { display: none; }
+    .hero.expanded .hero-body { display: flex; padding: 14px 16px; }
+    .messages { min-height: 140px; padding: 12px 2px; }
+    .pills { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; gap: 8px; padding: 2px 2px 10px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill-q { flex: 0 0 auto; width: auto; max-width: 82vw; white-space: nowrap; scroll-snap-align: start; font-size: 13px; padding: 9px 13px; }
+    .pill-q .chev { display: none; }
+    .composer { padding-bottom: 10px; }
+    .composer button.send { padding: 12px 14px; font-size: 14px; }
+    .demo-note { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  }
   @media (min-width: 761px) {
     .dash.sb-toggled .sidebar { display: none; }
   }
@@ -270,56 +225,8 @@
     <span><strong>Demo / Sample</strong> — a concept chatbot for StartupRadar. Not the live site, not a live product.</span>
   </div>
 
-  <!-- ================= LOGIN SCREEN ================= -->
-  <div class="screen" id="loginScreen">
-    <div class="login-screen">
-      <div class="login-bg" aria-hidden="true">
-        <div class="blob b1"></div>
-        <div class="blob b2"></div>
-        <div class="dots"></div>
-        <svg class="chart" viewBox="0 0 120 120" fill="none"><defs><linearGradient id="chGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs><path d="M14 102 V76 h16 v26 z M44 102 V60 h16 v42 z M74 102 V42 h16 v60 z" fill="url(#chGrad)" opacity=".92"/><path d="M12 64 L44 40 L66 54 L106 18" stroke="url(#chGrad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 16 h18 v18" stroke="url(#chGrad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <svg class="waves" viewBox="0 0 1440 190" preserveAspectRatio="none"><defs><linearGradient id="wv1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0ea5e9" stop-opacity=".55"/><stop offset=".5" stop-color="#2563eb" stop-opacity=".32"/><stop offset="1" stop-color="#7c3aed" stop-opacity=".55"/></linearGradient><linearGradient id="wv2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb" stop-opacity=".5"/><stop offset="1" stop-color="#a855f7" stop-opacity=".5"/></linearGradient></defs><path fill="url(#wv1)" d="M0,95 C240,30 480,145 720,95 C960,45 1200,135 1440,85 L1440,190 L0,190 Z"/><path fill="url(#wv2)" opacity=".7" d="M0,125 C260,75 520,165 780,115 C1040,65 1240,155 1440,115 L1440,190 L0,190 Z"/></svg>
-        <div class="dots-bl"><i></i><i></i><i></i><i></i></div>
-      </div>
-      <header class="login-head">
-        <div class="login-brand"><div class="mark">SR</div><div><b>Startup<em>Radar</em></b><span>Autonomous Deal-Sourcing · Demo Concept</span></div></div>
-        <div class="login-menu">
-          <nav class="login-nav">
-            <span class="nav-item"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>Home</span>
-            <span class="nav-item"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>About</span>
-            <span class="nav-item"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>Features</span>
-          </nav>
-          <span class="nav-portal"><span class="ic"><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg></span>Demo Portal</span>
-        </div>
-      </header>
-      <div class="login-glowline"></div>
-      <div class="login-body">
-        <div class="login-left">
-          <span class="login-badge"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>Demo login</span>
-          <h1 class="login-title">Log in to the <span class="grad">demo</span></h1>
-          <p class="login-sub">Sign in with the demo account below and try the StartupRadar Assistant — ask anything about StartupRadar and get an instant answer.</p>
-          <div class="cred-card">
-            <h3><span class="ok"><span class="ic"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></span>Demo credentials — <span class="hl">use these to log in</span></h3>
-            <div class="cred-row"><div class="who"><div class="ric blue"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span></div><div><span class="lbl">Email</span><code>demo@startupradar.co</code></div></div><button type="button" class="copy-btn blue" data-copy="demo@startupradar.co"><span class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span><span class="copy-label">Copy</span></button></div>
-            <div class="cred-row"><div class="who"><div class="ric violet"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></div><div><span class="lbl">Password</span><code>Demo2026</code></div></div><button type="button" class="copy-btn violet" data-copy="Demo2026"><span class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span><span class="copy-label">Copy</span></button></div>
-            <p class="cred-note"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span><span>Front-end demo only — these are sample credentials for this concept page. Nothing is sent anywhere and no real account exists.</span></p>
-          </div>
-        </div>
-        <form class="signin-card" id="loginForm" onsubmit="return false;">
-          <label for="loginEmail"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>Email</label>
-          <div class="field"><span class="fic"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span></span><input type="email" id="loginEmail" name="loginEmail" value="demo@startupradar.co" required></div>
-          <label for="loginPassword"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></span>Password</label>
-          <div class="field"><span class="fic"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></span><input type="password" id="loginPassword" name="loginPassword" value="Demo2026" required></div>
-          <button type="submit"><span class="ic"><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg></span>Sign In</button>
-          <p class="login-hint" id="loginHint"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span><span>Use the demo credentials shown above.</span></p>
-          <p class="login-success" id="loginSuccess"><span class="ic"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><span>Welcome — demo access granted. Opening the assistant…</span></p>
-        </form>
-      </div>
-    </div>
-  </div>
-
   <!-- ================= CHAT SCREEN ================= -->
-  <div class="screen hidden" id="chatScreen">
+  <div class="screen" id="chatScreen">
     <div class="dash" id="dash">
       <!-- Sidebar: layout from Sir's image, first-demo colors -->
       <aside class="sidebar" id="chatSidebar">
@@ -352,20 +259,22 @@
           <span class="pill demo">Demo</span>
           <div class="spacer"></div>
           <span class="status-pill"><span class="dot"></span>Online</span>
-          <button class="top-btn" id="aboutBtn" type="button"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span>About this demo</button>
-          <button class="top-btn" id="signoutBtn" type="button"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></span>Sign out</button>
+          <button class="top-btn" id="aboutBtn" type="button"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span><span class="btn-text">About this demo</span></button>
           <div class="avatar">SR</div>
         </div>
 
         <div class="content">
           <div class="chat-view" id="chatView">
-            <section class="hero">
+            <section class="hero" id="hero">
+              <button class="hero-strip" type="button" id="heroToggle" aria-expanded="false"><span><b>Welcome to <span class="grad">StartupRadar</span></b> — Your Assistant for Smarter Answers</span><span class="chev"><span class="ic"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></span></button>
+              <div class="hero-body">
               <div>
                 <h2>Welcome to<br><span class="grad">StartupRadar</span></h2>
                 <p class="sub">Your Assistant for Smarter Answers</p>
               </div>
               <div class="rocket" aria-hidden="true">
                 <svg viewBox="0 0 120 160" fill="none"><defs><linearGradient id="rkBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#a5e3ff"/><stop offset="1" stop-color="#38bdf8"/></linearGradient><linearGradient id="rkFlame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5e3ff"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs><path d="M48 126 C48 142 54 152 60 160 C66 152 72 142 72 126 Z" fill="url(#rkFlame)"/><path d="M36 96 L18 128 L36 118 Z" fill="#818cf8"/><path d="M84 96 L102 128 L84 118 Z" fill="#818cf8"/><path d="M60 6 C79 25 85 48 85 78 L85 106 C85 117 75 124 60 124 C45 124 35 117 35 106 L35 78 C35 48 41 25 60 6 Z" fill="url(#rkBody)"/><circle cx="60" cy="66" r="13" fill="#1e1b4b" stroke="#a5e3ff" stroke-width="3"/><circle cx="60" cy="66" r="5.5" fill="#38bdf8"/><path d="M14 34 l2.2 5.8 5.8 2.2 -5.8 2.2 -2.2 5.8 -2.2-5.8 -5.8-2.2 5.8-2.2 z" fill="#a5e3ff"/><path d="M104 22 l1.6 4.4 4.4 1.6 -4.4 1.6 -1.6 4.4 -1.6-4.4 -4.4-1.6 4.4-1.6 z" fill="#a5e3ff"/></svg>
+              </div>
               </div>
             </section>
 
@@ -374,16 +283,16 @@
             <div class="pills" id="pills">
               <button class="pill-q" type="button" data-q="What does StartupRadar do?"><span class="qic"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span></span>What does StartupRadar do?<span class="chev"><span class="ic"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span></span></button>
               <button class="pill-q" type="button" data-q="What data do you cover?"><span class="qic"><span class="ic"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span></span>What data do you cover?<span class="chev"><span class="ic"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span></span></button>
-              <button class="pill-q" type="button" data-q="What can I build with it?"><span class="qic"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span></span>What can I build with it?<span class="chev"><span class="ic"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span></span></button>
+              <button class="pill-q" type="button" data-q="What is the capital of France?"><span class="qic"><span class="ic"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span></span>What is the capital of France?<span class="chev"><span class="ic"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span></span></button>
               <button class="pill-q" type="button" data-q="How do I get access?"><span class="qic"><span class="ic"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span></span>How do I get access?<span class="chev"><span class="ic"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span></span></button>
-              <button class="pill-q" type="button" data-q="How does it work?"><span class="qic"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></span></span>How does it work?<span class="chev"><span class="ic"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span></span></button>
+              <button class="pill-q" type="button" data-q="What is 15 + 27?"><span class="qic"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span></span>What is 15 + 27?<span class="chev"><span class="ic"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span></span></button>
             </div>
 
             <div class="composer">
-              <input id="chatInput" type="text" placeholder="Ask StartupRadar a question…" autocomplete="off" maxlength="300">
+              <input id="chatInput" type="text" placeholder="Ask a question — StartupRadar or general…" autocomplete="off" maxlength="300">
               <button class="send" id="sendBtn" type="button">Send <span class="ic"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span></button>
             </div>
-            <div class="demo-note"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span>Demo only — this sample answers from a small built-in knowledge base. It never sends your text anywhere.</div>
+            <div class="demo-note"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span>Demo only — this sample answers StartupRadar and general questions from a small built-in knowledge base. It never sends your text anywhere.</div>
           </div>
 
           <div class="panel-view hidden" id="panelView">
@@ -401,18 +310,19 @@
       <h2>About this demo</h2>
       <p class="sub">A concept of the StartupRadar Assistant — what it fixes, and what it doesn't change. Prepared for Karl Lorey, 12 December 2026.</p>
       <h3 class="red"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg></span>Before — the gap</h3>
-      <p>Checked live on 12 December 2026: startupradar.co has no chat assistant anywhere on the site. A visitor with a question must read through the pages — or leave. The homepage ends at the “Ready to stop searching? / Request access” call-to-action.</p>
+      <p>Checked live on 12 December 2026: startupradar.co has no chat assistant anywhere on the site. A visitor with a question must read through the pages — or leave. The homepage ends at the “Ready to stop searching? / Request access” call-to-action. The first version of this demo opened with a login screen and only answered questions about StartupRadar. Karl asked for it on the homepage, without a login, and with general knowledge too.</p>
       <h3 class="green"><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>After — the fix</h3>
-      <p>A chat assistant behind a dashboard login: sign in with the demo credentials, then ask anything — what StartupRadar does, what data it covers, how it works, how to get access. Answers come only from the site's own content, and it says so when it doesn't know.</p>
+      <p>This version opens directly on the homepage — no login, no credentials. The assistant answers StartupRadar questions and general questions too: capitals, country leaders, Pakistan's provincial CMs and top officials, science, history, literature, simple maths, and the current time and date. It still says so when it doesn't know.</p>
       <h3><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>Summary</h3>
       <ul>
-        <li><b>Added (concept):</b> dashboard-style login + chat assistant with 11 answers from startupradar.co.</li>
+        <li><b>Added (concept):</b> opens directly on the homepage — no login screen at all, as Karl asked.</li>
+        <li><b>Added (concept):</b> general knowledge — capitals of around 80 countries, world leaders and country facts (capital, leader, currency, language), Pakistan's provincial CMs and top officials (Army Chief, Chief Justice), science, history, literature, live arithmetic, and the current time and date.</li>
         <li><b>Added (concept):</b> honest fallback — when the demo doesn't know (for example pricing), it says so instead of inventing one.</li>
         <li><b>Unchanged:</b> nothing was changed on startupradar.co; every figure (20M+ companies, 850+ sources, 91% pre-funding, 1,000+ deals a month) is from the live site.</li>
         <li><b>Not shown:</b> no price anywhere — the live site lists none either.</li>
       </ul>
       <h3><span class="ic"><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg></span>How this becomes live</h3>
-      <p>1) This interface, as shown. 2) Connected to StartupRadar's own pages as its knowledge base. 3) A small chat button on startupradar.co — homepage first — with “Request Access” kept as the next step after a good answer.</p>
+      <p>1) This interface, as shown — a chat panel on the homepage, no login. 2) Connected to StartupRadar's own pages as its knowledge base, plus general knowledge. 3) A small chat button on startupradar.co — homepage first — with “Request Access” kept as the next step after a good answer.</p>
       <button class="close-btn" id="aboutCloseBtn" type="button">Back to the assistant</button>
       <p class="foot">DEMO / SAMPLE — concept only. Not StartupRadar's live site, not connected to startupradar.co, not a live product. Built by Shamsul Haq, Flask + React Web Developer.</p>
     </div>
@@ -436,106 +346,520 @@
       answer: "Four steps:\n1) Define your thesis — stage, sector, geography, signals.\n2) Connect your data — your CRM and deal history teach the agents what you like.\n3) Agents source continuously — monitoring 850+ sources, 24/7.\n4) Deals find you — relevant startups are delivered to your inbox, CRM, or Slack." },
     { keys: ["use case", "what can i build", "build with", "what can you build"],
       answer: "From StartupRadar's own list, you can build: Dealflow Agents, Competitive Monitoring, Portfolio Support, Portfolio Tracking, Market Mapping, CRM Enrichment, Custom Dashboards, and Thesis Validation — all from the same data." },
-    { keys: ["access", "beta", "sign up", "get access", "request access", "join", "try", "trial"],
+    { keys: ["access", "beta", "sign up", "get access", "request access", "join", "try it", "trial"],
       answer: "StartupRadar is in private beta with leading VC & PE firms. You can request access from the 'Request Access' button on startupradar.co. I don't have pricing details in this demo — the site doesn't list any figures." },
-    { keys: ["pricing", "price", "cost", "how much", "plan", "subscription"],
+    { keys: ["pricing", "price", "cost", "how much", "plans", "pricing plan", "subscription"],
       answer: "I don't have pricing information in this demo — startupradar.co doesn't list any prices. It describes itself as 'enterprise-grade intelligence, startup-friendly pricing'." },
-    { keys: ["integration", "crm", "salesforce", "hubspot", "affinity", "api", "slack"],
+    { keys: ["integration", "integrate", "integrates", "crm", "crms", "salesforce", "hubspot", "affinity", "api", "slack"],
       answer: "StartupRadar integrates with Affinity, Salesforce, and HubSpot, and offers a REST API that pushes deals to your CRM, triggers Slack alerts, or powers custom applications." },
-    { keys: ["founder", "karl", "who built", "who made", "team", "ceo"],
+    { keys: ["founder of startupradar", "founded startupradar", "karl", "who built startupradar", "who made startupradar", "team", "ceo"],
       answer: "StartupRadar was co-founded by Karl Lorey, former CTO at First Momentum, a European VC fund. He has 10+ years building crawlers, ML models, and data pipelines for investors." },
     { keys: ["deals", "per month", "how many deals", "monthly"],
       answer: "Users screen over 1,000 relevant deals per month, pre-filtered to match their thesis." },
-    { keys: ["thank", "thanks", "great", "awesome", "nice"],
+    { keys: ["thank", "thanks", "thank you", "shukran", "awesome"],
       answer: "You're welcome! Ask me anything else about StartupRadar — for example, what data it covers or how to get access." }
   ];
-  var GREETING = /^(hi|hello|hey|salam|good morning|good afternoon)\b/;
-  var GREETING_ANSWER = "Hi! I'm the StartupRadar Assistant (demo). Ask me about what StartupRadar does, the data it covers, how it works, or how to get access — or tap one of the suggestions below.";
-  var FALLBACK = "I don't have that information in this demo — I only answer from StartupRadar's own site. Try asking what StartupRadar does, what data it covers, or how it works.";
-  /* Greeting bubble — exact text from Sir's supplied design image. */
-  var GREETING_HTML = "Hi, I'm the StartupRadar Assistant. I can answer questions about what StartupRadar does, the data it covers, how it works, and how to get access — all from <span class=\"hl-url\">startupradar.co</span>. What would you like to know?";
+  /* ---------- General knowledge (Karl: "Should have General Knowledge") ----------
+     Well-known, stable facts only — never invented, never live/current data.
+     StartupRadar answers above are checked first; these are checked after. */
+  var GENERAL = [
+    { keys: ["who are you", "your name", "what is your name", "what's your name", "who is this", "what are you"],
+      answer: "I'm the StartupRadar Assistant — the assistant on this page. I can answer questions about StartupRadar, and general questions too: capitals, science, history, literature, or simple maths. Try asking me the capital of a country." },
+    { keys: ["how are you", "how is it going", "how do you feel"],
+      answer: "I'm doing well — ready when you are. Ask me about StartupRadar, or try a general question like the capital of Japan." },
+    { keys: ["what can you do", "what do you do", "help me", "how can you help"],
+      answer: "I can answer questions about StartupRadar — what it does, the data it covers, how it works, how to get access — and general questions: capitals of countries, science, history, literature, simple maths, and the current time and date." },
+    { keys: ["goodbye", "bye", "good bye", "see you", "good night", "allah hafiz", "khuda hafiz"],
+      answer: "Goodbye! If you have more questions about StartupRadar or anything else, I'll be here." },
+    { keys: ["photosynthesis"],
+      answer: "Photosynthesis is how plants make food: they use sunlight, water, and carbon dioxide to produce glucose — and release oxygen." },
+    { keys: ["h2o", "water formula", "formula of water", "what is water made of"],
+      answer: "H2O is the chemical formula for water — two hydrogen atoms and one oxygen atom." },
+    { keys: ["how many planets", "planets in our solar system", "planets"],
+      answer: "There are eight planets in our solar system: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune." },
+    { keys: ["largest planet", "biggest planet"],
+      answer: "Jupiter is the largest planet in our solar system." },
+    { keys: ["what is the sun", "about the sun", "the sun"],
+      answer: "The Sun is a star at the centre of our solar system. It is about 150 million kilometres from Earth, and its light takes about 8 minutes to reach us." },
+    { keys: ["moon landing", "first man on the moon", "first person on the moon", "apollo 11"],
+      answer: "Apollo 11 landed the first humans on the Moon on 20 July 1969. Neil Armstrong was the first person to walk on it." },
+    { keys: ["gravity", "who discovered gravity", "isaac newton"],
+      answer: "Gravity is the force that pulls objects toward each other. Isaac Newton described it in 1687, in his work on the falling apple and the motion of the Moon." },
+    { keys: ["speed of light", "how fast is light"],
+      answer: "Light travels at about 299,792 kilometres per second in a vacuum." },
+    { keys: ["boiling point", "water boil", "at what temperature does water boil"],
+      answer: "Water boils at 100°C (212°F) at sea level." },
+    { keys: ["freezing point", "water freeze", "at what temperature does water freeze"],
+      answer: "Water freezes at 0°C (32°F)." },
+    { keys: ["how many bones", "bones in the human body"],
+      answer: "An adult human has 206 bones." },
+    { keys: ["heart", "human heart"],
+      answer: "The human heart pumps blood around the body — about 100,000 times a day." },
+    { keys: ["hamlet", "who wrote hamlet"],
+      answer: "William Shakespeare wrote Hamlet, first performed around 1600–1601." },
+    { keys: ["romeo and juliet"],
+      answer: "Romeo and Juliet was written by William Shakespeare." },
+    { keys: ["mona lisa"],
+      answer: "The Mona Lisa was painted by Leonardo da Vinci in the early 1500s. It hangs in the Louvre in Paris." },
+    { keys: ["harry potter", "who wrote harry potter"],
+      answer: "The Harry Potter books were written by J. K. Rowling. The first book, Harry Potter and the Philosopher's Stone, came out in 1997." },
+    { keys: ["shakespeare", "who was shakespeare"],
+      answer: "William Shakespeare (1564–1616) was an English playwright and poet — author of Hamlet, Macbeth, Romeo and Juliet, and many other plays." },
+    { keys: ["first president", "george washington"],
+      answer: "George Washington was the first President of the United States, serving from 1789 to 1797." },
+    { keys: ["largest ocean", "biggest ocean"],
+      answer: "The Pacific Ocean is the largest ocean on Earth — it covers more area than all of Earth's land combined." },
+    { keys: ["longest river"],
+      answer: "The Nile is generally considered the longest river in the world, at about 6,650 kilometres." },
+    { keys: ["tallest mountain", "mount everest", "highest mountain"],
+      answer: "Mount Everest is the tallest mountain on Earth, at 8,849 metres above sea level." },
+    { keys: ["how many days in a year", "days in a year"],
+      answer: "A year has 365 days — 366 in a leap year." },
+    { keys: ["how many continents", "continents"],
+      answer: "There are seven continents: Africa, Antarctica, Asia, Europe, North America, Australia (Oceania), and South America." },
+    { keys: ["which planet do we live on", "what planet do we live on", "about earth", "planet earth"],
+      answer: "We live on Earth — the third planet from the Sun, and the only known planet with life." },
+    { keys: ["largest desert", "biggest desert", "what is the largest desert"],
+      answer: "The largest desert in the world is Antarctica. The largest hot desert is the Sahara, in North Africa — about 9.2 million square kilometres." },
+    { keys: ["fastest land animal", "fastest animal", "what is the fastest animal"],
+      answer: "The cheetah is the fastest land animal — it can run about 60–70 km/h, and up to 100 km/h in short bursts." },
+    { keys: ["what is electricity", "electricity"],
+      answer: "Electricity is the flow of electric charge, usually through a wire. It powers lights, computers, and almost everything in a modern home." },
+    { keys: ["what is the internet", "internet"],
+      answer: "The internet is a global network of connected computers that lets people share information, send messages, and use websites and apps." },
+    { keys: ["what is a computer", "computer"],
+      answer: "A computer is a machine that stores and processes information. It follows instructions (programs) to do tasks like maths, writing, and showing pictures." },
+    { keys: ["days of the week", "how many days in a week", "days in a week"],
+      answer: "There are 7 days in a week: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, and Sunday." },
+    { keys: ["months of the year", "how many months", "months in a year"],
+      answer: "There are 12 months in a year: January, February, March, April, May, June, July, August, September, October, November, and December." },
+    { keys: ["brain", "human brain"],
+      answer: "The human brain weighs about 1.4 kilograms and has around 86 billion neurons (nerve cells)." },
+    { keys: ["blood", "how much blood"],
+      answer: "Blood carries oxygen and nutrients around the body. An adult has about 5 litres of blood." },
+    { keys: ["how far is the moon", "moon distance", "distance to the moon", "how far away is the moon"],
+      answer: "The Moon is about 384,400 kilometres from Earth." },
+    { keys: ["mars", "red planet", "about mars"],
+      answer: "Mars is the fourth planet from the Sun. It is called the Red Planet because its surface looks red — its soil is rich in iron." },
+    { keys: ["largest animal", "biggest animal", "blue whale"],
+      answer: "The blue whale is the largest animal ever known to have lived — up to about 30 metres long and 200 tonnes." },
+    { keys: ["tallest animal", "giraffe"],
+      answer: "The giraffe is the tallest land animal — up to about 5.5 metres tall." },
+    { keys: ["how many legs does a spider have", "spider legs", "legs of a spider"],
+      answer: "A spider has 8 legs." },
+    { keys: ["largest country", "biggest country"],
+      answer: "Russia is the largest country in the world by land area — about 17 million square kilometres." },
+    { keys: ["smallest country"],
+      answer: "Vatican City is the smallest country in the world — about 0.44 square kilometres, inside Rome." },
+    { keys: ["seconds in a day", "how many seconds in a day"],
+      answer: "There are 86,400 seconds in a day (24 × 60 × 60)." },
+    { keys: ["minutes in an hour", "how many minutes in an hour"],
+      answer: "There are 60 minutes in an hour." },
+    { keys: ["tallest building", "burj khalifa", "highest building"],
+      answer: "The Burj Khalifa in Dubai is the tallest building in the world — 828 metres high." },
+    { keys: ["hours in a day", "how many hours in a day"],
+      answer: "There are 24 hours in a day." },
+    { keys: ["who founded pakistan", "founder of pakistan", "who created pakistan", "who made pakistan"],
+      answer: "Pakistan was founded by Quaid-e-Azam Muhammad Ali Jinnah. It was created on 14 August 1947." },
+    { keys: ["when was pakistan created", "pakistan independence", "independence day of pakistan", "when did pakistan become independent", "pakistan created"],
+      answer: "Pakistan was created on 14 August 1947 — that is its Independence Day." },
+    { keys: ["national anthem of pakistan", "who wrote the national anthem", "pakistan national anthem", "qaumi taranah"],
+      answer: "Pakistan's national anthem, the Qaumi Taranah, was written by Hafeez Jalandhari." },
+    { keys: ["richest person", "richest man", "richest in the world", "who is the richest"],
+      answer: "As of 2026, Elon Musk is the richest person in the world." },
+    { keys: ["most populated country", "most populous country", "largest population", "which country has the largest population", "most people in the world"],
+      answer: "India is the most populous country in the world since 2023, with over 1.4 billion people." }
+  ];
+
+  /* Capitals of countries — one lookup table, matched by "capital of X". */
+  var CAPITALS = {
+    "france": "Paris", "germany": "Berlin", "united kingdom": "London", "england": "London",
+    "uk": "London", "united states": "Washington, D.C.", "usa": "Washington, D.C.",
+    "america": "Washington, D.C.", "italy": "Rome", "spain": "Madrid", "japan": "Tokyo",
+    "canada": "Ottawa", "netherlands": "Amsterdam", "australia": "Canberra",
+    "india": "New Delhi", "china": "Beijing", "brazil": "Brasília", "portugal": "Lisbon",
+    "greece": "Athens", "turkey": "Ankara", "poland": "Warsaw", "sweden": "Stockholm",
+    "norway": "Oslo", "denmark": "Copenhagen", "ireland": "Dublin", "switzerland": "Bern",
+    "austria": "Vienna", "belgium": "Brussels", "finland": "Helsinki", "russia": "Moscow",
+    "ukraine": "Kyiv", "egypt": "Cairo", "south africa": "Pretoria", "mexico": "Mexico City",
+    "argentina": "Buenos Aires", "chile": "Santiago", "peru": "Lima", "colombia": "Bogotá",
+    "pakistan": "Islamabad", "bangladesh": "Dhaka", "nepal": "Kathmandu",
+    "sri lanka": "Colombo", "thailand": "Bangkok", "vietnam": "Hanoi",
+    "indonesia": "Jakarta", "malaysia": "Kuala Lumpur", "singapore": "Singapore",
+    "south korea": "Seoul", "new zealand": "Wellington", "iceland": "Reykjavik",
+    "costa rica": "San José", "united arab emirates": "Abu Dhabi",
+    "saudi arabia": "Riyadh", "kenya": "Nairobi", "nigeria": "Abuja", "morocco": "Rabat",
+    "iran": "Tehran", "iraq": "Baghdad", "afghanistan": "Kabul", "jordan": "Amman",
+    "lebanon": "Beirut", "qatar": "Doha", "kuwait": "Kuwait City", "oman": "Muscat",
+    "bahrain": "Manama", "algeria": "Algiers", "tunisia": "Tunis", "ethiopia": "Addis Ababa",
+    "ghana": "Accra", "tanzania": "Dodoma", "philippines": "Manila",
+    "kazakhstan": "Astana", "uzbekistan": "Tashkent", "mongolia": "Ulaanbaatar",
+    "cuba": "Havana", "venezuela": "Caracas", "uruguay": "Montevideo",
+    "paraguay": "Asunción", "ecuador": "Quito", "myanmar": "Naypyidaw",
+    "cambodia": "Phnom Penh", "laos": "Vientiane", "syria": "Damascus",
+    "libya": "Tripoli", "sudan": "Khartoum", "yemen": "Sana'a"
+  };
+
+  function fmtNum(n) {
+    if (!isFinite(n)) return null;
+    return (Math.round(n * 10000) / 10000).toString();
+  }
+
+  /* Simple arithmetic, computed live — e.g. "15 + 27", "what is 100 / 4?" */
+  function tryArithmetic(text) {
+    var m = text.match(/^(?:what is|what's|calculate|compute|solve|how much is)?\s*(-?\d+(?:\.\d+)?)\s*([+\-*/x\u00d7\u00f7])\s*(-?\d+(?:\.\d+)?)\s*\??$/);
+    if (!m) return null;
+    var a = parseFloat(m[1]), b = parseFloat(m[3]), op = m[2], r;
+    if (op === "+") r = a + b;
+    else if (op === "-") r = a - b;
+    else if (op === "*" || op === "x" || op === "\u00d7") r = a * b;
+    else if (op === "/" || op === "\u00f7") {
+      if (b === 0) return "You can't divide by zero — try a different number.";
+      r = a / b;
+    } else return null;
+    var shownOp = (op === "x" || op === "\u00d7") ? "\u00d7" : (op === "\u00f7" ? "\u00f7" : op);
+    var out = fmtNum(r);
+    if (out === null) return null;
+    return m[1] + " " + shownOp + " " + m[3] + " = " + out;
+  }
+
+  /* Current time and date, from the visitor's own device clock. */
+  function tryTimeDate(text) {
+    var now = new Date();
+    if (/(what(?:'s| is) the time|what time is it|current time|time now|tell me the time)/.test(text)) {
+      var hh = now.getHours(), mm = now.getMinutes();
+      var hhS = (hh < 10 ? "0" : "") + hh, mmS = (mm < 10 ? "0" : "") + mm;
+      return "It's " + hhS + ":" + mmS + " right now (your device's local time).";
+    }
+    if (/(what(?:'s| is) (?:the |today'?s )?date|what day is (?:it|today)|today'?s date|what is today)/.test(text)) {
+      var days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      return "Today is " + days[now.getDay()] + ", " + now.getDate() + " " + months[now.getMonth()] + " " + now.getFullYear() + ".";
+    }
+    return null;
+  }
+
+  /* Pretty country name for answers ("usa" -> "the USA", "france" -> "France"). */
+  var PRETTY_COUNTRIES = {
+    "usa": "the USA", "united states": "the United States",
+    "america": "the USA", "uk": "the UK", "united kingdom": "the United Kingdom",
+    "england": "England", "united arab emirates": "the United Arab Emirates",
+    "uae": "the UAE", "saudi arabia": "Saudi Arabia", "saudi": "Saudi Arabia",
+    "south korea": "South Korea", "south africa": "South Africa",
+    "new zealand": "New Zealand", "sri lanka": "Sri Lanka",
+    "costa rica": "Costa Rica"
+  };
+  function prettyCountry(key) {
+    if (PRETTY_COUNTRIES[key]) return PRETTY_COUNTRIES[key];
+    return key.split(" ").map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(" ");
+  }
+
+  /* Find a country name mentioned anywhere in the question (longest first,
+     so "united states" wins over shorter names). */
+  function findNamedCountry(text, table) {
+    var names = Object.keys(table);
+    names.sort(function (a, b) { return b.length - a.length; });
+    for (var i = 0; i < names.length; i++) {
+      if (hasKey(text, names[i])) return names[i];
+    }
+    return null;
+  }
+
+  /* Capitals — matched by finding the country name anywhere in the question,
+     so "capital of France", "France capital" and "France's capital" all work. */
+  function tryCapital(text) {
+    if (!hasKey(text, "capital")) return null;
+    var country = findNamedCountry(text, CAPITALS);
+    if (!country) {
+      return "I don't know that capital in this demo — my list covers around 80 countries, including France, Germany, the UK, the USA, Italy, Spain, Japan, and Pakistan. Try one of those.";
+    }
+    return "The capital of " + prettyCountry(country) + " is " + CAPITALS[country] + ".";
+  }
+
+  /* ---------- World leaders (as of 2026) ----------
+     Leaders change over time, so every answer is dated "as of 2026". */
+  var LEADERS = {
+    "pakistan": { name: "Pakistan", pm: "Shehbaz Sharif", president: "Asif Ali Zardari" },
+    "india": { name: "India", pm: "Narendra Modi", president: "Droupadi Murmu" },
+    "united states": { name: "the United States", president: "Donald Trump (47th President)" },
+    "united kingdom": { name: "the United Kingdom", pm: "Keir Starmer", king: "Charles III" },
+    "france": { name: "France", president: "Emmanuel Macron" },
+    "germany": { name: "Germany", chancellor: "Friedrich Merz" },
+    "china": { name: "China", president: "Xi Jinping" },
+    "russia": { name: "Russia", president: "Vladimir Putin" },
+    "canada": { name: "Canada", pm: "Mark Carney" },
+    "australia": { name: "Australia", pm: "Anthony Albanese" },
+    "japan": { name: "Japan", pm: "Sanae Takaichi" },
+    "turkey": { name: "Turkey", president: "Recep Tayyip Erdoğan" },
+    "saudi arabia": { name: "Saudi Arabia", king: "Salman bin Abdulaziz", crownPrince: "Mohammed bin Salman" },
+    "united arab emirates": { name: "the United Arab Emirates", president: "Mohamed bin Zayed Al Nahyan" },
+    "italy": { name: "Italy", pm: "Giorgia Meloni", president: "Sergio Mattarella" },
+    "spain": { name: "Spain", pm: "Pedro Sánchez", king: "Felipe VI" },
+    "brazil": { name: "Brazil", president: "Luiz Inácio Lula da Silva" },
+    "bangladesh": { name: "Bangladesh", president: "Mohammed Shahabuddin", chiefAdviser: "Muhammad Yunus" },
+    "sri lanka": { name: "Sri Lanka", president: "Anura Kumara Dissanayake" },
+    "nepal": { name: "Nepal", interimPm: "Sushila Karki" }
+  };
+  var LEADER_ALIASES = {
+    "usa": "united states", "america": "united states",
+    "uk": "united kingdom", "england": "united kingdom",
+    "uae": "united arab emirates", "saudi": "saudi arabia"
+  };
+  var ROLE_LABELS = {
+    pm: "Prime Minister", president: "President", king: "King", queen: "Queen",
+    chancellor: "Chancellor", crownPrince: "Crown Prince",
+    chiefAdviser: "Chief Adviser (interim head of government)",
+    interimPm: "Prime Minister (interim)"
+  };
+  var ROLE_KEYS = { pm: ["pm", "interimPm"], president: ["president"], king: ["king"], queen: ["queen"], chancellor: ["chancellor"], crownPrince: ["crownPrince"], chiefAdviser: ["chiefAdviser"] };
+
+  function findLeaderCountry(text) {
+    var c = findNamedCountry(text, LEADERS);
+    if (c) return c;
+    var aliases = Object.keys(LEADER_ALIASES);
+    aliases.sort(function (a, b) { return b.length - a.length; });
+    for (var i = 0; i < aliases.length; i++) {
+      if (hasKey(text, aliases[i])) return LEADER_ALIASES[aliases[i]];
+    }
+    return null;
+  }
+
+  function leaderRole(text) {
+    if (hasKey(text, "prime minister") || hasKey(text, "pm")) return "pm";
+    if (hasKey(text, "crown prince")) return "crownPrince";
+    if (hasKey(text, "president")) return "president";
+    if (hasKey(text, "chancellor")) return "chancellor";
+    if (hasKey(text, "chief adviser")) return "chiefAdviser";
+    if (hasKey(text, "king")) return "king";
+    if (hasKey(text, "queen")) return "queen";
+    return null;
+  }
+
+  function describeLeaders(country) {
+    var l = LEADERS[country];
+    var order = ["pm", "interimPm", "president", "king", "chancellor", "crownPrince", "chiefAdviser"];
+    var parts = [];
+    for (var i = 0; i < order.length; i++) {
+      if (l[order[i]]) parts.push(ROLE_LABELS[order[i]] + " " + l[order[i]]);
+    }
+    if (parts.length === 1) return "As of 2026, the leader of " + l.name + " is " + parts[0] + ".";
+    return "As of 2026, the leaders of " + l.name + " are " + parts.join(" and ") + ".";
+  }
+
+  /* "Pakistan PM Name?", "Who is the PM of Pakistan?", "Who is the president
+     of the USA?", "Who is the king of the UK?" — role + country, any order. */
+  function tryLeader(text) {
+    var country = findLeaderCountry(text);
+    if (!country) {
+      if (/\b(pm|prime minister|president|king|chancellor)\b/.test(text) && /\b(who|name|of)\b/.test(text)) {
+        return "I know the leaders of Pakistan, India, the USA, the UK, France, Germany, China, Russia, Canada, Australia, Japan, Turkey, Saudi Arabia, the UAE, Italy, Spain, Brazil, Bangladesh, Sri Lanka, and Nepal (as of 2026). Try asking, for example, 'Who is the PM of Pakistan?'";
+      }
+      return null;
+    }
+    var role = leaderRole(text);
+    var leaderish = hasKey(text, "leader") || hasKey(text, "head of state") ||
+      hasKey(text, "head of government") || hasKey(text, "who is the leader") ||
+      hasKey(text, "who leads") || hasKey(text, "who rules") ||
+      hasKey(text, "ruler") || hasKey(text, "in charge");
+    if (!role && !leaderish) return null;
+    var l = LEADERS[country];
+    if (!role) return describeLeaders(country);
+    var keys = ROLE_KEYS[role] || [role];
+    for (var i = 0; i < keys.length; i++) {
+      if (l[keys[i]]) {
+        return "As of 2026, the " + ROLE_LABELS[keys[i]] + " of " + l.name + " is " + l[keys[i]] + ".";
+      }
+    }
+    return "I don't have the " + ROLE_LABELS[role].toLowerCase() + " of " + l.name + " in this demo. " + describeLeaders(country);
+  }
+
+  /* ---------- Pakistan provincial Chief Ministers (as of 2026) ----------
+     NOTE (verified 12 Dec 2026 by web search): Gilgit-Baltistan's CM is
+     Amjad Hussain Azar since 6 July 2026 (Geo/The News/Dunya/ARY/Wikipedia).
+     Gulbar Khan left office 24 Nov 2025; caretaker Yar Muhammad served until
+     5 July 2026. Do NOT list Gulbar Khan as the current GB CM. */
+  var PROVINCE_CMS = {
+    "punjab": { name: "Punjab", cm: "Maryam Nawaz Sharif" },
+    "sindh": { name: "Sindh", cm: "Murad Ali Shah" },
+    "khyber pakhtunkhwa": { name: "Khyber Pakhtunkhwa", cm: "Sohail Afridi" },
+    "balochistan": { name: "Balochistan", cm: "Sarfraz Bugti" },
+    "gilgit-baltistan": { name: "Gilgit-Baltistan", cm: "Amjad Hussain Azar" }
+  };
+  var PROVINCE_ALIASES = {
+    "kpk": "khyber pakhtunkhwa", "kp": "khyber pakhtunkhwa",
+    "khyber": "khyber pakhtunkhwa", "pakhunkhwa": "khyber pakhtunkhwa",
+    "gb": "gilgit-baltistan", "gilgit": "gilgit-baltistan", "baltistan": "gilgit-baltistan"
+  };
+
+  function findProvince(text) {
+    var names = Object.keys(PROVINCE_CMS);
+    names.sort(function (a, b) { return b.length - a.length; });
+    for (var i = 0; i < names.length; i++) {
+      if (hasKey(text, names[i])) return names[i];
+    }
+    var aliases = Object.keys(PROVINCE_ALIASES);
+    aliases.sort(function (a, b) { return b.length - a.length; });
+    for (var j = 0; j < aliases.length; j++) {
+      if (hasKey(text, aliases[j])) return PROVINCE_ALIASES[aliases[j]];
+    }
+    return null;
+  }
+
+  /* "What is Punjab CM Name?", "Who is the CM of Sindh?", "CM of KPK?" —
+     province + CM, any order. Checked BEFORE the country-leader table. */
+  function tryProvinceCM(text) {
+    var province = findProvince(text);
+    if (!province) {
+      if ((hasKey(text, "cm") || hasKey(text, "chief minister")) && /\b(who|name|of)\b/.test(text)) {
+        return "I know the Chief Ministers of Pakistan's provinces (as of 2026): Punjab — Maryam Nawaz Sharif; Sindh — Murad Ali Shah; Khyber Pakhtunkhwa — Sohail Afridi; Balochistan — Sarfraz Bugti; Gilgit-Baltistan — Amjad Hussain Azar. Try asking, for example, 'What is Punjab CM name?'";
+      }
+      return null;
+    }
+    if (!hasKey(text, "cm") && !hasKey(text, "chief minister")) return null;
+    var p = PROVINCE_CMS[province];
+    return "As of 2026, the Chief Minister of " + p.name + " is " + p.cm + ".";
+  }
+
+  /* ---------- Pakistan officials: Army Chief & Chief Justice (as of 2026) --- */
+  function tryPakistanOfficials(text) {
+    if (hasKey(text, "coas") || hasKey(text, "army chief") || hasKey(text, "chief of army staff")) {
+      return "As of 2026, the Chief of Army Staff (COAS) of Pakistan is Field Marshal Syed Asim Munir — he is also Pakistan's first Chief of Defence Forces.";
+    }
+    if (hasKey(text, "chief justice of pakistan") || hasKey(text, "cjp") ||
+        (hasKey(text, "chief justice") && hasKey(text, "pakistan"))) {
+      return "As of 2026, the Chief Justice of Pakistan is Justice Yahya Afridi.";
+    }
+    return null;
+  }
+
+  /* ---------- Country facts: capital, leader, currency, language ----------
+     Asked "about X", or "currency/language/population of X", the bot answers
+     with that country's short summary instead of the dead fallback. */
+  var COUNTRY_FACTS = {
+    "pakistan": { capital: "Islamabad", leader: "Prime Minister Shehbaz Sharif", currency: "Pakistani Rupee", language: "Urdu", population: "around 240 million", largestCity: "Karachi", extra: "Founded on 14 August 1947 by Quaid-e-Azam Muhammad Ali Jinnah." },
+    "india": { capital: "New Delhi", leader: "Prime Minister Narendra Modi", currency: "Indian Rupee", language: "Hindi and English" },
+    "united states": { capital: "Washington, D.C.", leader: "President Donald Trump", currency: "US Dollar", language: "English" },
+    "united kingdom": { capital: "London", leader: "Prime Minister Keir Starmer", currency: "Pound Sterling", language: "English" },
+    "france": { capital: "Paris", leader: "President Emmanuel Macron", currency: "Euro", language: "French" },
+    "germany": { capital: "Berlin", leader: "Chancellor Friedrich Merz", currency: "Euro", language: "German" },
+    "china": { capital: "Beijing", leader: "President Xi Jinping", currency: "Chinese Yuan (Renminbi)", language: "Mandarin Chinese" },
+    "japan": { capital: "Tokyo", leader: "Prime Minister Sanae Takaichi", currency: "Japanese Yen", language: "Japanese" },
+    "canada": { capital: "Ottawa", leader: "Prime Minister Mark Carney", currency: "Canadian Dollar", language: "English and French" },
+    "australia": { capital: "Canberra", leader: "Prime Minister Anthony Albanese", currency: "Australian Dollar", language: "English" },
+    "italy": { capital: "Rome", leader: "Prime Minister Giorgia Meloni", currency: "Euro", language: "Italian" },
+    "spain": { capital: "Madrid", leader: "Prime Minister Pedro Sánchez", currency: "Euro", language: "Spanish" },
+    "turkey": { capital: "Ankara", leader: "President Recep Tayyip Erdoğan", currency: "Turkish Lira", language: "Turkish" },
+    "saudi arabia": { capital: "Riyadh", leader: "King Salman bin Abdulaziz", currency: "Saudi Riyal", language: "Arabic" },
+    "united arab emirates": { capital: "Abu Dhabi", leader: "President Mohamed bin Zayed Al Nahyan", currency: "UAE Dirham", language: "Arabic" }
+  };
+  var COUNTRY_ALIASES = {
+    "usa": "united states", "america": "united states",
+    "uk": "united kingdom", "england": "united kingdom",
+    "uae": "united arab emirates", "saudi": "saudi arabia"
+  };
+
+  function findCountryFact(text) {
+    var c = findNamedCountry(text, COUNTRY_FACTS);
+    if (c) return c;
+    var aliases = Object.keys(COUNTRY_ALIASES);
+    aliases.sort(function (a, b) { return b.length - a.length; });
+    for (var i = 0; i < aliases.length; i++) {
+      if (hasKey(text, aliases[i])) return COUNTRY_ALIASES[aliases[i]];
+    }
+    return null;
+  }
+
+  function tryCountry(text) {
+    var country = findCountryFact(text);
+    if (!country) return null;
+    var f = COUNTRY_FACTS[country];
+    var pretty = prettyCountry(country);
+    if (hasKey(text, "currency") || hasKey(text, "money")) {
+      return "The currency of " + pretty + " is the " + f.currency + ".";
+    }
+    if (hasKey(text, "language") || hasKey(text, "speak")) {
+      return "The official language of " + pretty + " is " + f.language + ".";
+    }
+    if (hasKey(text, "population") || hasKey(text, "how many people")) {
+      if (f.population) return "The population of " + pretty + " is " + f.population + ".";
+      return "I don't have the population of " + pretty + " in this demo — but I can tell you its capital (" + f.capital + ") and its currency (" + f.currency + ").";
+    }
+    if (hasKey(text, "largest city") || hasKey(text, "biggest city")) {
+      if (f.largestCity) return "The largest city of " + pretty + " is " + f.largestCity + ".";
+      return "I don't have the largest city of " + pretty + " in this demo — but its capital is " + f.capital + ".";
+    }
+    if (hasKey(text, "found") || hasKey(text, "founded") || hasKey(text, "created") || hasKey(text, "independence")) {
+      if (country === "pakistan") {
+        return "Pakistan was founded by Quaid-e-Azam Muhammad Ali Jinnah and created on 14 August 1947.";
+      }
+      return "I don't have the founding details of " + pretty + " in this demo — but I can tell you its capital (" + f.capital + "), its leader (" + f.leader + "), and its currency (" + f.currency + ").";
+    }
+    if (hasKey(text, "about") || hasKey(text, "tell me") || hasKey(text, "country") || hasKey(text, "facts") || hasKey(text, "info") || hasKey(text, "information") || text.replace(/\?$/, "").trim() === country) {
+      var s = pretty + " — Capital: " + f.capital + ". Leader: " + f.leader + " (as of 2026). Currency: " + f.currency + ". Official language: " + f.language + ".";
+      if (f.extra) s += " " + f.extra;
+      return s;
+    }
+    return null;
+  }
+
+  /* Greetings — matched by whole words, NOT start-anchored, so "Assalamualaikum"
+     (which starts with "as-") matches too. Checked before everything else. */
+  var GREETINGS = [
+    { keys: ["assalamualaikum", "assalam o alaikum", "assalamu alaikum", "aslamualaikum", "aslam o alaikum", "aoa", "salam", "salaam", "salam alaikum", "wa alaikum assalam", "walaikum assalam", "waalaikum assalam"],
+      answer: "Walaikum Assalam! Lovely to hear from you. Ask me anything — about StartupRadar, or a general question like the capital of a country." },
+    { keys: ["hello", "hi", "hey", "hii", "heyy"],
+      answer: "Hello! I'm the StartupRadar Assistant. Ask me about StartupRadar — or a general question, like the capital of a country or a simple sum." },
+    { keys: ["good morning"],
+      answer: "Good morning! A fresh start — ask me anything, about StartupRadar or the world in general." },
+    { keys: ["good afternoon"],
+      answer: "Good afternoon! Ask me anything — about StartupRadar, or a general question." },
+    { keys: ["good evening"],
+      answer: "Good evening! Ask me anything — about StartupRadar, or a general question." }
+  ];
+  var FALLBACK = "I don't have that in this demo yet — but try asking about StartupRadar, a capital city (like Paris), a country's leader (like 'Who is the PM of Pakistan?'), a province's CM (like 'What is Punjab CM name?'), a calculation like 15 + 27, or just say hello.";
+  /* Greeting bubble — mentions general questions too, per Karl's reply. */
+  var GREETING_HTML = "Hi, I'm the StartupRadar Assistant. I can answer questions about what StartupRadar does, the data it covers, how it works, and how to get access — and general questions too, like capitals, country leaders, provincial CMs, science, or simple maths. What would you like to know?";
+
+  /* Word-boundary matching — a key only matches as a whole word or phrase, never
+     as part of another word ("plan" must not match "planets", "api" must not
+     match "capital", "hi" must not match "this"). */
+  function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  function hasKey(text, key) {
+    return new RegExp("\\b" + escRe(key) + "\\b").test(text);
+  }
+  function matchList(text, list) {
+    for (var i = 0; i < list.length; i++) {
+      var keys = list[i].keys;
+      for (var j = 0; j < keys.length; j++) {
+        if (hasKey(text, keys[j])) return list[i].answer;
+      }
+    }
+    return null;
+  }
 
   function findAnswer(q) {
     var text = (q || "").toLowerCase().trim();
-    if (GREETING.test(text)) return GREETING_ANSWER;
-    for (var i = 0; i < KB.length; i++) {
-      for (var j = 0; j < KB[i].keys.length; j++) {
-        if (text.indexOf(KB[i].keys[j]) !== -1) return KB[i].answer;
-      }
-    }
+    var g = matchList(text, GREETINGS);
+    if (g) return g;
+    var calc = tryArithmetic(text);
+    if (calc) return calc;
+    var td = tryTimeDate(text);
+    if (td) return td;
+    var prov = tryProvinceCM(text);
+    if (prov) return prov;
+    var off = tryPakistanOfficials(text);
+    if (off) return off;
+    var leader = tryLeader(text);
+    if (leader) return leader;
+    var cap = tryCapital(text);
+    if (cap) return cap;
+    var ctry = tryCountry(text);
+    if (ctry) return ctry;
+    var kb = matchList(text, KB);
+    if (kb) return kb;
+    var gen = matchList(text, GENERAL);
+    if (gen) return gen;
     return FALLBACK;
-  }
-
-  /* ---------- Login flow (first-demo form pattern) ---------- */
-  var DEMO_EMAIL = "demo@startupradar.co";
-  var DEMO_PASS = "Demo2026";
-  var loginScreen = document.getElementById("loginScreen");
-  var chatScreen = document.getElementById("chatScreen");
-  var loginForm = document.getElementById("loginForm");
-  var loginEmail = document.getElementById("loginEmail");
-  var loginPass = document.getElementById("loginPassword");
-  var loginHint = document.getElementById("loginHint");
-  var loginSuccess = document.getElementById("loginSuccess");
-
-  loginForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var ok = (loginEmail.value || "").trim().toLowerCase() === DEMO_EMAIL && (loginPass.value || "") === DEMO_PASS;
-    if (ok) {
-      loginHint.classList.remove("show");
-      loginSuccess.classList.add("show");
-      setTimeout(function () {
-        loginScreen.classList.add("hidden");
-        chatScreen.classList.remove("hidden");
-        showChat();
-        greet();
-        document.getElementById("chatInput").focus();
-      }, 900);
-    } else {
-      loginSuccess.classList.remove("show");
-      loginHint.classList.add("show");
-    }
-  });
-
-  document.getElementById("signoutBtn").addEventListener("click", function () {
-    chatScreen.classList.add("hidden");
-    loginScreen.classList.remove("hidden");
-    loginSuccess.classList.remove("show");
-    loginHint.classList.remove("show");
-    loginEmail.value = DEMO_EMAIL;
-    loginPass.value = DEMO_PASS;
-    document.getElementById("dash").classList.remove("sb-toggled");
-    document.getElementById("messages").innerHTML = "";
-  });
-
-  /* ---------- Copy buttons (first-demo pattern) ---------- */
-  function fallbackCopy(text) {
-    var ta = document.createElement("textarea");
-    ta.value = text;
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand("copy"); } catch (err) {}
-    document.body.removeChild(ta);
-  }
-  var copyBtns = document.querySelectorAll(".copy-btn");
-  for (var ci = 0; ci < copyBtns.length; ci++) {
-    copyBtns[ci].addEventListener("click", function () {
-      var btn = this;
-      var text = btn.getAttribute("data-copy");
-      var label = btn.querySelector(".copy-label");
-      var done = function () {
-        btn.classList.add("copied");
-        if (label) label.textContent = "Copied";
-        setTimeout(function () { btn.classList.remove("copied"); if (label) label.textContent = "Copy"; }, 2000);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
-      } else {
-        fallbackCopy(text);
-        done();
-      }
-    });
   }
 
   /* ---------- About overlay ---------- */
@@ -723,6 +1047,22 @@
   document.getElementById("hambBtn").addEventListener("click", function () {
     dashEl.classList.toggle("sb-toggled");
   });
+
+  /* ---------- Hero strip (mobile): tap to expand/collapse the banner ---------- */
+  var heroEl = document.getElementById("hero");
+  var heroToggle = document.getElementById("heroToggle");
+  if (heroToggle) {
+    heroToggle.addEventListener("click", function () {
+      var expanded = heroEl.classList.toggle("expanded");
+      heroToggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+    });
+  }
+  /* Shorter composer placeholder on phones so it doesn't truncate awkwardly. */
+  if (window.innerWidth <= 720) { inputEl.placeholder = "Ask a question…"; }
+
+  /* ---------- Open directly on the chat (no login — Karl, 12 Dec 2026) ---------- */
+  greet();
+  document.getElementById("chatInput").focus();
 })();
 </script>
 </body>
