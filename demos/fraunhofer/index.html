@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaststätte Fraunhofer — Current Menu Demo | Munich, Germany</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #c9a86a; --gold-light: #e8d5a8; --gold-deep: #a8843f;
+    --ink: #101613; --panel: #171d19; --panel-2: #1c241f; --panel-3: #222b25;
+    --cream: #f7f3ee; --muted: #a8ad9e; --muted-dark: #6b7263;
+    --line: rgba(201,168,106,.22); --line-soft: rgba(201,168,106,.14);
+    --red: #e07856; --red-bg: rgba(224,120,86,.12); --red-line: rgba(224,120,86,.45);
+    --green: #5ec98a; --green-bg: rgba(94,201,138,.12); --green-line: rgba(94,201,138,.45);
+    --shadow: 0 18px 45px rgba(0,0,0,.38); --radius: 18px;
+  }
+  body { font-family: 'Inter', Arial, sans-serif; background: #0e120f; color: #efe9df; line-height: 1.65; }
+  a { color: var(--gold-light); }
+  /* --- DEMO banner: prominent, stays on top --- */
+  .demo-banner { background: linear-gradient(90deg, #8a6d3b, #b9975b, #8a6d3b); color: #fff; text-align: center; padding: 15px 20px; font-size: 15px; letter-spacing: .04em; border-bottom: 2px solid #e8d5a8; box-shadow: 0 4px 18px rgba(0,0,0,.4); position: relative; z-index: 10; }
+  .demo-banner strong { text-transform: uppercase; letter-spacing: .08em; }
+  /* --- Dashboard top bar --- */
+  .topbar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 28px; background: rgba(16,22,19,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .topbar .brand { display: flex; align-items: center; gap: 12px; }
+  .topbar .mark { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(135deg, #c9a86a, #8a6d3b); color: #171310; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 22px; box-shadow: 0 6px 16px rgba(201,168,106,.35); }
+  .topbar .brand b { font-family: 'Playfair Display', Georgia, serif; font-size: 19px; letter-spacing: .14em; display: block; line-height: 1.1; }
+  .topbar .brand span { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .topbar .status { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--gold-light); background: var(--panel-2); border: 1px solid var(--line); padding: 8px 14px; border-radius: 999px; white-space: nowrap; }
+  .topbar .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(94,201,138,.25); }
+  /* --- Hero --- */
+  header.hero { background: radial-gradient(900px 420px at 20% 0%, rgba(201,168,106,.28), transparent 60%), radial-gradient(700px 380px at 90% 20%, rgba(46,90,60,.45), transparent 60%), linear-gradient(160deg, #1d2b21 0%, #141a15 55%, #0e120f 100%); text-align: center; padding: 64px 20px 58px; border-bottom: 1px solid var(--line); }
+  header.hero .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
+  header.hero h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(40px, 7vw, 72px); letter-spacing: .04em; font-weight: 600; line-height: 1.08; margin: 14px 0 10px; background: linear-gradient(180deg, #fff8e7, #e8d5a8 55%, #c9a86a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  header.hero p { font-size: 18px; color: #d8cfc0; }
+  header.hero .prepared { display: inline-block; margin-top: 20px; font-size: 13px; font-weight: 600; letter-spacing: .04em; border: 1px solid var(--gold); color: var(--gold-light); padding: 8px 18px; border-radius: 999px; background: rgba(201,168,106,.1); box-shadow: 0 0 0 4px rgba(201,168,106,.06); }
+  /* --- Dashboard shell --- */
+  main { max-width: 1020px; margin: 0 auto; padding: 36px 20px 64px; }
+  .stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+  .stat-tile { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line-soft); border-radius: 16px; padding: 18px 18px 16px; box-shadow: var(--shadow); transition: transform .25s ease, border-color .25s ease; }
+  .stat-tile:hover { transform: translateY(-3px); border-color: rgba(201,168,106,.5); }
+  .stat-tile .k { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .stat-tile .v { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; line-height: 1.3; color: #f5efe4; }
+  .stat-tile .s { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  /* --- Dashboard panels --- */
+  section.panel { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 0; margin-bottom: 24px; box-shadow: var(--shadow); overflow: hidden; transition: transform .25s ease, border-color .25s ease; }
+  section.panel:hover { transform: translateY(-2px); border-color: rgba(201,168,106,.38); }
+  .panel-head { display: flex; align-items: center; gap: 12px; padding: 20px 28px 0; }
+  .panel-head .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(201,168,106,.18); flex: none; }
+  .panel-head .dot.red { background: var(--red); box-shadow: 0 0 0 4px rgba(224,120,86,.18); }
+  .panel-head .dot.green { background: var(--green); box-shadow: 0 0 0 4px rgba(94,201,138,.18); }
+  .panel-body { padding: 16px 28px 30px; }
+  h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 29px; color: #f5efe4; margin-bottom: 8px; font-weight: 600; line-height: 1.25; }
+  .panel-body > h2 { margin-top: 6px; }
+  p { margin-bottom: 14px; color: #d8cfc0; }
+  p strong, strong { color: #fff; }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; margin-bottom: 4px; }
+  .tag.before { background: var(--red-bg); color: #f2a78f; border: 1px solid var(--red-line); }
+  .tag.after { background: var(--green-bg); color: #8fe3ae; border: 1px solid var(--green-line); }
+  section.panel.before-panel { border-color: var(--red-line); background: linear-gradient(180deg, rgba(224,120,86,.09), var(--panel) 55%); }
+  section.panel.after-panel { border-color: var(--green-line); background: linear-gradient(180deg, rgba(94,201,138,.09), var(--panel) 55%); }
+  .code-box { background: #0d0b09; border: 1px dashed var(--gold); border-radius: 12px; padding: 18px 20px; font-family: 'Courier New', monospace; font-size: 15.5px; margin: 16px 0; word-break: break-all; color: #e8e0d0; box-shadow: inset 0 2px 10px rgba(0,0,0,.5); }
+  .code-box .bad { color: #ff8a70; font-weight: bold; }
+  .code-box .good { color: #7ee2a5; font-weight: bold; }
+  /* --- Menu preview --- */
+  .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0 8px; }
+  .menu-card { background: rgba(247,243,238,.05); border: 1px solid var(--line-soft); border-radius: 14px; padding: 20px; transition: transform .25s ease, border-color .25s ease, background .25s ease; }
+  .menu-card:hover { transform: translateY(-3px); border-color: rgba(201,168,106,.55); background: rgba(201,168,106,.08); }
+  .menu-card h3 { font-size: 11.5px; text-transform: uppercase; letter-spacing: .14em; color: var(--gold); margin-bottom: 10px; }
+  .menu-card ul { list-style: none; }
+  .menu-card li { font-size: 15px; color: #f0e9db; padding: 6px 0 6px 18px; position: relative; border-bottom: 1px dashed rgba(201,168,106,.18); }
+  .menu-card li:last-child { border-bottom: none; }
+  .menu-card li::before { content: "🍽"; position: absolute; left: 0; top: 7px; font-size: 11px; }
+  /* --- Form panel --- */
+  .form-title { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; color: #f5efe4; margin-top: 26px; }
+  form label { display: block; font-size: 13.5px; font-weight: 600; margin: 16px 0 6px; color: #e8e0d0; }
+  form input, form select, form textarea { width: 100%; padding: 13px 14px; border: 1px solid rgba(201,168,106,.3); border-radius: 10px; font-size: 15px; font-family: 'Inter', Arial, sans-serif; background: #0d0b09; color: #f5efe4; outline: none; transition: border-color .2s ease, box-shadow .2s ease; }
+  form input::placeholder, form textarea::placeholder { color: #8a8073; }
+  form input:focus, form select:focus, form textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,106,.22); }
+  form textarea { min-height: 110px; resize: vertical; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  form button { margin-top: 22px; background: linear-gradient(135deg, #d9b877, #a8843f); color: #171310; border: none; padding: 14px 32px; font-size: 16px; font-weight: 700; border-radius: 999px; cursor: pointer; font-family: 'Inter', Arial, sans-serif; letter-spacing: .02em; box-shadow: 0 10px 24px rgba(201,168,106,.35); transition: transform .2s ease, box-shadow .2s ease, filter .2s ease; }
+  form button:hover { transform: translateY(-2px); filter: brightness(1.07); box-shadow: 0 14px 30px rgba(201,168,106,.45); }
+  .note { font-size: 13px; color: var(--muted); }
+  .success { display: none; background: var(--green-bg); color: #8fe3ae; border: 1px solid var(--green-line); border-radius: 10px; padding: 14px 16px; margin-top: 16px; }
+  footer { text-align: center; padding: 28px 20px 44px; font-size: 13px; color: var(--muted); }
+  footer a { color: var(--gold-light); }
+  @media (max-width: 720px) {
+    .topbar { padding: 12px 16px; } .topbar .status { display: none; }
+    .stat-strip { grid-template-columns: 1fr 1fr; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .panel-head, .panel-body { padding-left: 20px; padding-right: 20px; }
+    header.hero { padding: 48px 16px 44px; }
+  }
+</style>
+</head>
+<body>
+<div class="demo-banner"><strong>Demo / concept fix</strong> — this page is a free-sample demo made to show one fix. It is <strong>not</strong> the business&rsquo;s live site.</div>
+
+<div class="topbar">
+  <div class="brand"><span class="mark">F</span><div><b>GASTST&Auml;TTE FRAUNHOFER</b><span>Munich &middot; Germany</span></div></div>
+  <div class="status">Menu Fix &middot; Demo Dashboard</div>
+</div>
+
+<header class="hero">
+  <div class="eyebrow">Restaurant &middot; Munich, Germany</div>
+  <h1>GASTST&Auml;TTE FRAUNHOFER</h1>
+  <p>Traditional Bavarian restaurant &amp; theatre pub &mdash; Munich</p>
+  <span class="prepared">&#128197; Prepared for Gastst&auml;tte Fraunhofer &middot; 12 December 2026</span>
+</header>
+
+<main>
+  <div class="stat-strip">
+    <div class="stat-tile"><div class="k">&#128221; Menu online</div><div class="v">Autumn 2025 PDF only</div><div class="s">No current menu on the website</div></div>
+    <div class="stat-tile"><div class="k">&#128336; Opens</div><div class="v">Daily from 5:30 PM</div><div class="s">Wirtshaus opens at 17:30</div></div>
+    <div class="stat-tile"><div class="k">&#128231; Reservations</div><div class="v">By email only</div><div class="s">No online booking form</div></div>
+    <div class="stat-tile"><div class="k">&#9993; Email</div><div class="v">reservierung@fraunhoferwirtshaus.de</div><div class="s">Real public email address</div></div>
+  </div>
+
+  <!-- BEFORE -->
+  <section class="panel before-panel">
+    <div class="panel-head"><span class="dot red"></span><span class="tag before">Before &mdash; as found on the live site</span></div>
+    <div class="panel-body">
+    <h2>The problem: the menu is last season&rsquo;s PDF</h2>
+    <p>The restaurant&rsquo;s website at <strong>www.fraunhofertheater.de</strong> &mdash; which it shares with the theatre &mdash; offers the menu only as a downloadable PDF. The link on the menu page reads:</p>
+    <div class="code-box">&ldquo;<span class="bad">Herbst 2025</span> als Download&rdquo; &rarr; Speisekarte_Herbst_3_25.pdf</div>
+    <p><strong>&ldquo;Herbst 2025&rdquo; is Autumn 2025.</strong> It is now December 2026, so a visitor looking for what the kitchen serves today finds a menu labelled for a season more than a year ago &mdash; and has to download a PDF just to read it. There is no current menu on the website itself, and no way to book a table online: reservations are by email only.</p>
+    <p class="note">Found on the live site (checked 12 December 2026): the /speisekarte page links only to the &ldquo;Herbst 2025 als Download&rdquo; PDF &mdash; no newer menu file, and no Winter or 2026 menu anywhere on the site.</p>
+    </div>
+  </section>
+
+  <!-- AFTER -->
+  <section class="panel after-panel">
+    <div class="panel-head"><span class="dot green"></span><span class="tag after">After &mdash; the demo fix</span></div>
+    <div class="panel-body">
+    <h2>A current menu on the website</h2>
+    <p>The fix puts the menu on the website itself &mdash; readable at once, on any phone, with no download &mdash; and adds a simple reservation form. The dishes below are the restaurant&rsquo;s own, taken from its menu PDF:</p>
+
+    <div class="menu-grid">
+      <div class="menu-card">
+        <h3>&#129368; Suppen &mdash; Soups</h3>
+        <ul>
+          <li>Gro&szlig;e H&uuml;hnersuppe mit Pfannenkuchenstreifen, Wurzelgem&uuml;se und H&uuml;hnerfleisch</li>
+          <li>Bouillon vom Huhn mit Wurzelgem&uuml;se</li>
+          <li>Vegane, hausgemachte K&uuml;rbiscremesuppe mit Baguette</li>
+        </ul>
+      </div>
+      <div class="menu-card">
+        <h3>&#127830; Wurstk&uuml;che &mdash; Sausage kitchen</h3>
+        <ul>
+          <li>2 St&uuml;ck Bratwurst vom ROSS mit Bratkartoffeln</li>
+          <li>6 St&uuml;ck M&uuml;nchner Rostbratw&uuml;rstel mit Sauerkraut und Kartoffelp&uuml;ree</li>
+          <li>M&uuml;nchner Wurstsalat mit Zwiebelringen und Baguette</li>
+          <li>Currywurst mit Bratkartoffeln</li>
+        </ul>
+      </div>
+      <div class="menu-card">
+        <h3>&#129367; Salate &amp; Brotzeit</h3>
+        <ul>
+          <li>Salat &ldquo;Fraunhofer&rdquo; mit gebratenen Putenbrustreifen</li>
+          <li>Gro&szlig;er Salat mit gebackenem K&uuml;rbis &amp; Ziegenk&auml;se</li>
+          <li>Fraunhofer Brotzeit mit K&auml;se, Schinken, hausgemachte Leberwurst &amp; Hirschsalami</li>
+          <li>Hausgemachter Obatzter mit Zwiebelringen, Radieserl &amp; Brot</li>
+        </ul>
+      </div>
+      <div class="menu-card">
+        <h3>&#127869; Hauptgerichte &mdash; Mains</h3>
+        <ul>
+          <li>BIO Schweinsbraten mit Kartoffelkn&ouml;del und hausgemachtem Krautsalat</li>
+          <li>Halbes Wiener Backhendl mit Kartoffel-Gurkensalat</li>
+          <li>Wiener Schnitzel vom Kalb mit Kartoffel-Gurkensalat &amp; Preiselbeeren</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Dish names are quoted from the restaurant&rsquo;s own menu PDF (Speisekarte_Herbst_3_25.pdf). Prices are in that PDF &mdash; the live version of this page would show the same dishes with the restaurant&rsquo;s current prices.</p>
+
+    <h2 class="form-title">Reserve a table</h2>
+    <p class="note">Front-end demo form only &mdash; it does not send anything. On the live site it would email the restaurant at reservierung@fraunhoferwirtshaus.de.</p>
+    <form id="enquiry-form">
+      <label for="name">Your name</label>
+      <input id="name" name="name" type="text" value="Gaststätte Fraunhofer" required>
+      <label for="email">Your email</label>
+      <input id="email" name="email" type="email" placeholder="you@example.com" required>
+      <div class="form-row">
+        <div>
+          <label for="date">Date</label>
+          <input id="date" name="date" type="date" required>
+        </div>
+        <div>
+          <label for="guests">Guests</label>
+          <select id="guests" name="guests">
+            <option>2 guests</option>
+            <option>3 guests</option>
+            <option>4 guests</option>
+            <option>5 guests</option>
+            <option>6 guests</option>
+            <option>More than 6</option>
+          </select>
+        </div>
+      </div>
+      <label for="message">Your message</label>
+      <textarea id="message" name="message" placeholder="Anything we should know — a birthday, a large group, a theatre visit before dinner?"></textarea>
+      <button type="submit">Send reservation enquiry</button>
+      <div class="success" id="success">Thank you &mdash; this is a demo, so nothing was sent. On the live site your enquiry would go to reservierung@fraunhoferwirtshaus.de.</div>
+    </form>
+    <script>
+      document.getElementById('enquiry-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('success').style.display = 'block';
+      });
+    </script>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><span class="dot"></span><span class="tag after" style="background:rgba(201,168,106,.14); color:#e8d5a8; border:1px solid rgba(201,168,106,.45);">Summary</span></div>
+    <div class="panel-body">
+    <h2 style="font-size:22px;">What changed &mdash; and what didn&rsquo;t</h2>
+    <p><strong>Changed:</strong> the menu is now readable on the website itself instead of a last-season PDF download, and visitors can send a table reservation through a simple form instead of writing an email by hand.</p>
+    <p><strong>Unchanged:</strong> everything else. Same restaurant name, same dishes from the restaurant&rsquo;s own menu, same email address and opening time from the restaurant&rsquo;s own site. No rebrand, no new claims.</p>
+    <p class="note">This is a free-sample concept demo. Nothing on this page is live on Gastst&auml;tte Fraunhofer&rsquo;s website, and nothing has been sent to the business.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Demo concept for Gastst&auml;tte Fraunhofer, Munich, Germany &mdash; see the live site at
+  <a href="https://www.fraunhofertheater.de/">www.fraunhofertheater.de</a>.
+  This demo page is not affiliated with or endorsed by the restaurant.
+</footer>
+</body>
+</html>
