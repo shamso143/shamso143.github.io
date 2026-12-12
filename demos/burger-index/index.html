@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Burger Index — Dead Nav Links Fix Demo | Madrid, Spain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --red: #ef4444; --red-soft: #f87171; --red-deep: #b91c1c; --amber: #f59e0b;
+    --bg: #0d0908; --panel: #151010; --panel-2: #1b1414; --panel-3: #231818;
+    --ink: #f8f1ec; --muted: #a89a90; --muted-dark: #6e625a;
+    --line: rgba(239,68,68,.4); --line-soft: rgba(255,255,255,.09);
+    --green: #4ade80; --green-bg: rgba(74,222,128,.10); --green-line: rgba(74,222,128,.45);
+    --red-bg: rgba(248,113,113,.10); --red-line: rgba(248,113,113,.45);
+    --radius: 16px;
+  }
+  body { font-family: 'Inter', Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  a { color: var(--red-soft); }
+  .demo-banner { background: linear-gradient(90deg, #b91c1c, #ef4444, #b91c1c); color: #fff; text-align: center; padding: 13px 20px; font-size: 14px; letter-spacing: .03em; border-bottom: 2px solid #f59e0b; }
+  .demo-banner strong { text-transform: uppercase; letter-spacing: .08em; }
+  .topbar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 28px; background: rgba(13,9,8,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line-soft); }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .mark { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; font-weight: 800; font-size: 20px; box-shadow: 0 6px 18px rgba(239,68,68,.45); }
+  .brand b { font-size: 17px; letter-spacing: .02em; display: block; line-height: 1.15; }
+  .brand span { font-size: 12px; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; }
+  .topbar .pill { font-size: 12px; font-weight: 600; color: var(--red-soft); border: 1px solid var(--line); background: rgba(239,68,68,.10); padding: 6px 12px; border-radius: 999px; }
+  .hero { max-width: 1080px; margin: 0 auto; padding: 56px 24px 8px; }
+  .hero .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--red-soft); border: 1px solid var(--line); background: rgba(239,68,68,.08); padding: 7px 14px; border-radius: 999px; margin-bottom: 20px; }
+  .hero h1 { font-size: 44px; line-height: 1.12; font-weight: 800; letter-spacing: -.02em; max-width: 840px; }
+  .hero h1 em { font-style: normal; color: var(--red-soft); }
+  .hero p.lead { margin-top: 16px; font-size: 17px; color: var(--muted); max-width: 800px; }
+  .hero p.lead b { color: var(--ink); }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .meta .chip { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); background: var(--panel); border: 1px solid var(--line-soft); padding: 8px 13px; border-radius: 999px; }
+  .section { max-width: 1080px; margin: 0 auto; padding: 34px 24px 8px; }
+  .section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .section-head .tag { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 6px 11px; border-radius: 8px; }
+  .tag-before { color: var(--red-soft); background: var(--red-bg); border: 1px solid var(--red-line); }
+  .tag-after { color: var(--green); background: var(--green-bg); border: 1px solid var(--green-line); }
+  .section-head h2 { font-size: 24px; font-weight: 800; letter-spacing: -.01em; }
+  .section-sub { color: var(--muted); font-size: 15px; margin-bottom: 18px; max-width: 840px; }
+  .card { background: var(--panel); border: 1px solid var(--line-soft); border-radius: var(--radius); overflow: hidden; }
+  .card-before { border-color: var(--red-line); }
+  .card-after { border-color: var(--green-line); }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line-soft); background: var(--panel-2); }
+  .card-head b { font-size: 15px; }
+  .card-head .mini { font-size: 12px; color: var(--muted); }
+  .card-body { padding: 20px; }
+  .navmock { background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 12px; padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: center; }
+  .navmock .logo { font-weight: 800; font-size: 16px; margin-right: 8px; }
+  .navmock a { text-decoration: none; font-size: 14.5px; font-weight: 600; color: var(--ink); }
+  .navmock a.dead { color: var(--red-soft); text-decoration: line-through; }
+  .navmock a.live { color: var(--green); }
+  .navmock .code { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
+  .err404 { margin-top: 14px; background: #1a0d0d; border: 1px solid var(--red-line); border-radius: 12px; padding: 22px; text-align: center; }
+  .err404 .big { font-size: 34px; font-weight: 800; color: var(--red-soft); }
+  .err404 p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .err404 .mono { display: block; margin-top: 10px; font-size: 12.5px; color: var(--red-soft); }
+  .issues { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 16px; }
+  .issue { display: flex; gap: 11px; background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 12px; padding: 14px 15px; }
+  .issue .ic { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--red-bg); color: var(--red-soft); }
+  .issue.good .ic { background: var(--green-bg); color: var(--green); }
+  .issue b { display: block; font-size: 14px; margin-bottom: 2px; }
+  .issue span { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .articles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .art { background: var(--panel-2); border: 1px solid var(--green-line); border-radius: 14px; padding: 20px; }
+  .art .a-tag { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--green); background: var(--green-bg); border: 1px solid var(--green-line); padding: 4px 9px; border-radius: 999px; display: inline-block; margin-bottom: 12px; }
+  .art h3 { font-size: 16px; line-height: 1.45; margin-bottom: 8px; }
+  .art p { font-size: 13.5px; color: var(--muted); }
+  .art .a-link { margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--green); }
+  .team-note { margin-top: 16px; padding: 16px 18px; background: var(--panel-2); border: 1px solid var(--green-line); border-radius: 12px; }
+  .team-note b { font-size: 14.5px; }
+  .team-note p { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+  .verified-badge { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; color: var(--green); background: var(--green-bg); border: 1px solid var(--green-line); padding: 6px 11px; border-radius: 999px; }
+  .footnote { margin-top: 16px; padding: 14px 16px; background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 12px; font-size: 13.5px; color: var(--muted); display: flex; gap: 10px; align-items: flex-start; }
+  .footnote svg { flex: none; margin-top: 2px; color: var(--green); }
+  .footnote b { color: var(--ink); }
+  .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .summary-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 32px; } }
+  .sum-card { background: var(--panel); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 20px; }
+  .sum-card h3 { font-size: 15px; margin-bottom: 12px; display: flex; align-items: center; gap: 9px; }
+  .sum-card ul { list-style: none; }
+  .sum-card li { display: flex; gap: 9px; font-size: 14px; color: var(--muted); padding: 6px 0; line-height: 1.55; }
+  .sum-card li svg { flex: none; margin-top: 3px; }
+  .sum-card li b { color: var(--ink); }
+  footer { max-width: 1080px; margin: 0 auto; padding: 40px 24px 48px; color: var(--muted-dark); font-size: 13px; text-align: center; }
+  footer .rule { height: 1px; background: var(--line-soft); margin-bottom: 22px; }
+</style>
+</head>
+<body>
+
+<div class="demo-banner"><strong>Demo / Concept Fix</strong> — this page is a free-sample demo made to show one fix. It is <u>not</u> the business&rsquo;s live site.</div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark">B</div>
+    <div><b>Burger Index</b><span>Food &amp; grocery data &middot; Madrid</span></div>
+  </div>
+  <div class="pill">Dead nav links fix &middot; Demo</div>
+</header>
+
+<section class="hero">
+  <div class="kicker">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    Prepared for Burger Index &middot; 12 December 2026
+  </div>
+  <h1>Two main-nav links are dead &mdash; <em>/insights</em> and <em>/team</em> both return 404.</h1>
+  <p class="lead">On <b>burgerindex.com</b>, the main navigation links &ldquo;Insights&rdquo; and &ldquo;Team&rdquo; lead to a real server 404 page &mdash; while the individual insight articles at <b>/insights/&lt;slug&gt;</b> exist and are linked from the homepage. The section index is broken while its own articles work. The fix below rebuilds the Insights index and the Team page, and repairs both nav links.</p>
+  <div class="meta">
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Found live &mdash; server 404s</span>
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> /insights &amp; /team both 404</span>
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> No live site changed</span>
+  </div>
+</section>
+
+<!-- BEFORE -->
+<section class="section">
+  <div class="section-head"><span class="tag tag-before">Before</span><h2>As it is live today</h2></div>
+  <p class="section-sub">The main navigation on burgerindex.com, exactly as visitors see it &mdash; two links lead nowhere.</p>
+  <div class="card card-before">
+    <div class="card-head"><b>burgerindex.com &middot; Main navigation</b><span class="mini">Verified live 12 December 2026</span></div>
+    <div class="card-body">
+      <div class="navmock">
+        <span class="logo">Burger Index</span>
+        <a href="#">Product</a>
+        <a href="#">Solutions</a>
+        <a href="#" class="dead">Insights &times;</a>
+        <a href="#" class="dead">Team &times;</a>
+        <a href="#">Contact</a>
+        <span class="code">/insights &rarr; 404 &nbsp;&middot;&nbsp; /team &rarr; 404</span>
+      </div>
+      <div class="err404">
+        <div class="big">404</div>
+        <p>Not Found &mdash; the page you asked for does not exist.</p>
+        <span class="mono">https://burgerindex.com/insights &nbsp;&middot;&nbsp; https://burgerindex.com/team</span>
+      </div>
+      <div class="issues">
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>
+          <div><b>Content exists, index doesn&rsquo;t</b><span>Eight insight articles are live at /insights/&lt;slug&gt; &mdash; but the index page that should list them is a 404.</span></div>
+        </div>
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></div>
+          <div><b>First click, dead end</b><span>&ldquo;Insights&rdquo; and &ldquo;Team&rdquo; are main-nav items &mdash; the first things a visitor, investor or hire clicks.</span></div>
+        </div>
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <div><b>SEO cost</b><span>Search engines and shared links to /insights and /team land on an error page instead of your content.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AFTER -->
+<section class="section">
+  <div class="section-head"><span class="tag tag-after">After &mdash; the demo fix</span><h2>The same nav, working</h2></div>
+  <p class="section-sub">Same navigation, same design &mdash; both links now open real pages: an Insights index built from your own live articles, and a Team page shell ready for your people.</p>
+  <div class="card card-after">
+    <div class="card-head">
+      <b>burgerindex.com &middot; Insights index + Team &mdash; rebuilt</b>
+      <span class="verified-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> No 404s</span>
+    </div>
+    <div class="card-body">
+      <div class="navmock">
+        <span class="logo">Burger Index</span>
+        <a href="#">Product</a>
+        <a href="#">Solutions</a>
+        <a href="#" class="live">Insights &#10003;</a>
+        <a href="#" class="live">Team &#10003;</a>
+        <a href="#">Contact</a>
+        <span class="code">/insights &rarr; 200 &nbsp;&middot;&nbsp; /team &rarr; 200</span>
+      </div>
+      <div style="height:18px"></div>
+      <div class="articles">
+        <div class="art"><span class="a-tag">Insights</span><h3>Who Wins in Food Delivery at 9pm in Madrid: Uber Eats, Glovo or Just Eat?</h3><p>Live article on your site today &mdash; now reachable from the Insights index.</p><div class="a-link">Read the insight &rarr;</div></div>
+        <div class="art"><span class="a-tag">Insights</span><h3>Just Eat vs Uber Eats: Which Restaurants Are You Missing?</h3><p>Live article on your site today &mdash; now reachable from the Insights index.</p><div class="a-link">Read the insight &rarr;</div></div>
+        <div class="art"><span class="a-tag">Insights</span><h3>SKU Matching: Carrefour vs Dia vs Mercadona vs Caprabo</h3><p>Live article on your site today &mdash; now reachable from the Insights index.</p><div class="a-link">Read the insight &rarr;</div></div>
+        <div class="art"><span class="a-tag">Insights</span><h3>Restaurant Menu Intelligence: Oreo vs Lotus</h3><p>Live article on your site today &mdash; now reachable from the Insights index.</p><div class="a-link">Read the insight &rarr;</div></div>
+        <div class="art"><span class="a-tag">Insights</span><h3>Is Keeta Entering Europe?</h3><p>Live article on your site today &mdash; now reachable from the Insights index.</p><div class="a-link">Read the insight &rarr;</div></div>
+        <div class="art"><span class="a-tag">Insights</span><h3>HappyFresh vs Segari: What Happens When Products Don&rsquo;t Match</h3><p>Live article on your site today &mdash; now reachable from the Insights index.</p><div class="a-link">Read the insight &rarr;</div></div>
+        <div class="art"><span class="a-tag">Insights</span><h3>LuLu vs Noon Minutes: Does More Choice Mean Better Value?</h3><p>Live article on your site today &mdash; now reachable from the Insights index.</p><div class="a-link">Read the insight &rarr;</div></div>
+        <div class="art"><span class="a-tag">Insights</span><h3>Pharmacy App vs Aggregator: Who Wins on Choice?</h3><p>Live article on your site today &mdash; now reachable from the Insights index.</p><div class="a-link">Read the insight &rarr;</div></div>
+      </div>
+      <div class="team-note">
+        <b>Team page &mdash; structure ready</b>
+        <p>The /team page is rebuilt as a shell with your founders and team members&rsquo; photos, roles and short bios &mdash; add your people here (no names or photos invented in this demo).</p>
+      </div>
+      <div class="footnote">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14l-3-3"/></svg>
+        <div><b>Honest note:</b> all eight article titles above are your own live article URLs, converted to readable titles &mdash; nothing is invented. The Team page shell has no invented people; it waits for your real team.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section class="section">
+  <div class="section-head"><h2>Summary</h2></div>
+  <p class="section-sub">What changed &mdash; and what didn&rsquo;t.</p>
+  <div class="summary-grid">
+    <div class="sum-card">
+      <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Changed</h3>
+      <ul>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Both 404s fixed</b> &mdash; /insights and /team now open real pages.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Insights index built</b> &mdash; your eight live articles listed and linked.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Team page shell ready</b> &mdash; structure done, waiting for your people.</span></li>
+      </ul>
+    </div>
+    <div class="sum-card">
+      <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg> Unchanged</h3>
+      <ul>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Same navigation</b> &mdash; same items, same order, same design.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Same articles</b> &mdash; all eight titles are your own live URLs.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>No rebrand</b> &mdash; same name, same product, same claims. Only the broken links are fixed.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="rule"></div>
+  This is a free-sample concept demo prepared by Shamsul Haq (Flask + React Web Developer) for Burger Index, Madrid. Nothing on this page is live on burgerindex.com, and nothing has been sent to the business. Demo date: 12 December 2026.
+</footer>
+
+</body>
+</html>
