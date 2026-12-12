@@ -286,13 +286,7 @@
 
             <div class="messages" id="messages"></div>
 
-            <div class="pills" id="pills">
-              <button class="pill-q" type="button" data-q="What does StartupRadar do?"><span class="qic"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span></span>What does StartupRadar do?<span class="chev"><span class="ic"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span></span></button>
-              <button class="pill-q" type="button" data-q="What data do you cover?"><span class="qic"><span class="ic"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span></span>What data do you cover?<span class="chev"><span class="ic"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span></span></button>
-              <button class="pill-q" type="button" data-q="What is the capital of France?"><span class="qic"><span class="ic"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span></span>What is the capital of France?<span class="chev"><span class="ic"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span></span></button>
-              <button class="pill-q" type="button" data-q="How do I get access?"><span class="qic"><span class="ic"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span></span>How do I get access?<span class="chev"><span class="ic"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span></span></button>
-              <button class="pill-q" type="button" data-q="What is 15 + 27?"><span class="qic"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span></span>What is 15 + 27?<span class="chev"><span class="ic"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span></span></button>
-            </div>
+            <div class="pills" id="pills"></div>
 
             <div class="composer">
               <input id="chatInput" type="text" placeholder="Ask a question — StartupRadar or general…" autocomplete="off" maxlength="300">
@@ -341,7 +335,7 @@
 
   /* Live AI: paste the free key here when the demo is published. The live
      service is only called when the built-in list below has no answer. */
-  var GEMINI_API_KEY = "AQ.Ab8RN6JzHfIbNb0Ce77j7rrhuCh-MYF5ZXYbfvcdTmgpMrBEgw";
+  var GEMINI_API_KEY = "PASTE_YOUR_GEMINI_KEY_HERE";
 
   /* Knowledge base — every answer traces to startupradar.co (checked live 12 Dec 2026)
      or to the verified demo notes (Karl Lorey bio). Nothing invented. */
@@ -1039,8 +1033,7 @@
     settings: {
       title: "Settings — demo",
       sub: "Sample settings for this demo. Nothing is saved anywhere.",
-      html: '<div class="toggle-row"><div><b>Suggested questions</b><p>Show the five question buttons above the composer.</p></div><label class="switch"><input type="checkbox" id="setPills" checked><span class="track"></span></label></div>'
-        + '<div class="toggle-row"><div><b>Typing indicator</b><p>Show the three-dot indicator while the assistant prepares an answer.</p></div><label class="switch"><input type="checkbox" id="setTyping" checked><span class="track"></span></label></div>'
+      html: '<div class="toggle-row"><div><b>Typing indicator</b><p>Show the three-dot indicator while the assistant prepares an answer.</p></div><label class="switch"><input type="checkbox" id="setTyping" checked><span class="track"></span></label></div>'
         + '<div class="toggle-row"><div><b>Save chats on this device</b><p>Off in this demo — chats are never saved.</p></div><label class="switch"><input type="checkbox" id="setSave" disabled><span class="track"></span></label></div>'
         + '<p class="panel-note"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span><span>Demo only — these toggles change this sample page only and send nothing anywhere.</span></p>'
     },
@@ -1067,14 +1060,7 @@
     panelView.classList.remove("hidden");
     setActiveNav(key);
     if (key === "settings") {
-      var setPills = document.getElementById("setPills");
       var setTyping = document.getElementById("setTyping");
-      if (setPills) {
-        setPills.checked = pillsEl.style.display !== "none";
-        setPills.addEventListener("change", function () {
-          pillsEl.style.display = setPills.checked ? "" : "none";
-        });
-      }
       if (setTyping) {
         setTyping.checked = showTypingIndicator;
         setTyping.addEventListener("change", function () {
