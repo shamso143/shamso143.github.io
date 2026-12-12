@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onefind — Duplicate FAQ Fix Demo | London</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --indigo: #6366f1; --indigo-soft: #818cf8; --indigo-deep: #4f46e5;
+    --cyan: #22d3ee; --cyan-deep: #0891b2;
+    --bg: #0a0a14; --panel: #12121f; --panel-2: #171726; --panel-3: #1e1e30;
+    --ink: #f1f0f8; --muted: #a2a0b8; --muted-dark: #6e6c85;
+    --line: rgba(99,102,241,.38); --line-soft: rgba(255,255,255,.09);
+    --green: #4ade80; --green-bg: rgba(74,222,128,.10); --green-line: rgba(74,222,128,.45);
+    --red: #f87171; --red-bg: rgba(248,113,113,.10); --red-line: rgba(248,113,113,.45);
+    --amber: #fbbf24; --amber-bg: rgba(251,191,36,.12); --amber-line: rgba(251,191,36,.45);
+    --radius: 16px;
+  }
+  body { font-family: 'Inter', Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  a { color: var(--indigo-soft); }
+  /* --- DEMO banner --- */
+  .demo-banner { background: linear-gradient(90deg, #4f46e5, #6366f1, #4f46e5); color: #fff; text-align: center; padding: 13px 20px; font-size: 14px; letter-spacing: .03em; border-bottom: 2px solid #22d3ee; }
+  .demo-banner strong { text-transform: uppercase; letter-spacing: .08em; }
+  /* --- Top bar --- */
+  .topbar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 28px; background: rgba(10,10,20,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line-soft); }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .mark { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: linear-gradient(135deg, #6366f1, #4f46e5); color: #fff; font-weight: 800; font-size: 20px; box-shadow: 0 6px 18px rgba(99,102,241,.45); }
+  .brand b { font-size: 17px; letter-spacing: .02em; display: block; line-height: 1.15; }
+  .brand span { font-size: 12px; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; }
+  .topbar .pill { font-size: 12px; font-weight: 600; color: var(--indigo-soft); border: 1px solid var(--line); background: rgba(99,102,241,.10); padding: 6px 12px; border-radius: 999px; }
+  /* --- Hero --- */
+  .hero { max-width: 1080px; margin: 0 auto; padding: 56px 24px 8px; }
+  .hero .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--indigo-soft); border: 1px solid var(--line); background: rgba(99,102,241,.08); padding: 7px 14px; border-radius: 999px; margin-bottom: 20px; }
+  .hero h1 { font-size: 44px; line-height: 1.12; font-weight: 800; letter-spacing: -.02em; max-width: 840px; }
+  .hero h1 em { font-style: normal; color: var(--indigo-soft); }
+  .hero p.lead { margin-top: 16px; font-size: 17px; color: var(--muted); max-width: 800px; }
+  .hero p.lead b { color: var(--ink); }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .meta .chip { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); background: var(--panel); border: 1px solid var(--line-soft); padding: 8px 13px; border-radius: 999px; }
+  .meta .chip svg { flex: none; }
+  /* --- Sections --- */
+  .section { max-width: 1080px; margin: 0 auto; padding: 34px 24px 8px; }
+  .section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .section-head .tag { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 6px 11px; border-radius: 8px; }
+  .tag-before { color: var(--red); background: var(--red-bg); border: 1px solid var(--red-line); }
+  .tag-after { color: var(--green); background: var(--green-bg); border: 1px solid var(--green-line); }
+  .section-head h2 { font-size: 24px; font-weight: 800; letter-spacing: -.01em; }
+  .section-sub { color: var(--muted); font-size: 15px; margin-bottom: 18px; max-width: 840px; }
+  .card { background: var(--panel); border: 1px solid var(--line-soft); border-radius: var(--radius); overflow: hidden; }
+  .card-before { border-color: var(--red-line); }
+  .card-after { border-color: var(--green-line); }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line-soft); background: var(--panel-2); }
+  .card-head b { font-size: 15px; }
+  .card-head .mini { font-size: 12px; color: var(--muted); }
+  .card-body { padding: 20px; }
+  /* --- Before: duplicate FAQ cards --- */
+  .dupes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .dupes { grid-template-columns: 1fr; } }
+  .dupe { position: relative; background: var(--panel-2); border: 1px solid var(--red-line); border-radius: 14px; padding: 20px; overflow: hidden; }
+  .ribbon { position: absolute; top: 14px; right: -36px; transform: rotate(38deg); background: var(--red); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 5px 38px; box-shadow: 0 4px 12px rgba(248,113,113,.4); }
+  .dupe .q-num { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--red); margin-bottom: 10px; }
+  .dupe h3 { font-size: 17px; line-height: 1.4; margin-bottom: 10px; padding-right: 52px; }
+  .dupe p { font-size: 13.5px; color: var(--muted); }
+  .dupe p b { color: var(--ink); }
+  mark { background: var(--amber-bg); color: #fde68a; border-bottom: 1px solid var(--amber-line); padding: 0 2px; border-radius: 3px; }
+  .legend { margin-top: 16px; padding: 13px 16px; background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 12px; font-size: 13.5px; color: var(--muted); display: flex; gap: 10px; align-items: flex-start; }
+  .legend svg { flex: none; margin-top: 2px; color: var(--amber); }
+  .legend b { color: var(--ink); }
+  .issues { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 16px; }
+  .issue { display: flex; gap: 11px; background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 12px; padding: 14px 15px; }
+  .issue .ic { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--red-bg); color: var(--red); }
+  .issue.good .ic { background: var(--green-bg); color: var(--green); }
+  .issue b { display: block; font-size: 14px; margin-bottom: 2px; }
+  .issue span { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .verified-badge { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; color: var(--green); background: var(--green-bg); border: 1px solid var(--green-line); padding: 6px 11px; border-radius: 999px; }
+  .footnote { margin-top: 16px; padding: 14px 16px; background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 12px; font-size: 13.5px; color: var(--muted); display: flex; gap: 10px; align-items: flex-start; }
+  .footnote svg { flex: none; margin-top: 2px; color: var(--green); }
+  .footnote b { color: var(--ink); }
+  /* --- After: FAQ accordion --- */
+  .faq { display: flex; flex-direction: column; gap: 10px; }
+  .faq-item { background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 13px; overflow: hidden; }
+  .faq-item.merged { border-color: var(--green-line); }
+  .faq-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 16px 18px; font-size: 15.5px; font-weight: 700; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary .q-ic { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: rgba(99,102,241,.14); color: var(--indigo-soft); }
+  .faq-item.merged summary .q-ic { background: var(--green-bg); color: var(--green); }
+  .faq-item summary .chev { margin-left: auto; flex: none; color: var(--muted-dark); transition: transform .2s ease; }
+  .faq-item[open ] summary .chev { transform: rotate(180deg); }
+  .faq-item .a-body { padding: 0 18px 18px 60px; font-size: 14.5px; color: var(--muted); }
+  .faq-item .a-body b { color: var(--ink); }
+  .merged-tag { flex: none; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--green); background: var(--green-bg); border: 1px solid var(--green-line); padding: 4px 9px; border-radius: 999px; }
+  .signals { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 14px; }
+  .signal { display: flex; gap: 9px; align-items: flex-start; background: var(--panel-3); border: 1px solid var(--line-soft); border-radius: 10px; padding: 11px 12px; font-size: 13px; color: var(--muted); }
+  .signal svg { flex: none; margin-top: 2px; color: var(--indigo-soft); }
+  .signal b { color: var(--ink); display: block; font-size: 13px; }
+  .faq-note { margin-top: 14px; font-size: 13.5px; color: var(--muted); }
+  .faq-note b { color: var(--ink); }
+  /* --- Summary --- */
+  .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .summary-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 32px; } }
+  .sum-card { background: var(--panel); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 20px; }
+  .sum-card h3 { font-size: 15px; margin-bottom: 12px; display: flex; align-items: center; gap: 9px; }
+  .sum-card ul { list-style: none; }
+  .sum-card li { display: flex; gap: 9px; font-size: 14px; color: var(--muted); padding: 6px 0; line-height: 1.55; }
+  .sum-card li svg { flex: none; margin-top: 3px; }
+  .sum-card li b { color: var(--ink); }
+  footer { max-width: 1080px; margin: 0 auto; padding: 40px 24px 48px; color: var(--muted-dark); font-size: 13px; text-align: center; }
+  footer .rule { height: 1px; background: var(--line-soft); margin-bottom: 22px; }
+</style>
+</head>
+<body>
+
+<div class="demo-banner"><strong>Demo / Concept Fix</strong> — this page is a free-sample demo made to show one fix. It is <u>not</u> the business&rsquo;s live site.</div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark">O</div>
+    <div><b>onefind</b><span>AI visibility platform &middot; London</span></div>
+  </div>
+  <div class="pill">FAQ fix &middot; Demo</div>
+</header>
+
+<section class="hero">
+  <div class="kicker">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    Prepared for Onefind &middot; London &middot; 12 December 2026
+  </div>
+  <h1>Your FAQ asks the same question <em>twice</em> &mdash; back to back.</h1>
+  <p class="lead">On <b>onefind.ai</b>, the FAQ contains two near-identical questions one after the other &mdash; <b>&ldquo;How is this different from SEO tools?&rdquo;</b> and <b>&ldquo;How is Onefind different from traditional SEO tools?&rdquo;</b> &mdash; with overlapping answers. A visitor reads the same point twice, and the stronger, fuller answer is buried under a duplicate. For a GEO platform whose whole product is <b>how clearly AI understands a brand</b>, a duplicated FAQ is the wrong first impression &mdash; days after the <b>&pound;500k pre-seed announcement (~4 Dec 2026)</b>, when new visitors are checking the site. The fix below merges both into one clean entry.</p>
+  <div class="meta">
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Found live in the FAQ on onefind.ai</span>
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Duplicate confirmed in the page text, 12 Dec 2026</span>
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> No live site changed</span>
+  </div>
+</section>
+
+<!-- BEFORE -->
+<section class="section">
+  <div class="section-head"><span class="tag tag-before">Before</span><h2>As it is live today</h2></div>
+  <p class="section-sub">The FAQ on onefind.ai, exactly as visitors see it &mdash; the same question asked twice, one right after the other, with answers that repeat each other.</p>
+  <div class="card card-before">
+    <div class="card-head"><b>onefind.ai &middot; Frequently Asked Questions</b><span class="mini">Verified live 12 December 2026</span></div>
+    <div class="card-body">
+      <div class="dupes">
+        <div class="dupe">
+          <div class="ribbon">Duplicate</div>
+          <div class="q-num">Question 1 of 2 &middot; as live</div>
+          <h3>Q: How is this different from SEO tools?</h3>
+          <p>A: <mark>Traditional SEO tools focus on rankings.</mark> Onefind focuses on <mark>how AI platforms interpret, summarise, and recommend your brand.</mark></p>
+        </div>
+        <div class="dupe">
+          <div class="ribbon">Duplicate</div>
+          <div class="q-num">Question 2 of 2 &middot; as live, right after it</div>
+          <h3>Q: How is Onefind different from traditional SEO tools?</h3>
+          <p>A: <mark>Traditional SEO tools help you rank in search engines.</mark> Onefind helps you become visible in AI-generated answers. That means Onefind looks beyond keywords and backlinks. It analyses <mark>how AI systems interpret your brand</mark>, which sources mention you, how your competitors appear, what sentiment surrounds your business, and which content gaps are holding you back. It gives you <mark>the GEO layer that standard SEO tools were not built to provide.</mark></p>
+        </div>
+      </div>
+      <div class="legend">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5a5.5 5.5 0 1 1 11 0c0 2.5-2 4-3.5 5.5S15 20 15 20h-3s-.5-1.5-1.5-3"/><path d="M12 23h.01"/></svg>
+        <div><b>Highlighted = the same point made twice.</b> Both answers open with &ldquo;SEO tools = rankings&rdquo; and both answer it with &ldquo;Onefind = how AI interprets your brand&rdquo;. The second answer is the fuller one &mdash; sources, competitors, sentiment, content gaps &mdash; but a reader has already skimmed past the first.</div>
+      </div>
+      <div class="issues">
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></div>
+          <div><b>Same question, twice</b><span>Two questions that mean the same thing sit back to back &mdash; the FAQ reads as unedited, not curated.</span></div>
+        </div>
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></div>
+          <div><b>The strong answer is hidden</b><span>The second answer carries the real detail &mdash; sources, competitors, sentiment, gaps &mdash; but it looks like a repeat, so readers skip it.</span></div>
+        </div>
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <div><b>Wrong signal for a GEO company</b><span>Onefind sells clarity in AI answers. A duplicated FAQ tells a prospect the site&rsquo;s own content isn&rsquo;t checked.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AFTER -->
+<section class="section">
+  <div class="section-head"><span class="tag tag-after">After &mdash; the demo fix</span><h2>One question, one complete answer</h2></div>
+  <p class="section-sub">Both entries merged into a single polished FAQ entry &mdash; the short opening of the first answer, the full detail of the second, in a clean accordion layout. The rest of the FAQ stays exactly as it is.</p>
+  <div class="card card-after">
+    <div class="card-head">
+      <b>onefind.ai &middot; Frequently Asked Questions &mdash; deduplicated</b>
+      <span class="verified-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> No duplicates</span>
+    </div>
+    <div class="card-body">
+      <div class="faq">
+        <details class="faq-item merged" open>
+          <summary>
+            <span class="q-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.2-2.6 5.6-.9.9-1.4 1.6-1.4 2.4h-6c0-.8-.5-1.5-1.4-2.4C6.2 13.2 5 11.4 5 9a7 7 0 0 1 7-7Z"/><path d="M9 21h6"/></svg></span>
+            How is Onefind different from SEO tools?
+            <span class="merged-tag">Merged &middot; 2 &rarr; 1</span>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="a-body">
+            <b>Traditional SEO tools focus on rankings</b> &mdash; keywords, backlinks and search positions. <b>Onefind focuses on how AI platforms interpret, summarise and recommend your brand.</b> It looks beyond keywords and backlinks to the signals that shape AI-generated answers, and it gives you the GEO layer that standard SEO tools were not built to provide.
+            <div class="signals">
+              <div class="signal"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><div><b>Sources</b>which sources mention you</div></div>
+              <div class="signal"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><div><b>Competitors</b>how your competitors appear</div></div>
+              <div class="signal"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0-9-9"/><path d="M12 12a9 9 0 0 0 9 9"/><path d="M12 7v5l3 2"/></svg><div><b>Sentiment</b>what sentiment surrounds your business</div></div>
+              <div class="signal"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><div><b>Content gaps</b>which gaps are holding you back</div></div>
+            </div>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary><span class="q-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>What is Onefind?<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="a-body">Answer unchanged &mdash; as it is on onefind.ai.</div>
+        </details>
+        <details class="faq-item">
+          <summary><span class="q-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>What is Generative Engine Optimisation?<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="a-body">Answer unchanged &mdash; as it is on onefind.ai.</div>
+        </details>
+        <details class="faq-item">
+          <summary><span class="q-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>How is GEO different from SEO?<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="a-body">Answer unchanged &mdash; as it is on onefind.ai.</div>
+        </details>
+        <details class="faq-item">
+          <summary><span class="q-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>Why does AI visibility matter?<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="a-body">Answer unchanged &mdash; as it is on onefind.ai.</div>
+        </details>
+        <details class="faq-item">
+          <summary><span class="q-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>Which businesses is Onefind built for?<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="a-body">Answer unchanged &mdash; as it is on onefind.ai.</div>
+        </details>
+        <details class="faq-item">
+          <summary><span class="q-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>Does Onefind offer a free trial?<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="a-body">Answer unchanged &mdash; as it is on onefind.ai.</div>
+        </details>
+        <details class="faq-item">
+          <summary><span class="q-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>What plans does Onefind offer?<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="a-body">Answer unchanged &mdash; as it is on onefind.ai.</div>
+        </details>
+        <details class="faq-item">
+          <summary><span class="q-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>Does Onefind have a Startup plan?<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="a-body">Answer unchanged &mdash; as it is on onefind.ai.</div>
+        </details>
+        <details class="faq-item">
+          <summary><span class="q-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>Is Onefind in London, Europe?<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="a-body">Answer unchanged &mdash; as it is on onefind.ai.</div>
+        </details>
+        <details class="faq-item">
+          <summary><span class="q-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>Is Onefind a registered trade mark company?<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="a-body">Answer unchanged &mdash; as it is on onefind.ai.</div>
+        </details>
+      </div>
+      <p class="faq-note"><b>Comparison questions kept as-is:</b> &ldquo;How does Onefind compare with other AI visibility tools?&rdquo;, the Peec AI / Profound / Otterly AI / Semrush / Ahrefs comparisons, &ldquo;Should I use Onefind instead of SEO tools&rdquo;, prompt-tracking and &ldquo;Why should businesses choose Onefind?&rdquo; &mdash; all unchanged, in the same order as on the live FAQ.</p>
+      <div class="footnote">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14l-3-3"/></svg>
+        <div><b>Honest note:</b> the merged answer is built only from the two live answers &mdash; the short opening of the first, the full detail of the second. Nothing new is claimed: the four signal cards (sources, competitors, sentiment, content gaps) are the second answer&rsquo;s own words, laid out as icons. The collapsed questions above are Onefind&rsquo;s own live FAQ questions; their answers stay exactly as they are on onefind.ai.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section class="section">
+  <div class="section-head"><h2>Summary</h2></div>
+  <p class="section-sub">What changed &mdash; and what didn&rsquo;t.</p>
+  <div class="summary-grid">
+    <div class="sum-card">
+      <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Changed</h3>
+      <ul>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Two duplicate questions merged into one</b> &mdash; &ldquo;How is Onefind different from SEO tools?&rdquo; now carries the full answer, once.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Clean accordion layout</b> &mdash; one open merged entry, the rest of the FAQ as tidy collapsible items with an icon on every row.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Key signals made scannable</b> &mdash; sources, competitors, sentiment and content gaps shown as four icon cards inside the merged answer.</span></li>
+      </ul>
+    </div>
+    <div class="sum-card">
+      <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg> Unchanged</h3>
+      <ul>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#818cf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Every other FAQ question</b> &mdash; all general and comparison questions, in the same order, with the same answers as live.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#818cf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Onefind&rsquo;s own words only</b> &mdash; the merged answer uses nothing but the two live answers; no new claim was added.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#818cf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>No rebrand, no pricing, no promises</b> &mdash; same name, same product, same claims. Only the duplicate is removed.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="rule"></div>
+  Free-sample concept demo prepared by Shamsul Haq (Flask + React Web Developer) for Onefind, London. Nothing on this page is live on onefind.ai, and nothing has been sent to the business. Demo date: 12 December 2026.
+</footer>
+
+</body>
+</html>
