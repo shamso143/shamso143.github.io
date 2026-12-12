@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AnyTax — Homepage Copy Fix Demo | Berlin, Germany</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --teal: #10b981; --teal-soft: #6ee7b7; --teal-deep: #059669;
+    --bg: #0a0f0d; --panel: #111815; --panel-2: #151d19; --panel-3: #1a241f;
+    --ink: #eef4f1; --muted: #9aa8a1; --muted-dark: #6b7a72;
+    --line: rgba(16,185,129,.25); --line-soft: rgba(255,255,255,.08);
+    --green: #34d399; --green-bg: rgba(52,211,153,.10); --green-line: rgba(52,211,153,.45);
+    --red: #f87171; --red-bg: rgba(248,113,113,.10); --red-line: rgba(248,113,113,.45);
+    --amber: #fbbf24; --amber-bg: rgba(251,191,36,.10); --amber-line: rgba(251,191,36,.45);
+    --radius: 16px;
+  }
+  body { font-family: 'Inter', Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  a { color: var(--teal-soft); }
+  /* --- DEMO banner --- */
+  .demo-banner { background: linear-gradient(90deg, #047857, #10b981, #047857); color: #fff; text-align: center; padding: 13px 20px; font-size: 14px; letter-spacing: .03em; border-bottom: 2px solid #6ee7b7; }
+  .demo-banner strong { text-transform: uppercase; letter-spacing: .08em; }
+  /* --- Top bar --- */
+  .topbar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 28px; background: rgba(10,15,13,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line-soft); }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .mark { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: linear-gradient(135deg, #10b981, #047857); color: #fff; font-weight: 800; font-size: 20px; box-shadow: 0 6px 18px rgba(16,185,129,.4); }
+  .brand b { font-size: 17px; letter-spacing: .02em; display: block; line-height: 1.15; }
+  .brand span { font-size: 12px; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; }
+  .topbar .pill { font-size: 12px; font-weight: 600; color: var(--teal-soft); border: 1px solid var(--line); background: rgba(16,185,129,.10); padding: 6px 12px; border-radius: 999px; }
+  /* --- Hero --- */
+  .hero { max-width: 1080px; margin: 0 auto; padding: 56px 24px 8px; }
+  .hero .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--teal-soft); border: 1px solid var(--line); background: rgba(16,185,129,.08); padding: 7px 14px; border-radius: 999px; margin-bottom: 20px; }
+  .hero h1 { font-size: 44px; line-height: 1.12; font-weight: 800; letter-spacing: -.02em; max-width: 820px; }
+  .hero h1 em { font-style: normal; color: var(--teal-soft); }
+  .hero p.lead { margin-top: 16px; font-size: 17px; color: var(--muted); max-width: 780px; }
+  .hero p.lead b { color: var(--ink); }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .meta .chip { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); background: var(--panel); border: 1px solid var(--line-soft); padding: 8px 13px; border-radius: 999px; }
+  .meta .chip svg { flex: none; }
+  /* --- Sections --- */
+  .section { max-width: 1080px; margin: 0 auto; padding: 34px 24px 8px; }
+  .section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .section-head .tag { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 6px 11px; border-radius: 8px; }
+  .tag-before { color: var(--red); background: var(--red-bg); border: 1px solid var(--red-line); }
+  .tag-after { color: var(--green); background: var(--green-bg); border: 1px solid var(--green-line); }
+  .section-head h2 { font-size: 24px; font-weight: 800; letter-spacing: -.01em; }
+  .section-sub { color: var(--muted); font-size: 15px; margin-bottom: 18px; max-width: 820px; }
+  .card { background: var(--panel); border: 1px solid var(--line-soft); border-radius: var(--radius); overflow: hidden; }
+  .card-before { border-color: var(--red-line); }
+  .card-after { border-color: var(--green-line); }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line-soft); background: var(--panel-2); }
+  .card-head b { font-size: 15px; }
+  .card-head .mini { font-size: 12px; color: var(--muted); }
+  .card-body { padding: 20px; }
+  .quote-box { background: var(--panel-2); border: 1px solid var(--line-soft); border-left: 4px solid var(--red); border-radius: 12px; padding: 18px 20px; }
+  .quote-box .src { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .quote-box p { font-size: 16px; color: var(--ink); }
+  .quote-box mark { background: var(--red-bg); color: var(--red); padding: 2px 6px; border-radius: 6px; font-weight: 700; }
+  .quote-box.good { border-left-color: var(--green); }
+  .quote-box.good mark { background: var(--green-bg); color: var(--green); }
+  .issues { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 16px; }
+  .issue { display: flex; gap: 11px; background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 12px; padding: 14px 15px; }
+  .issue .ic { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--red-bg); color: var(--red); }
+  .issue.good .ic { background: var(--green-bg); color: var(--green); }
+  .issue b { display: block; font-size: 14px; margin-bottom: 2px; }
+  .issue span { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .error-list { display: grid; gap: 12px; }
+  .error-row { display: flex; gap: 14px; background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 12px; padding: 16px 18px; align-items: flex-start; }
+  .error-row .num { flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 14px; background: var(--red-bg); color: var(--red); border: 1px solid var(--red-line); }
+  .error-row.good .num { background: var(--green-bg); color: var(--green); border-color: var(--green-line); }
+  .error-row b { font-size: 15px; display: block; }
+  .error-row .where { font-size: 12.5px; color: var(--muted); margin: 2px 0 6px; }
+  .error-row p { font-size: 14px; color: var(--muted); }
+  .error-row p .wrong { color: var(--red); font-weight: 600; }
+  .error-row p .right { color: var(--green); font-weight: 600; }
+  /* --- Rebuilt cards --- */
+  .fix-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .fix-card { background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .fix-card .fc-tag { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--teal-soft); margin-bottom: 10px; }
+  .fix-card h3 { font-size: 17px; margin-bottom: 6px; }
+  .fix-card p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+  .fix-card .mock { background: var(--panel-3); border: 1px solid var(--line-soft); border-radius: 12px; padding: 16px; }
+  .fix-card .mock .m-title { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .fix-card .mock .m-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .fix-card .mock .m-stat { margin-top: 12px; display: flex; align-items: baseline; gap: 8px; }
+  .fix-card .mock .m-stat .big { font-size: 28px; font-weight: 800; color: var(--teal-soft); }
+  .fix-card .mock .m-stat .lbl { font-size: 13px; color: var(--muted); }
+  .fix-card .mock .m-rows { margin-top: 12px; display: grid; gap: 8px; }
+  .fix-card .mock .m-row { display: flex; align-items: center; gap: 9px; font-size: 13.5px; color: var(--ink); background: rgba(255,255,255,.03); border: 1px solid var(--line-soft); border-radius: 9px; padding: 9px 11px; }
+  .fix-card .mock .m-row svg { flex: none; color: var(--green); }
+  .fix-card .mock .m-row .q { margin-left: auto; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .fix-card .mock .m-btn { margin-top: 14px; display: inline-block; background: linear-gradient(135deg, #10b981, #047857); color: #fff; font-weight: 700; font-size: 13.5px; padding: 9px 16px; border-radius: 9px; }
+  .verified-badge { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; color: var(--green); background: var(--green-bg); border: 1px solid var(--green-line); padding: 6px 11px; border-radius: 999px; }
+  .footnote { margin-top: 16px; padding: 14px 16px; background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 12px; font-size: 13.5px; color: var(--muted); display: flex; gap: 10px; align-items: flex-start; }
+  .footnote svg { flex: none; margin-top: 2px; color: var(--green); }
+  .footnote b { color: var(--ink); }
+  /* --- Summary --- */
+  .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .summary-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 32px; } }
+  .sum-card { background: var(--panel); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 20px; }
+  .sum-card h3 { font-size: 15px; margin-bottom: 12px; display: flex; align-items: center; gap: 9px; }
+  .sum-card ul { list-style: none; }
+  .sum-card li { display: flex; gap: 9px; font-size: 14px; color: var(--muted); padding: 6px 0; line-height: 1.55; }
+  .sum-card li svg { flex: none; margin-top: 3px; }
+  .sum-card li b { color: var(--ink); }
+  /* --- Footer --- */
+  footer { max-width: 1080px; margin: 0 auto; padding: 40px 24px 48px; color: var(--muted-dark); font-size: 13px; text-align: center; }
+  footer .rule { height: 1px; background: var(--line-soft); margin-bottom: 22px; }
+</style>
+</head>
+<body>
+
+<div class="demo-banner"><strong>Demo / Concept Fix</strong> — this page is a free-sample demo made to show one fix. It is <u>not</u> the business&rsquo;s live site.</div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark">A</div>
+    <div><b>anytax</b><span>Embedded Tax &middot; Berlin</span></div>
+  </div>
+  <div class="pill">Homepage copy fix &middot; Demo</div>
+</header>
+
+<section class="hero">
+  <div class="kicker">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    Prepared for AnyTax &middot; 12 December 2026
+  </div>
+  <h1>Your tax product reads precisely &mdash; <em>except the homepage copy doesn&rsquo;t.</em></h1>
+  <p class="lead">On <b>anytax.io</b>, the live homepage carries <b>three visible English copy errors</b> &mdash; one of them twice. For a company that sells tax accuracy to banks and their customers, a grammar slip on the homepage is the first thing a prospect notices. The fix below is the same sections, corrected word for word.</p>
+  <div class="meta">
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Found live on the homepage</span>
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Same sections &mdash; only the words fixed</span>
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> No live site changed</span>
+  </div>
+</section>
+
+<!-- BEFORE -->
+<section class="section">
+  <div class="section-head"><span class="tag tag-before">Before</span><h2>As it is live today</h2></div>
+  <p class="section-sub">The three errors on the AnyTax homepage, exactly as visitors see them &mdash; quoted verbatim from the live page.</p>
+  <div class="card card-before">
+    <div class="card-head"><b>anytax.io &middot; homepage</b><span class="mini">Verified live 12 December 2026</span></div>
+    <div class="card-body">
+      <div class="error-list">
+        <div class="error-row">
+          <div class="num">1</div>
+          <div>
+            <b>&ldquo;Let&rsquo;s review your estimates tax&rdquo;</b>
+            <div class="where">Appears TWICE &mdash; &ldquo;Kleine Unternehmen&rdquo; section and &ldquo;Individuelle Steuerl&ouml;sungen&rdquo; section</div>
+            <p>Should read <span class="right">&ldquo;your estimated tax&rdquo;</span> &mdash; &ldquo;estimates&rdquo; is a noun/verb, not the adjective the sentence needs.</p>
+          </div>
+        </div>
+        <div class="error-row">
+          <div class="num">2</div>
+          <div>
+            <b>&ldquo;Income documents uploaded an pre-filled E&uuml;R&rdquo;</b>
+            <div class="where">Freelancer &amp; Selbstst&auml;ndige card &mdash; the autopilot tax-status panel</div>
+            <p>&ldquo;an&rdquo; is a typo for <span class="right">&ldquo;and&rdquo;</span> &mdash; it reads as a broken sentence in the middle of your product screenshot area.</p>
+          </div>
+        </div>
+        <div class="error-row">
+          <div class="num">3</div>
+          <div>
+            <b>&ldquo;27% of tax returns pre filled&rdquo;</b>
+            <div class="where">Arbeitnehmer &amp; Familien card &mdash; the headline stat for most taxpayers</div>
+            <p>Missing hyphen: it should be <span class="right">&ldquo;pre-filled&rdquo;</span> &mdash; the headline number deserves a clean line.</p>
+          </div>
+        </div>
+      </div>
+      <div class="issues">
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>
+          <div><b>Trust product, untrusted words</b><span>AnyTax sells accuracy. A prospect who spots a grammar slip wonders what else is sloppy.</span></div>
+        </div>
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></div>
+          <div><b>One error, twice</b><span>&ldquo;estimates tax&rdquo; is repeated in two sections, so it looks like the wording was approved, not missed.</span></div>
+        </div>
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <div><b>Visible to everyone</b><span>These are on the open homepage, not hidden in code &mdash; every bank partner and user reads them.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AFTER -->
+<section class="section">
+  <div class="section-head"><span class="tag tag-after">After &mdash; the demo fix</span><h2>The same sections, corrected</h2></div>
+  <p class="section-sub">Identical sections, layouts and numbers from your live homepage &mdash; only the three copy errors are fixed, and the cards are polished.</p>
+  <div class="card card-after">
+    <div class="card-head">
+      <b>anytax.io &middot; homepage &mdash; corrected copy</b>
+      <span class="verified-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Copy corrected</span>
+    </div>
+    <div class="card-body">
+      <div class="fix-cards">
+        <div class="fix-card">
+          <div class="fc-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Kleine Unternehmen</div>
+          <h3>Let&rsquo;s review your estimated tax</h3>
+          <p>Smart solutions and digital advisory access for complex tax cases &mdash; directly in your platform.</p>
+          <div class="mock">
+            <div class="m-rows">
+              <div class="m-row"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Q1 estimate ready<span class="q">Review</span></div>
+              <div class="m-row"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Q2 estimate ready<span class="q">Review</span></div>
+              <div class="m-row"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Q3 estimate ready<span class="q">Review</span></div>
+              <div class="m-row"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Q4 estimate ready<span class="q">Review</span></div>
+            </div>
+            <span class="m-btn">Review!</span>
+          </div>
+        </div>
+        <div class="fix-card">
+          <div class="fc-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Freelancer &amp; Selbstst&auml;ndige</div>
+          <h3>Taxes on autopilot</h3>
+          <p>Running tax forecasts with automatic detection of income and expenses.</p>
+          <div class="mock">
+            <div class="m-rows">
+              <div class="m-row"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg>E&uuml;R uploaded successfully</div>
+              <div class="m-row"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Income documents uploaded <b>&nbsp;and pre-filled E&uuml;R</b></div>
+              <div class="m-row"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Federal returns &mdash; Accepted</div>
+              <div class="m-row"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Refund date: 24&ndash;48 hrs</div>
+            </div>
+          </div>
+        </div>
+        <div class="fix-card">
+          <div class="fc-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Arbeitnehmer &amp; Familien</div>
+          <h3>Simple, understandable tax solutions</h3>
+          <p>For the majority of taxpayers &mdash; employees and families.</p>
+          <div class="mock">
+            <div class="m-stat"><span class="big">27%</span><span class="lbl">of tax returns pre-filled</span></div>
+            <div class="m-rows">
+              <div class="m-row"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Tax-relevant transactions identified</div>
+              <div class="m-row"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Review &mdash; return to bank</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footnote">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14l-3-3"/></svg>
+        <div><b>Also spotted, behind the scenes:</b> three image filenames carry typos &mdash; <span class="mono">bacnk-and-trading</span>, <span class="mono">professtional-services</span> and <span class="mono">itegration</span>. Visitors never see filenames, so this is a small hygiene fix, not part of the visible copy &mdash; included for completeness.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section class="section">
+  <div class="section-head"><h2>Summary</h2></div>
+  <p class="section-sub">What changed &mdash; and what didn&rsquo;t.</p>
+  <div class="summary-grid">
+    <div class="sum-card">
+      <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Changed</h3>
+      <ul>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>&ldquo;estimates tax&rdquo; &rarr; &ldquo;estimated tax&rdquo;</b> &mdash; fixed in both sections where it appears.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>&ldquo;uploaded an&rdquo; &rarr; &ldquo;uploaded and&rdquo;</b> &mdash; the E&uuml;R line now reads as a complete sentence.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>&ldquo;pre filled&rdquo; &rarr; &ldquo;pre-filled&rdquo;</b> &mdash; the 27% headline stat is clean.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Cards polished</b> &mdash; check icons, clean spacing, consistent headings on every card.</span></li>
+      </ul>
+    </div>
+    <div class="sum-card">
+      <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg> Unchanged</h3>
+      <ul>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Every number kept</b> &mdash; 27%, Q1&ndash;Q4, 24&ndash;48 hrs refund, all expenses and statuses are AnyTax&rsquo;s own live values.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Same sections</b> &mdash; Kleine Unternehmen, Freelancer &amp; Selbstst&auml;ndige, Arbeitnehmer &amp; Familien, same wording otherwise.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>No rebrand</b> &mdash; same name, same product, same claims. Only the copy is corrected.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="rule"></div>
+  This is a free-sample concept demo prepared by Shamsul Haq (Flask + React Web Developer) for AnyTax, Berlin. Nothing on this page is live on anytax.io, and nothing has been sent to the business. Demo date: 12 December 2026.
+</footer>
+
+</body>
+</html>
