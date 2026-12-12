@@ -361,16 +361,20 @@
     { keys: ["deals", "per month", "how many deals", "monthly"],
       answer: "Users screen over 1,000 relevant deals per month, pre-filtered to match their thesis." },
     { keys: ["thank", "thanks", "thank you", "shukran", "awesome"],
-      answer: "You're welcome! Ask me anything else about StartupRadar — for example, what data it covers or how to get access." }
+      answer: "You're welcome! Ask me anything else." }
   ];
   /* ---------- General knowledge (Karl: "Should have General Knowledge") ----------
      Well-known, stable facts only — never invented, never live/current data.
      StartupRadar answers above are checked first; these are checked after. */
   var GENERAL = [
     { keys: ["who are you", "your name", "what is your name", "what's your name", "who is this", "what are you"],
-      answer: "I'm the StartupRadar Assistant — the assistant on this page. I can answer questions about StartupRadar, and general questions too: capitals, science, history, literature, or simple maths. Try asking me the capital of a country." },
+      answer: "I'm the StartupRadar Assistant — the assistant on this page. I can answer questions about StartupRadar, and general questions too." },
+    { keys: ["who built you", "who made you", "who created you"],
+      answer: "I was built by Shamsul Haq." },
+    { keys: ["why are your answers short", "why are you slow", "why so slow", "why late", "answers are late", "answers are short", "jawab late", "jawab chota", "choty jawab", "late jawab", "der se jawab", "jwab late", "jwab choty", "late", "choty"],
+      answer: "Good question — I was built by Shamsul Haq. Questions I already know I answer instantly; the rest go to the live answering service, which can take a little while on the free plan. I keep my answers complete now — ask me anything and I'll do my best." },
     { keys: ["how are you", "how is it going", "how do you feel"],
-      answer: "I'm doing well — ready when you are. Ask me about StartupRadar, or try a general question like the capital of Japan." },
+      answer: "I'm doing well — ready when you are. Ask me anything." },
     { keys: ["what can you do", "what do you do", "help me", "how can you help"],
       answer: "I can answer questions about StartupRadar — what it does, the data it covers, how it works, how to get access — and general questions: capitals of countries, science, history, literature, simple maths, and the current time and date." },
     { keys: ["goodbye", "bye", "good bye", "see you", "good night", "allah hafiz", "khuda hafiz"],
@@ -656,7 +660,7 @@
     var country = findLeaderCountry(text);
     if (!country) {
       if (/\b(pm|prime minister|president|king|chancellor)\b/.test(text) && /\b(who|name|of)\b/.test(text)) {
-        return "I know the leaders of Pakistan, India, the USA, the UK, France, Germany, China, Russia, Canada, Australia, Japan, Turkey, Saudi Arabia, the UAE, Italy, Spain, Brazil, Bangladesh, Sri Lanka, and Nepal (as of 2026). Try asking, for example, 'Who is the PM of Pakistan?'";
+        return "I know the leaders of Pakistan, India, the USA, the UK, France, Germany, China, Russia, Canada, Australia, Japan, Turkey, Saudi Arabia, the UAE, Italy, Spain, Brazil, Bangladesh, Sri Lanka, and Nepal (as of 2026).";
       }
       return null;
     }
@@ -715,7 +719,7 @@
     var province = findProvince(text);
     if (!province) {
       if ((hasKey(text, "cm") || hasKey(text, "chief minister")) && /\b(who|name|of)\b/.test(text)) {
-        return "I know the Chief Ministers of Pakistan's provinces (as of 2026): Punjab — Maryam Nawaz Sharif; Sindh — Murad Ali Shah; Khyber Pakhtunkhwa — Sohail Afridi; Balochistan — Sarfraz Bugti; Gilgit-Baltistan — Amjad Hussain Azar. Try asking, for example, 'What is Punjab CM name?'";
+        return "I know the Chief Ministers of Pakistan's provinces (as of 2026): Punjab — Maryam Nawaz Sharif; Sindh — Murad Ali Shah; Khyber Pakhtunkhwa — Sohail Afridi; Balochistan — Sarfraz Bugti; Gilgit-Baltistan — Amjad Hussain Azar.";
       }
       return null;
     }
@@ -810,9 +814,9 @@
      (which starts with "as-") matches too. Checked before everything else. */
   var GREETINGS = [
     { keys: ["assalamualaikum", "assalam o alaikum", "assalamu alaikum", "aslamualaikum", "aslam o alaikum", "aoa", "salam", "salaam", "salam alaikum", "wa alaikum assalam", "walaikum assalam", "waalaikum assalam"],
-      answer: "Walaikum Assalam! Lovely to hear from you. Ask me anything — about StartupRadar, or a general question like the capital of a country." },
+      answer: "Walaikum Assalam! Lovely to hear from you. Ask me anything." },
     { keys: ["hello", "hi", "hey", "hii", "heyy"],
-      answer: "Hello! I'm the StartupRadar Assistant. Ask me about StartupRadar — or a general question, like the capital of a country or a simple sum." },
+      answer: "Hello! I'm the StartupRadar Assistant. Ask me anything." },
     { keys: ["good morning"],
       answer: "Good morning! A fresh start — ask me anything, about StartupRadar or the world in general." },
     { keys: ["good afternoon"],
@@ -820,9 +824,9 @@
     { keys: ["good evening"],
       answer: "Good evening! Ask me anything — about StartupRadar, or a general question." }
   ];
-  var FALLBACK = "I don't have that in this demo yet — but try asking about StartupRadar, a capital city (like Paris), a country's leader (like 'Who is the PM of Pakistan?'), a province's CM (like 'What is Punjab CM name?'), a calculation like 15 + 27, or just say hello.";
+  var FALLBACK = "I don't have an answer for that yet — please try asking something else.";
   /* Greeting bubble — mentions general questions too, per Karl's reply. */
-  var GREETING_HTML = "Hi, I'm the StartupRadar Assistant. I can answer questions about what StartupRadar does, the data it covers, how it works, and how to get access — and general questions too, like capitals, country leaders, provincial CMs, science, or simple maths. What would you like to know?";
+  var GREETING_HTML = "Hi, I'm the StartupRadar Assistant. Ask me anything about StartupRadar, or any general question.";
 
   /* Word-boundary matching — a key only matches as a whole word or phrase, never
      as part of another word ("plan" must not match "planets", "api" must not
