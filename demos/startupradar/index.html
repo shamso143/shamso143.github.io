@@ -104,6 +104,12 @@
   .uc .no { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 700; color: var(--green); letter-spacing: .08em; }
   .uc h4 { font-family: 'Space Grotesk', sans-serif; font-size: 20px; margin: 2px 0 0; }
   .uc p { color: var(--muted); font-size: 15px; margin-top: 8px; }
+  /* AI Tools — cards are links out to each tool's own site */
+  a.uc { display: block; color: inherit; text-decoration: none; }
+  a.uc .go { margin-left: auto; font-size: 26px; font-weight: 700; color: var(--cyan-light); line-height: 1; }
+  a.uc:hover .go { transform: translateX(3px); }
+  .ai-note { margin-top: 16px; color: var(--muted); font-size: 14px; display: flex; align-items: flex-start; gap: 8px; }
+  .ai-note .ic { width: 16px; height: 16px; flex: none; margin-top: 3px; color: var(--cyan); }
   /* Form */
   form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   label { display: flex; align-items: center; gap: 7px; font-weight: 600; font-size: 14px; margin: 16px 0 6px; color: #c3d2ee; }
@@ -343,6 +349,25 @@
     </div>
   </section>
 
+  <!-- AI TOOLS -->
+  <section class="panel" id="ai-tools-panel">
+    <span class="tag new"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.2-2.6 5.6-.9.9-1.4 1.9-1.4 3.4H9c0-1.5-.5-2.5-1.4-3.4C6.2 13.2 5 11.4 5 9a7 7 0 0 1 7-7z"/><line x1="9" y1="21" x2="15" y2="21"/></svg></span>New · AI Tools</span>
+    <h2><span class="hic"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.2-2.6 5.6-.9.9-1.4 1.9-1.4 3.4H9c0-1.5-.5-2.5-1.4-3.4C6.2 13.2 5 11.4 5 9a7 7 0 0 1 7-7z"/><line x1="9" y1="21" x2="15" y2="21"/></svg></span></span>AI Tools, in one place</h2>
+    <p class="sub">The AI assistants teams actually use every day — tap any card to open it in a new tab.</p>
+    <div class="uc-grid ai-grid">
+      <a class="uc" href="https://chatgpt.com" target="_blank" rel="noopener"><div class="top"><div class="uic"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span></div><div><div class="no">01</div><h4>ChatGPT</h4></div><span class="go">&rsaquo;</span></div><p>Ask anything — AI chat assistant</p></a>
+      <a class="uc" href="https://gemini.google.com" target="_blank" rel="noopener"><div class="top"><div class="uic"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg></span></div><div><div class="no">02</div><h4>Google Gemini</h4></div><span class="go">&rsaquo;</span></div><p>Google&rsquo;s AI assistant</p></a>
+      <a class="uc" href="https://copilot.microsoft.com" target="_blank" rel="noopener"><div class="top"><div class="uic"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span></div><div><div class="no">03</div><h4>Microsoft Copilot</h4></div><span class="go">&rsaquo;</span></div><p>Microsoft&rsquo;s AI assistant</p></a>
+      <a class="uc" href="https://claude.ai" target="_blank" rel="noopener"><div class="top"><div class="uic"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.2-2.6 5.6-.9.9-1.4 1.9-1.4 3.4H9c0-1.5-.5-2.5-1.4-3.4C6.2 13.2 5 11.4 5 9a7 7 0 0 1 7-7z"/><line x1="9" y1="21" x2="15" y2="21"/></svg></span></div><div><div class="no">04</div><h4>Claude</h4></div><span class="go">&rsaquo;</span></div><p>AI assistant by Anthropic</p></a>
+      <a class="uc" href="https://www.perplexity.ai" target="_blank" rel="noopener"><div class="top"><div class="uic"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></span></div><div><div class="no">05</div><h4>Perplexity</h4></div><span class="go">&rsaquo;</span></div><p>AI answers with sources</p></a>
+      <a class="uc" href="https://chat.deepseek.com" target="_blank" rel="noopener"><div class="top"><div class="uic"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8z"/></svg></span></div><div><div class="no">06</div><h4>DeepSeek</h4></div><span class="go">&rsaquo;</span></div><p>Free AI chat assistant</p></a>
+      <a class="uc" href="https://www.meta.ai" target="_blank" rel="noopener"><div class="top"><div class="uic"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-17 0 8.5 8.5 0 0 1 17 0z"/><path d="M3.5 11.5h17"/></svg></span></div><div><div class="no">07</div><h4>Meta AI</h4></div><span class="go">&rsaquo;</span></div><p>Meta&rsquo;s AI assistant</p></a>
+      <a class="uc" href="https://grok.com" target="_blank" rel="noopener"><div class="top"><div class="uic"><span class="ic"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span></div><div><div class="no">08</div><h4>Grok</h4></div><span class="go">&rsaquo;</span></div><p>xAI assistant</p></a>
+      <a class="uc" href="https://poe.com" target="_blank" rel="noopener"><div class="top"><div class="uic"><span class="ic"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span></div><div><div class="no">09</div><h4>Poe</h4></div><span class="go">&rsaquo;</span></div><p>Many AI bots in one app</p></a>
+    </div>
+    <p class="ai-note"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span><span>These are independent AI tools — the cards link out to each tool&rsquo;s own site, they are not StartupRadar products.</span></p>
+  </section>
+
   <!-- FORM -->
   <section class="panel">
     <span class="tag new"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>New · contact form</span>
@@ -376,13 +401,14 @@
         <ul>
           <li><span class="ic"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span>The empty &ldquo;Use Cases — What you can build&rdquo; section is filled with the 8 items from the /data page</span></li>
           <li><span class="ic"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span>A simple contact form added, so visitors can write in directly</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span>An AI Tools section added, linking out to nine everyday AI assistants (ChatGPT, Gemini, Copilot, Claude, Perplexity, DeepSeek, Meta AI, Grok, Poe)</span></li>
         </ul>
       </div>
       <div class="col no">
         <h4><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>Unchanged</h4>
         <ul>
           <li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span><span>StartupRadar&rsquo;s name, copy, sections and integrations — all as published</span></li>
-          <li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span><span>No prices, claims or new content added; no page was replaced</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span><span>No prices or claims added; no page was replaced</span></li>
         </ul>
       </div>
     </div>
