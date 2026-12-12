@@ -341,7 +341,7 @@
 
   /* Live AI: paste the free key here when the demo is published. The live
      service is only called when the built-in list below has no answer. */
-  var GEMINI_API_KEY = "AQ.Ab8RN6JzHfIbNb0Ce77j7rrhuCh-MYFSZXYbfvcdTmgpMrBEgw";
+  var GEMINI_API_KEY = "PASTE_YOUR_GEMINI_KEY_HERE";
 
   /* Knowledge base — every answer traces to startupradar.co (checked live 12 Dec 2026)
      or to the verified demo notes (Karl Lorey bio). Nothing invented. */
@@ -877,9 +877,9 @@
   var LIVE_MODEL_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent";
   var LIVE_SYSTEM = "You are the StartupRadar Assistant. Answer briefly and helpfully. For StartupRadar questions use only these facts: StartupRadar is autonomous deal-sourcing for venture capital; monitors 20M+ companies across 850+ sources, 100,000+ pages a day; 91% tracked pre-funding; users screen 1,000+ relevant deals a month; private beta, Request Access on startupradar.co; integrates Affinity, Salesforce, HubSpot, REST API; founded by Karl Lorey. Never invent prices or features. If you don't know, say so. Answer Islamic questions respectfully and accurately, show working for maths questions, and answer general and book questions from your knowledge. Do not describe yourself as an AI. Max about 120 words.";
   function askLiveAI(question) {
-    /* Real keys start with "AIza"; the placeholder above does not, so the
-       live call is skipped until a real key is pasted in. */
-    if (!GEMINI_API_KEY || GEMINI_API_KEY.indexOf("AIza") !== 0) return Promise.resolve(null);
+    /* Skip the live call only while the placeholder is still in place —
+       real keys can start with any prefix, so do not check the prefix. */
+    if (!GEMINI_API_KEY || GEMINI_API_KEY.indexOf("PASTE_YOUR") === 0) return Promise.resolve(null);
     var controller = new AbortController();
     var timer = setTimeout(function () { controller.abort(); }, 60000);
     return fetch(LIVE_MODEL_URL, {
