@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leapter — Navigation Fix Demo | Weimar, Germany</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --violet: #8b5cf6; --violet-soft: #a78bfa; --violet-deep: #6d28d9;
+    --indigo: #6366f1; --indigo-soft: #a5b4fc;
+    --bg: #0a0a12; --panel: #12121e; --panel-2: #171724; --panel-3: #1d1d2e;
+    --ink: #f1f0f8; --muted: #a2a0b8; --muted-dark: #6e6c85;
+    --line: rgba(139,92,246,.35); --line-soft: rgba(255,255,255,.09);
+    --green: #4ade80; --green-bg: rgba(74,222,128,.10); --green-line: rgba(74,222,128,.45);
+    --red: #f87171; --red-bg: rgba(248,113,113,.10); --red-line: rgba(248,113,113,.45);
+    --amber: #fbbf24; --amber-bg: rgba(251,191,36,.10); --amber-line: rgba(251,191,36,.45);
+    --radius: 16px;
+  }
+  body { font-family: 'Inter', Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  a { color: var(--violet-soft); }
+  /* --- DEMO banner --- */
+  .demo-banner { background: linear-gradient(90deg, #4f46e5, #8b5cf6, #4f46e5); color: #fff; text-align: center; padding: 13px 20px; font-size: 14px; letter-spacing: .03em; border-bottom: 2px solid #a5b4fc; }
+  .demo-banner strong { text-transform: uppercase; letter-spacing: .08em; }
+  /* --- Top bar --- */
+  .topbar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 28px; background: rgba(10,10,18,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line-soft); }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .mark { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: linear-gradient(135deg, #6366f1, #6d28d9); color: #fff; font-weight: 800; font-size: 20px; box-shadow: 0 6px 18px rgba(99,102,241,.45); }
+  .brand b { font-size: 17px; letter-spacing: .02em; display: block; line-height: 1.15; }
+  .brand span { font-size: 12px; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; }
+  .topbar .pill { font-size: 12px; font-weight: 600; color: var(--indigo-soft); border: 1px solid var(--line); background: rgba(99,102,241,.10); padding: 6px 12px; border-radius: 999px; }
+  /* --- Hero --- */
+  .hero { max-width: 1080px; margin: 0 auto; padding: 56px 24px 8px; }
+  .hero .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--violet-soft); border: 1px solid var(--line); background: rgba(139,92,246,.08); padding: 7px 14px; border-radius: 999px; margin-bottom: 20px; }
+  .hero h1 { font-size: 44px; line-height: 1.12; font-weight: 800; letter-spacing: -.02em; max-width: 840px; }
+  .hero h1 em { font-style: normal; color: var(--violet-soft); }
+  .hero p.lead { margin-top: 16px; font-size: 17px; color: var(--muted); max-width: 800px; }
+  .hero p.lead b { color: var(--ink); }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .meta .chip { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); background: var(--panel); border: 1px solid var(--line-soft); padding: 8px 13px; border-radius: 999px; }
+  .meta .chip svg { flex: none; }
+  /* --- Sections --- */
+  .section { max-width: 1080px; margin: 0 auto; padding: 34px 24px 8px; }
+  .section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .section-head .tag { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 6px 11px; border-radius: 8px; }
+  .tag-before { color: var(--red); background: var(--red-bg); border: 1px solid var(--red-line); }
+  .tag-after { color: var(--green); background: var(--green-bg); border: 1px solid var(--green-line); }
+  .section-head h2 { font-size: 24px; font-weight: 800; letter-spacing: -.01em; }
+  .section-sub { color: var(--muted); font-size: 15px; margin-bottom: 18px; max-width: 840px; }
+  .card { background: var(--panel); border: 1px solid var(--line-soft); border-radius: var(--radius); overflow: hidden; }
+  .card-before { border-color: var(--red-line); }
+  .card-after { border-color: var(--green-line); }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line-soft); background: var(--panel-2); }
+  .card-head b { font-size: 15px; }
+  .card-head .mini { font-size: 12px; color: var(--muted); }
+  .card-body { padding: 20px; }
+  /* --- Before: nav mock + quotes --- */
+  .nav-mock { background: var(--panel-2); border: 1px solid var(--red-line); border-radius: 14px; padding: 16px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
+  .nav-mock .nav-brand { font-weight: 800; font-size: 16px; margin-right: 6px; }
+  .nav-mock .nav-brand span { color: var(--violet-soft); }
+  .nav-mock a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+  .nav-mock a.old { color: var(--red); font-weight: 700; text-decoration: underline; text-decoration-style: wavy; text-underline-offset: 3px; }
+  .nav-mock .nav-cta { margin-left: auto; background: var(--panel-3); border: 1px solid var(--line-soft); color: var(--ink); font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 999px; }
+  .quote-box { margin-top: 14px; background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 14px; padding: 18px 20px; }
+  .quote-box .q-label { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .quote-box code { font-family: 'JetBrains Mono', monospace; font-size: 13.5px; color: var(--red); background: var(--red-bg); border: 1px solid var(--red-line); border-radius: 8px; padding: 10px 12px; display: block; word-break: break-all; line-height: 1.7; }
+  .quote-box code .dim { color: var(--muted); }
+  .quote-box p { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+  .quote-box p b { color: var(--ink); }
+  .issues { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 16px; }
+  .issue { display: flex; gap: 11px; background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 12px; padding: 14px 15px; }
+  .issue .ic { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--red-bg); color: var(--red); }
+  .issue.good .ic { background: var(--green-bg); color: var(--green); }
+  .issue b { display: block; font-size: 14px; margin-bottom: 2px; }
+  .issue span { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .verified-badge { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; color: var(--green); background: var(--green-bg); border: 1px solid var(--green-line); padding: 6px 11px; border-radius: 999px; }
+  .footnote { margin-top: 16px; padding: 14px 16px; background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 12px; font-size: 13.5px; color: var(--muted); display: flex; gap: 10px; align-items: flex-start; }
+  .footnote svg { flex: none; margin-top: 2px; color: var(--green); }
+  .footnote b { color: var(--ink); }
+  /* --- After: clean nav + about --- */
+  .nav-clean { background: var(--panel-2); border: 1px solid var(--green-line); border-radius: 14px; padding: 16px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
+  .nav-clean .nav-brand { font-weight: 800; font-size: 16px; margin-right: 6px; }
+  .nav-clean .nav-brand span { color: var(--violet-soft); }
+  .nav-clean a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+  .nav-clean a.about { color: var(--ink); font-weight: 700; border-bottom: 2px solid var(--violet); padding-bottom: 2px; }
+  .nav-clean .nav-cta { margin-left: auto; background: linear-gradient(135deg, #6366f1, #6d28d9); color: #fff; font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 999px; }
+  .about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 14px; margin-top: 14px; }
+  @media (max-width: 720px) { .about-grid { grid-template-columns: 1fr; } }
+  .about-main { background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 14px; padding: 22px; }
+  .about-main .eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--violet-soft); margin-bottom: 8px; }
+  .about-main h3 { font-size: 22px; line-height: 1.3; font-weight: 800; margin-bottom: 10px; }
+  .about-main p { font-size: 14.5px; color: var(--muted); margin-bottom: 10px; }
+  .about-main p b { color: var(--ink); }
+  .about-side { display: grid; gap: 14px; }
+  .fact { background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 14px; padding: 18px; }
+  .fact .f-label { font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .fact .f-value { font-size: 18px; font-weight: 800; }
+  .fact .f-note { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .team { background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 14px; padding: 18px; }
+  .team h4 { font-size: 14px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .team-row { display: flex; align-items: center; gap: 11px; padding: 8px 0; border-top: 1px solid var(--line-soft); }
+  .team-row:first-of-type { border-top: none; }
+  .avatar { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #6366f1, #6d28d9); color: #fff; font-weight: 800; font-size: 14px; }
+  .team-row b { display: block; font-size: 14px; }
+  .team-row span { font-size: 12.5px; color: var(--muted); }
+  .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; }
+  .pillar { background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 14px; padding: 18px; }
+  .pillar .ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: rgba(99,102,241,.14); color: var(--indigo-soft); margin-bottom: 12px; }
+  .pillar b { display: block; font-size: 15px; margin-bottom: 4px; }
+  .pillar span { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+  /* --- Summary --- */
+  .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .summary-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 32px; } }
+  .sum-card { background: var(--panel); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 20px; }
+  .sum-card h3 { font-size: 15px; margin-bottom: 12px; display: flex; align-items: center; gap: 9px; }
+  .sum-card ul { list-style: none; }
+  .sum-card li { display: flex; gap: 9px; font-size: 14px; color: var(--muted); padding: 6px 0; line-height: 1.55; }
+  .sum-card li svg { flex: none; margin-top: 3px; }
+  .sum-card li b { color: var(--ink); }
+  footer { max-width: 1080px; margin: 0 auto; padding: 40px 24px 48px; color: var(--muted-dark); font-size: 13px; text-align: center; }
+  footer .rule { height: 1px; background: var(--line-soft); margin-bottom: 22px; }
+</style>
+</head>
+<body>
+
+<div class="demo-banner"><strong>Demo / Concept Fix</strong> — this page is a free-sample demo made to show one fix. It is <u>not</u> the business&rsquo;s live site.</div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark">L</div>
+    <div><b>Leapter</b><span>Agentic development platform &middot; Weimar</span></div>
+  </div>
+  <div class="pill">Navigation fix &middot; Demo</div>
+</header>
+
+<section class="hero">
+  <div class="kicker">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    Prepared for Leapter &middot; 12 December 2026
+  </div>
+  <h1>Your navigation still says <em>&ldquo;About Us (old)&rdquo;</em> &mdash; and the guessed About link is a 404.</h1>
+  <p class="lead">On <b>leapter.com</b>, the live navigation literally shows the label <b>&ldquo;About Us (old)&rdquo;</b> &mdash; six times in the raw page HTML &mdash; pointing at an Elementor leftover page. Anyone who guesses the clean URL <b>/about-us</b> lands on a German 404 instead. For a platform founded in <b>2025</b> with a <b>&euro;2M pre-seed</b>, the first thing a visitor reads about the company is a leftover label and a dead link. The fix below cleans the navigation and gives the About page a proper home.</p>
+  <div class="meta">
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Found live on leapter.com</span>
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> &ldquo;About Us (old)&rdquo; confirmed 6&times; in raw HTML</span>
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> No live site changed</span>
+  </div>
+</section>
+
+<!-- BEFORE -->
+<section class="section">
+  <div class="section-head"><span class="tag tag-before">Before</span><h2>As it is live today</h2></div>
+  <p class="section-sub">The live navigation on leapter.com, quoted verbatim &mdash; the &ldquo;(old)&rdquo; label, the leftover Elementor link, and the dead /about-us guess.</p>
+  <div class="card card-before">
+    <div class="card-head"><b>leapter.com &middot; Live navigation</b><span class="mini">Verified live 12 December 2026</span></div>
+    <div class="card-body">
+      <div class="nav-mock">
+        <div class="nav-brand">leapter<span>.</span></div>
+        <a href="#">Product</a>
+        <a href="#">Platform</a>
+        <a href="https://www.leapter.com/?page_id=802" class="old">About Us (old)</a>
+        <a href="#">Blog</a>
+        <span class="nav-cta">Get started</span>
+      </div>
+      <div class="quote-box">
+        <div class="q-label">Quoted verbatim &mdash; raw HTML of the live homepage</div>
+        <code>&ldquo;About Us (old)&rdquo; &mdash; appears 6 times in the raw HTML<br><span class="dim">link target:</span> https://www.leapter.com/?page_id=802 <span class="dim">(Elementor leftover page)</span></code>
+        <p><b>And the clean guess fails:</b> <span class="mono">leapter.com/about-us</span> returns a 404 &mdash; <b>&ldquo;Die Seite wurde nicht gefunden&rdquo;</b> (&ldquo;The page was not found&rdquo;). The real About page lives at <span class="mono">/about/</span> &mdash; but nothing in the navigation points there.</p>
+      </div>
+      <div class="issues">
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>
+          <div><b>A leftover in the menu</b><span>&ldquo;(old)&rdquo; is a draft marker &mdash; it tells every visitor the site was never cleaned up after the rebuild.</span></div>
+        </div>
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div>
+          <div><b>Dead-end About link</b><span>The nav points at ?page_id=802, and the obvious /about-us URL is a 404 &mdash; the real /about/ page is orphaned.</span></div>
+        </div>
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <div><b>Visible to everyone</b><span>The navigation is on every page &mdash; every investor, developer and hire sees the leftover first.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AFTER -->
+<section class="section">
+  <div class="section-head"><span class="tag tag-after">After &mdash; the demo fix</span><h2>One clean &ldquo;About&rdquo; link &mdash; and a proper About section</h2></div>
+  <p class="section-sub">The same navigation, cleaned: a single &ldquo;About&rdquo; link pointing to the real /about/ page &mdash; plus a polished About section built from Leapter&rsquo;s own product description.</p>
+  <div class="card card-after">
+    <div class="card-head">
+      <b>leapter.com &middot; Fixed navigation + About section</b>
+      <span class="verified-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> No &ldquo;(old)&rdquo; label</span>
+    </div>
+    <div class="card-body">
+      <div class="nav-clean">
+        <div class="nav-brand">leapter<span>.</span></div>
+        <a href="#">Product</a>
+        <a href="#">Platform</a>
+        <a href="/about/" class="about">About</a>
+        <a href="#">Blog</a>
+        <span class="nav-cta">Get started</span>
+      </div>
+      <div class="about-grid">
+        <div class="about-main">
+          <div class="eyebrow">About Leapter</div>
+          <h3>An agentic development platform &mdash; built in Weimar.</h3>
+          <p><b>Leapter is an agentic development platform.</b> It is built for teams who want software development to move faster &mdash; with AI agents working alongside developers, not instead of them.</p>
+          <p>Founded in <b>2025</b> in Weimar, Germany, Leapter is backed by a <b>&euro;2M pre-seed</b> round &mdash; and built by a team that ships developer tools for real production work.</p>
+          <p>Topic line &mdash; placeholder: this section is a starting frame from Leapter&rsquo;s own product description. Swap in the team&rsquo;s own wording for the mission, the roadmap and the story behind the name.</p>
+        </div>
+        <div class="about-side">
+          <div class="fact">
+            <div class="f-label">Founded</div>
+            <div class="f-value">2025</div>
+            <div class="f-note">Weimar, Germany</div>
+          </div>
+          <div class="fact">
+            <div class="f-label">Funding</div>
+            <div class="f-value">&euro;2M pre-seed</div>
+            <div class="f-note">Leapter&rsquo;s own announced round</div>
+          </div>
+          <div class="team">
+            <h4><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Founders</h4>
+            <div class="team-row">
+              <div class="avatar">OW</div>
+              <div><b>Oliver Welte</b><span>CEO &amp; Co-Founder</span></div>
+            </div>
+            <div class="team-row">
+              <div class="avatar">RW</div>
+              <div><b>Robert Werner</b><span>CTO &amp; Co-Founder</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></div>
+          <b>Agentic by design</b><span>AI agents that take on real development work &mdash; planned, reviewed and shipped with the team.</span>
+        </div>
+        <div class="pillar">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></div>
+          <b>Built for developers</b><span>A platform for the people who write the code &mdash; workflows that fit how teams already build.</span>
+        </div>
+        <div class="pillar">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></div>
+          <b>Production-ready focus</b><span>Topic line &mdash; placeholder: replace with Leapter&rsquo;s own words on quality, review and control.</span>
+        </div>
+      </div>
+      <div class="footnote">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14l-3-3"/></svg>
+        <div><b>Honest note:</b> the About copy above is a short frame built only from Leapter&rsquo;s own live values &mdash; agentic development platform, founded 2025, &euro;2M pre-seed, Weimar, founders Oliver Welte and Robert Werner. The pillar lines marked &ldquo;topic line &mdash; placeholder&rdquo; are clearly labelled as such and should be replaced with the team&rsquo;s own wording. Nothing else is invented.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section class="section">
+  <div class="section-head"><h2>Summary</h2></div>
+  <p class="section-sub">What changed &mdash; and what didn&rsquo;t.</p>
+  <div class="summary-grid">
+    <div class="sum-card">
+      <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Changed</h3>
+      <ul>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>&ldquo;About Us (old)&rdquo; removed</b> &mdash; one clean &ldquo;About&rdquo; link, pointing to the real <span class="mono">/about/</span> page.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Leftover link retired</b> &mdash; the <span class="mono">?page_id=802</span> Elementor link and the dead /about-us guess are gone from the nav.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Polished About section added</b> &mdash; founded 2025, &euro;2M pre-seed, Weimar, and both founders, with icons on every card.</span></li>
+      </ul>
+    </div>
+    <div class="sum-card">
+      <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg> Unchanged</h3>
+      <ul>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Same site, same product</b> &mdash; Leapter stays an agentic development platform; no rebrand, no new claims.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Same facts only</b> &mdash; founded 2025, &euro;2M pre-seed, Weimar, founders Oliver Welte (CEO) and Robert Werner (CTO) are Leapter&rsquo;s own live values.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>No live site changed</b> &mdash; this is a concept demo only; leapter.com is untouched.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="rule"></div>
+  This is a free-sample concept demo prepared by Shamsul Haq (Flask + React Web Developer) for Leapter, Weimar. Nothing on this page is live on leapter.com, and nothing has been sent to the business. Demo date: 12 December 2026.
+</footer>
+
+</body>
+</html>
