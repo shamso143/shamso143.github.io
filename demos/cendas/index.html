@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CENDAS — Title &amp; Footer Fix Demo | Berlin M&amp;A Boutique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0f2440; --navy-deep: #0a1a30; --navy-soft: #1b3a5f;
+    --gold: #b8963a; --gold-soft: #c9a94f; --gold-deep: #96781f;
+    --bg: #f7f5f0; --panel: #ffffff; --panel-2: #f2efe8; --panel-3: #e9e4d8;
+    --ink: #14202f; --muted: #5b6673; --muted-dark: #8a93a0;
+    --line: rgba(15,36,64,.22); --line-soft: rgba(20,32,47,.10);
+    --green: #177245; --green-bg: rgba(23,114,69,.09); --green-line: rgba(23,114,69,.45);
+    --red: #b3372e; --red-bg: rgba(179,55,46,.08); --red-line: rgba(179,55,46,.45);
+    --amber: #8a6410; --amber-bg: rgba(184,150,58,.12); --amber-line: rgba(184,150,58,.5);
+    --radius: 16px;
+  }
+  body { font-family: 'Inter', Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  a { color: var(--navy-soft); }
+  /* --- DEMO banner --- */
+  .demo-banner { background: linear-gradient(90deg, var(--navy-deep), var(--navy), var(--navy-deep)); color: #fff; text-align: center; padding: 13px 20px; font-size: 14px; letter-spacing: .03em; border-bottom: 3px solid var(--gold); }
+  .demo-banner strong { text-transform: uppercase; letter-spacing: .08em; color: var(--gold-soft); }
+  /* --- Top bar --- */
+  .topbar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 28px; background: rgba(247,245,240,.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line-soft); }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .mark { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: linear-gradient(135deg, var(--navy), var(--navy-deep)); color: var(--gold-soft); font-weight: 800; font-size: 17px; box-shadow: 0 6px 18px rgba(15,36,64,.35); border: 1px solid rgba(184,150,58,.5); }
+  .brand b { font-size: 17px; letter-spacing: .14em; display: block; line-height: 1.15; }
+  .brand span { font-size: 12px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+  .topbar .pill { font-size: 12px; font-weight: 600; color: var(--navy); border: 1px solid var(--line); background: rgba(184,150,58,.12); padding: 6px 12px; border-radius: 999px; }
+  /* --- Hero --- */
+  .hero { max-width: 1080px; margin: 0 auto; padding: 56px 24px 8px; }
+  .hero .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--navy); border: 1px solid var(--line); background: rgba(184,150,58,.10); padding: 7px 14px; border-radius: 999px; margin-bottom: 20px; }
+  .hero h1 { font-size: 44px; line-height: 1.12; font-weight: 800; letter-spacing: -.02em; max-width: 860px; }
+  .hero h1 em { font-style: normal; color: var(--gold-deep); }
+  .hero p.lead { margin-top: 16px; font-size: 17px; color: var(--muted); max-width: 820px; }
+  .hero p.lead b { color: var(--ink); }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .meta .chip { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); background: var(--panel); border: 1px solid var(--line-soft); padding: 8px 13px; border-radius: 999px; }
+  .meta .chip svg { flex: none; }
+  /* --- Sections --- */
+  .section { max-width: 1080px; margin: 0 auto; padding: 34px 24px 8px; }
+  .section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .section-head .tag { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 6px 11px; border-radius: 8px; }
+  .tag-before { color: var(--red); background: var(--red-bg); border: 1px solid var(--red-line); }
+  .tag-after { color: var(--green); background: var(--green-bg); border: 1px solid var(--green-line); }
+  .section-head h2 { font-size: 24px; font-weight: 800; letter-spacing: -.01em; }
+  .section-sub { color: var(--muted); font-size: 15px; margin-bottom: 18px; max-width: 860px; }
+  .card { background: var(--panel); border: 1px solid var(--line-soft); border-radius: var(--radius); overflow: hidden; box-shadow: 0 2px 14px rgba(15,36,64,.06); }
+  .card-before { border-color: var(--red-line); }
+  .card-after { border-color: var(--green-line); }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line-soft); background: var(--panel-2); }
+  .card-head b { font-size: 15px; }
+  .card-head .mini { font-size: 12px; color: var(--muted); }
+  .card-body { padding: 20px; }
+  /* --- Before: title + footer quotes --- */
+  .quote-box { background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+  .quote-box .q-label { font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; display: flex; align-items: center; gap: 7px; }
+  .quote-box .q-label svg { color: var(--red); }
+  .quote-box blockquote { font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.6; color: var(--ink); background: #fff; border: 1px solid var(--red-line); border-left: 4px solid var(--red); border-radius: 8px; padding: 12px 14px; }
+  .quote-box .q-where { margin-top: 9px; font-size: 13px; color: var(--muted); }
+  .browser-mock { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-bottom: 14px; }
+  .browser-mock .tabbar { display: flex; align-items: center; gap: 10px; background: var(--panel-2); padding: 10px 14px; border-bottom: 1px solid var(--line-soft); }
+  .browser-mock .dots { display: flex; gap: 6px; }
+  .browser-mock .dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--panel-3); border: 1px solid var(--line); display: block; }
+  .browser-mock .tab { flex: 1; background: #fff; border: 1px solid var(--line); border-radius: 8px 8px 0 0; padding: 7px 12px; font-size: 13px; font-family: 'JetBrains Mono', monospace; color: var(--red); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .browser-mock .tab b { color: var(--ink); }
+  .browser-mock .page { padding: 18px 20px; background: #fff; }
+  .browser-mock .page .foot { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line-soft); font-size: 13.5px; color: var(--muted); }
+  .browser-mock .page .foot .stale { color: var(--red); font-weight: 700; }
+  .issues { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 16px; }
+  .issue { display: flex; gap: 11px; background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 12px; padding: 14px 15px; }
+  .issue .ic { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--red-bg); color: var(--red); }
+  .issue.good .ic { background: var(--green-bg); color: var(--green); }
+  .issue b { display: block; font-size: 14px; margin-bottom: 2px; }
+  .issue span { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .verified-badge { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; color: var(--green); background: var(--green-bg); border: 1px solid var(--green-line); padding: 6px 11px; border-radius: 999px; }
+  .footnote { margin-top: 16px; padding: 14px 16px; background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 12px; font-size: 13.5px; color: var(--muted); display: flex; gap: 10px; align-items: flex-start; }
+  .footnote svg { flex: none; margin-top: 2px; color: var(--green); }
+  .footnote b { color: var(--ink); }
+  /* --- After: rebuilt header + footer --- */
+  .rebuilt { border: 1px solid var(--green-line); border-radius: 12px; overflow: hidden; margin-bottom: 14px; }
+  .rebuilt .r-tabbar { display: flex; align-items: center; gap: 10px; background: var(--navy); padding: 10px 14px; }
+  .rebuilt .r-tabbar .dots { display: flex; gap: 6px; }
+  .rebuilt .r-tabbar .dots i { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.25); display: block; }
+  .rebuilt .r-tab { flex: 1; background: #fff; border-radius: 8px; padding: 7px 12px; font-size: 13px; font-family: 'JetBrains Mono', monospace; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rebuilt .r-page { padding: 22px 22px 0; background: #fff; }
+  .r-hero { text-align: center; padding: 14px 10px 22px; }
+  .r-hero .r-mark { width: 52px; height: 52px; margin: 0 auto 12px; border-radius: 13px; display: grid; place-items: center; background: linear-gradient(135deg, var(--navy), var(--navy-deep)); color: var(--gold-soft); font-weight: 800; font-size: 20px; border: 1px solid rgba(184,150,58,.5); }
+  .r-hero h3 { font-size: 22px; letter-spacing: .14em; }
+  .r-hero p { font-size: 13.5px; color: var(--muted); letter-spacing: .16em; text-transform: uppercase; margin-top: 4px; }
+  .r-hero .r-rule { width: 56px; height: 3px; background: var(--gold); margin: 14px auto 0; border-radius: 2px; }
+  .r-foot { border-top: 1px solid var(--line-soft); padding: 16px 4px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: 13.5px; color: var(--muted); }
+  .r-foot b { color: var(--navy); letter-spacing: .08em; }
+  .r-foot .copy { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--green); font-weight: 600; }
+  .brand-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .bcard { background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 14px; padding: 20px; }
+  .bcard .ic { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: var(--navy); color: var(--gold-soft); margin-bottom: 12px; }
+  .bcard h3 { font-size: 15.5px; margin-bottom: 6px; }
+  .bcard p { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+  .bcard .tagline { margin-top: 10px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gold-deep); }
+  .bcard .placeholder-note { margin-top: 10px; font-size: 12px; color: var(--muted-dark); font-style: italic; }
+  /* --- Summary --- */
+  .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .summary-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 32px; } }
+  .sum-card { background: var(--panel); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 20px; }
+  .sum-card h3 { font-size: 15px; margin-bottom: 12px; display: flex; align-items: center; gap: 9px; }
+  .sum-card ul { list-style: none; }
+  .sum-card li { display: flex; gap: 9px; font-size: 14px; color: var(--muted); padding: 6px 0; line-height: 1.55; }
+  .sum-card li svg { flex: none; margin-top: 3px; }
+  .sum-card li b { color: var(--ink); }
+  footer { max-width: 1080px; margin: 0 auto; padding: 40px 24px 48px; color: var(--muted-dark); font-size: 13px; text-align: center; }
+  footer .rule { height: 1px; background: var(--line-soft); margin-bottom: 22px; }
+</style>
+</head>
+<body>
+
+<div class="demo-banner"><strong>Demo / Concept Fix</strong> — this page is a free-sample demo made to show one fix. It is <u>not</u> the business&rsquo;s live site.</div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark">C</div>
+    <div><b>CENDAS</b><span>M&amp;A Advisory &middot; Berlin</span></div>
+  </div>
+  <div class="pill">Title &amp; footer fix &middot; Demo</div>
+</header>
+
+<section class="hero">
+  <div class="kicker">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    Prepared for CENDAS, Berlin &middot; 12 December 2026
+  </div>
+  <h1>Your homepage&rsquo;s browser title still says <em>&ldquo;Just another Template Kits&rdquo;</em> &mdash; and the footer is stuck on 2024.</h1>
+  <p class="lead">On <b>cendas.de</b>, the homepage &lt;title&gt; is a leftover WordPress template line, and the footer copyright still reads <b>&copy; 2024</b>. For an <b>M&amp;A boutique in Berlin</b>, that is the first thing a deal counterpart, an investor or a seller sees in a search result &mdash; before a single word about the firm. The fix below corrects the title and the footer, and polishes the branding around them.</p>
+  <div class="meta">
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Found live on the homepage</span>
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Template title quoted verbatim</span>
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> No live site changed</span>
+  </div>
+</section>
+
+<!-- BEFORE -->
+<section class="section">
+  <div class="section-head"><span class="tag tag-before">Before</span><h2>As it is live today</h2></div>
+  <p class="section-sub">The homepage of cendas.de, exactly as visitors and search engines see it &mdash; a template title and a two-year-old footer.</p>
+  <div class="card card-before">
+    <div class="card-head"><b>cendas.de &middot; Homepage &mdash; live title &amp; footer</b><span class="mini">Verified live 12 December 2026</span></div>
+    <div class="card-body">
+      <div class="browser-mock">
+        <div class="tabbar">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="tab">Cendas &ndash; Just another Template Kits by Jegtheme site</div>
+        </div>
+        <div class="page">
+          <p style="font-size:14px;color:var(--muted);">The browser tab above shows the homepage&rsquo;s real &lt;title&gt; &mdash; the line every search result and every open tab displays.</p>
+          <div class="foot">Footer, as live: <span class="stale">&copy; 2024 Cendas.de</span> &mdash; two years out of date.</div>
+        </div>
+      </div>
+      <div class="quote-box">
+        <div class="q-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg> Live &lt;title&gt;, quoted verbatim</div>
+        <blockquote>&ldquo;Cendas &ndash; Just another Template Kits by Jegtheme site&rdquo;</blockquote>
+        <div class="q-where">Where it appears: the homepage &lt;title&gt; tag on cendas.de &mdash; shown in the browser tab and in search results.</div>
+      </div>
+      <div class="quote-box">
+        <div class="q-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg> Live footer, quoted verbatim</div>
+        <blockquote>&ldquo;&copy; 2024 Cendas.de&rdquo;</blockquote>
+        <div class="q-where">Where it appears: the site footer on cendas.de &mdash; still showing 2024 in December 2026.</div>
+      </div>
+      <div class="issues">
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>
+          <div><b>First impression is a template</b><span>The title names the WordPress theme maker, not the firm &mdash; &ldquo;Just another Template Kits by Jegtheme&rdquo; is what a search result shows.</span></div>
+        </div>
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></div>
+          <div><b>Footer signals a stale site</b><span>&copy; 2024 in December 2026 reads as a site nobody maintains &mdash; the wrong signal for an advisory firm.</span></div>
+        </div>
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <div><b>Visible to every counterpart</b><span>Deal partners, sellers and buyers check a boutique&rsquo;s site before the first call &mdash; the title is the first line they read.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AFTER -->
+<section class="section">
+  <div class="section-head"><span class="tag tag-after">After &mdash; the demo fix</span><h2>The same homepage, corrected</h2></div>
+  <p class="section-sub">A proper title built only from the firm&rsquo;s own words &mdash; CENDAS, M&amp;A Advisory, Berlin &mdash; an up-to-date footer, and a polished header and branding to match.</p>
+  <div class="card card-after">
+    <div class="card-head">
+      <b>cendas.de &middot; Homepage &mdash; corrected title &amp; footer</b>
+      <span class="verified-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> No template wording</span>
+    </div>
+    <div class="card-body">
+      <div class="rebuilt">
+        <div class="r-tabbar">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="r-tab">CENDAS &mdash; M&amp;A Advisory, Berlin</div>
+        </div>
+        <div class="r-page">
+          <div class="r-hero">
+            <div class="r-mark">C</div>
+            <h3>CENDAS</h3>
+            <p>M&amp;A Advisory &middot; Berlin</p>
+            <div class="r-rule"></div>
+          </div>
+          <div class="r-foot">
+            <span><b>CENDAS</b> &middot; M&amp;A Advisory, Berlin</span>
+            <span class="copy">&copy; 2026 Cendas.de</span>
+          </div>
+        </div>
+      </div>
+      <div class="brand-cards">
+        <div class="bcard">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h.01"/><path d="M9 12h.01"/><path d="M9 15h.01"/><path d="M15 9h.01"/><path d="M15 12h.01"/><path d="M15 15h.01"/></svg></div>
+          <h3>A boutique, not a template</h3>
+          <p>The title now says what the firm is &mdash; CENDAS, M&amp;A Advisory, Berlin &mdash; instead of naming a WordPress theme.</p>
+          <div class="tagline">Title: CENDAS &mdash; M&amp;A Advisory, Berlin</div>
+        </div>
+        <div class="bcard">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <h3>Current, to the year</h3>
+          <p>The footer now reads &copy; 2026 Cendas.de, so the site looks maintained every time a visitor scrolls to the bottom.</p>
+          <div class="tagline">Footer: &copy; 2026 Cendas.de</div>
+        </div>
+        <div class="bcard">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></div>
+          <h3>Polished to match</h3>
+          <p>A clean navy-and-gold header and footer give the boutique a consistent, premium look across the whole page.</p>
+          <div class="placeholder-note">Topic line only: the short card wording above is a placeholder written from the firm&rsquo;s own name and field &mdash; swap in the firm&rsquo;s real copy when ready.</div>
+        </div>
+      </div>
+      <div class="footnote">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14l-3-3"/></svg>
+        <div><b>Honest note:</b> the corrected title and the &copy; 2026 footer use only CENDAS&rsquo;s own live values &mdash; its name, its field (M&amp;A Advisory) and its city (Berlin). No services, results, prices or claims were added, and nothing here is presented as the firm&rsquo;s own wording beyond the title and footer.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section class="section">
+  <div class="section-head"><h2>Summary</h2></div>
+  <p class="section-sub">What changed &mdash; and what didn&rsquo;t.</p>
+  <div class="summary-grid">
+    <div class="sum-card">
+      <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#177245" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Changed</h3>
+      <ul>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#177245" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Homepage &lt;title&gt; rewritten</b> &mdash; from &ldquo;Just another Template Kits by Jegtheme site&rdquo; to &ldquo;CENDAS &mdash; M&amp;A Advisory, Berlin&rdquo;.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#177245" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Footer updated</b> &mdash; from &ldquo;&copy; 2024 Cendas.de&rdquo; to &ldquo;&copy; 2026 Cendas.de&rdquo;.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#177245" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Branding polished</b> &mdash; navy-and-gold header and footer, consistent across the page.</span></li>
+      </ul>
+    </div>
+    <div class="sum-card">
+      <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0f2440" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg> Unchanged</h3>
+      <ul>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#0f2440" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Same firm, same site</b> &mdash; CENDAS, Berlin M&amp;A boutique; no rebrand, no new name.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#0f2440" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>No claims added</b> &mdash; no services, results, prices or promises invented.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#0f2440" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Live site untouched</b> &mdash; this demo changes nothing on cendas.de.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="rule"></div>
+  This is a free-sample concept demo prepared by Shamsul Haq (Flask + React Web Developer) for CENDAS, Berlin. Nothing on this page is live on cendas.de, and nothing has been sent to the business. Demo date: 12 December 2026.
+</footer>
+
+</body>
+</html>
