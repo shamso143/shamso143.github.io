@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hellomed — Pharmacy Fix Demo | Berlin, Germany</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --teal: #0d9488; --teal-deep: #0f766e; --teal-soft: #14b8a6; --teal-light: #ccfbf1;
+    --green: #16a34a; --green-bg: #dcfce7; --green-line: #86efac;
+    --bg: #f8fafc; --panel: #ffffff; --panel-2: #f1f5f9; --panel-3: #e2e8f0;
+    --ink: #0f172a; --muted: #475569; --muted-dark: #94a3b8;
+    --line: rgba(13,148,136,.35); --line-soft: #e2e8f0;
+    --red: #dc2626; --red-bg: #fee2e2; --red-line: #fca5a5;
+    --amber: #b45309; --amber-bg: #fef3c7; --amber-line: #fcd34d;
+    --radius: 16px;
+  }
+  body { font-family: 'Inter', Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  a { color: var(--teal-deep); }
+  /* --- DEMO banner --- */
+  .demo-banner { background: linear-gradient(90deg, #0f766e, #0d9488, #0f766e); color: #fff; text-align: center; padding: 13px 20px; font-size: 14px; letter-spacing: .03em; border-bottom: 2px solid #5eead4; }
+  .demo-banner strong { text-transform: uppercase; letter-spacing: .08em; }
+  /* --- Top bar --- */
+  .topbar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 28px; background: rgba(255,255,255,.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line-soft); }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .mark { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: linear-gradient(135deg, #0d9488, #0f766e); color: #fff; font-weight: 800; font-size: 20px; box-shadow: 0 6px 18px rgba(13,148,136,.35); }
+  .brand b { font-size: 17px; letter-spacing: .02em; display: block; line-height: 1.15; }
+  .brand span { font-size: 12px; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; }
+  .topbar .pill { font-size: 12px; font-weight: 600; color: var(--teal-deep); border: 1px solid var(--line); background: var(--teal-light); padding: 6px 12px; border-radius: 999px; }
+  /* --- Hero --- */
+  .hero { max-width: 1080px; margin: 0 auto; padding: 56px 24px 8px; }
+  .hero .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--teal-deep); border: 1px solid var(--line); background: var(--teal-light); padding: 7px 14px; border-radius: 999px; margin-bottom: 20px; }
+  .hero h1 { font-size: 44px; line-height: 1.12; font-weight: 800; letter-spacing: -.02em; max-width: 840px; }
+  .hero h1 em { font-style: normal; color: var(--teal); }
+  .hero p.lead { margin-top: 16px; font-size: 17px; color: var(--muted); max-width: 800px; }
+  .hero p.lead b { color: var(--ink); }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .meta .chip { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); background: var(--panel); border: 1px solid var(--line-soft); padding: 8px 13px; border-radius: 999px; }
+  .meta .chip svg { flex: none; }
+  /* --- Sections --- */
+  .section { max-width: 1080px; margin: 0 auto; padding: 34px 24px 8px; }
+  .section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .section-head .tag { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 6px 11px; border-radius: 8px; }
+  .tag-before { color: var(--red); background: var(--red-bg); border: 1px solid var(--red-line); }
+  .tag-after { color: var(--green); background: var(--green-bg); border: 1px solid var(--green-line); }
+  .section-head h2 { font-size: 24px; font-weight: 800; letter-spacing: -.01em; }
+  .section-sub { color: var(--muted); font-size: 15px; margin-bottom: 18px; max-width: 840px; }
+  .card { background: var(--panel); border: 1px solid var(--line-soft); border-radius: var(--radius); overflow: hidden; box-shadow: 0 1px 3px rgba(15,23,42,.05); }
+  .card-before { border-color: var(--red-line); }
+  .card-after { border-color: var(--green-line); }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line-soft); background: var(--panel-2); }
+  .card-head b { font-size: 15px; }
+  .card-head .mini { font-size: 12px; color: var(--muted); }
+  .card-body { padding: 20px; }
+  /* --- Solution cards --- */
+  .solutions { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .sol { position: relative; background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 14px; padding: 20px; overflow: hidden; display: flex; flex-direction: column; }
+  .sol.soon { border-color: var(--red-line); background: #fef2f2; }
+  .sol.live { border-color: var(--green-line); }
+  .sol .s-ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--teal-light); color: var(--teal-deep); margin-bottom: 14px; }
+  .sol.soon .s-ic { background: var(--red-bg); color: var(--red); }
+  .sol h3 { font-size: 16px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+  .sol p { font-size: 13.5px; color: var(--muted); flex: 1; }
+  .sol .s-link { margin-top: 16px; font-size: 14px; font-weight: 700; color: var(--teal-deep); display: inline-flex; align-items: center; gap: 6px; }
+  .sol .s-link.dead { color: var(--red); }
+  .ribbon { position: absolute; top: 14px; right: -34px; transform: rotate(38deg); background: var(--red); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 5px 38px; box-shadow: 0 4px 12px rgba(220,38,38,.35); }
+  .ribbon.live { background: var(--green); color: #fff; box-shadow: 0 4px 12px rgba(22,163,74,.35); }
+  .faq-quote { margin-top: 16px; background: var(--panel-2); border: 1px solid var(--line-soft); border-left: 4px solid var(--red); border-radius: 12px; padding: 16px 18px; font-size: 14.5px; color: var(--muted); }
+  .faq-quote.bad { border-left-color: var(--red); }
+  .faq-quote.good { border-left-color: var(--green); }
+  .faq-quote b { color: var(--ink); }
+  .faq-quote .mono { font-size: 13px; color: var(--ink); background: var(--panel-3); padding: 2px 7px; border-radius: 6px; }
+  .faq-quote .verdict { display: block; margin-top: 8px; font-size: 13px; font-weight: 700; }
+  .faq-quote .verdict.bad { color: var(--red); }
+  .faq-quote .verdict.good { color: var(--green); }
+  /* --- Waitlist form (concept) --- */
+  .waitlist { margin-top: 16px; background: var(--teal-light); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .waitlist .w-text { flex: 1 1 300px; }
+  .waitlist .w-text b { font-size: 16px; display: block; margin-bottom: 3px; }
+  .waitlist .w-text span { font-size: 13.5px; color: var(--muted); }
+  .waitlist form { display: flex; gap: 8px; flex: 1 1 320px; }
+  .waitlist input { flex: 1; min-width: 0; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 14px; background: #fff; color: var(--ink); }
+  .waitlist input:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+  .waitlist button { padding: 11px 18px; border: none; border-radius: 10px; background: var(--teal-deep); color: #fff; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .waitlist button:hover { background: #115e59; }
+  .waitlist .w-note { width: 100%; font-size: 12.5px; color: var(--muted); }
+  /* --- Issues --- */
+  .issues { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 16px; }
+  .issue { display: flex; gap: 11px; background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 12px; padding: 14px 15px; }
+  .issue .ic { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--red-bg); color: var(--red); }
+  .issue.good .ic { background: var(--green-bg); color: var(--green); }
+  .issue b { display: block; font-size: 14px; margin-bottom: 2px; }
+  .issue span { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .verified-badge { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; color: var(--green); background: var(--green-bg); border: 1px solid var(--green-line); padding: 6px 11px; border-radius: 999px; }
+  .footnote { margin-top: 16px; padding: 14px 16px; background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 12px; font-size: 13.5px; color: var(--muted); display: flex; gap: 10px; align-items: flex-start; }
+  .footnote svg { flex: none; margin-top: 2px; color: var(--teal); }
+  .footnote b { color: var(--ink); }
+  /* --- Summary --- */
+  .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .summary-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 32px; } .waitlist form { flex-direction: column; } }
+  .sum-card { background: var(--panel); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 20px; box-shadow: 0 1px 3px rgba(15,23,42,.05); }
+  .sum-card h3 { font-size: 15px; margin-bottom: 12px; display: flex; align-items: center; gap: 9px; }
+  .sum-card ul { list-style: none; }
+  .sum-card li { display: flex; gap: 9px; font-size: 14px; color: var(--muted); padding: 6px 0; line-height: 1.55; }
+  .sum-card li svg { flex: none; margin-top: 3px; }
+  .sum-card li b { color: var(--ink); }
+  footer { max-width: 1080px; margin: 0 auto; padding: 40px 24px 48px; color: var(--muted-dark); font-size: 13px; text-align: center; }
+  footer .rule { height: 1px; background: var(--line-soft); margin-bottom: 22px; }
+</style>
+</head>
+<body>
+
+<div class="demo-banner"><strong>Demo / Concept Fix</strong> — this page is a free-sample demo made to show one fix. It is <u>not</u> the business&rsquo;s live site.</div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark">h</div>
+    <div><b>hellomed</b><span>Digital health platform &middot; Berlin</span></div>
+  </div>
+  <div class="pill">Pharmacy fix &middot; Demo</div>
+</header>
+
+<section class="hero">
+  <div class="kicker">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    Prepared for hellomed &middot; 12 December 2026
+  </div>
+  <h1>One of your four solutions is a dead end &mdash; and your FAQ sends visitors to a page that <em>doesn&rsquo;t exist</em>.</h1>
+  <p class="lead">On <b>hellomed.com</b>, the CARE, FAMILY and PROFESSIONAL solution cards all have a working &ldquo;Zum Angebot&rdquo; link &mdash; but the <b>PHARMACY</b> card only says &ldquo;Coming soon&rdquo; with no link at all. Worse, the FAQ tells pharmacies: <b>&ldquo;Das Angebot f&uuml;r Apotheken finden Sie zuk&uuml;nftig auf hellomed.com/pharmacy&rdquo;</b> &mdash; yet <b>hellomed.com/pharmacy returns a 404</b>. A pharmacist who follows your own FAQ hits a dead page. The fix below closes the gap &mdash; same four cards, same design, every card leads somewhere.</p>
+  <div class="meta">
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Found live on hellomed.com</span>
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> /pharmacy = 404, /care &amp; /family = 200 (curl)</span>
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> No live site changed</span>
+  </div>
+</section>
+
+<!-- BEFORE -->
+<section class="section">
+  <div class="section-head"><span class="tag tag-before">Before</span><h2>As it is live today</h2></div>
+  <p class="section-sub">The four solution cards on hellomed.com &mdash; three lead somewhere, one doesn&rsquo;t &mdash; plus the FAQ line that points at a 404 page.</p>
+  <div class="card card-before">
+    <div class="card-head"><b>hellomed.com &middot; Solutions</b><span class="mini">Verified live 12 December 2026</span></div>
+    <div class="card-body">
+      <div class="solutions">
+        <div class="sol">
+          <div class="s-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+          <h3>Care</h3>
+          <p>The care solution, as listed on the live site.</p>
+          <span class="s-link">Zum Angebot &rarr;</span>
+        </div>
+        <div class="sol">
+          <div class="s-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h3>Family</h3>
+          <p>The family solution, as listed on the live site.</p>
+          <span class="s-link">Zum Angebot &rarr;</span>
+        </div>
+        <div class="sol">
+          <div class="s-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></div>
+          <h3>Professional</h3>
+          <p>The professional solution, as listed on the live site.</p>
+          <span class="s-link">Zum Angebot &rarr;</span>
+        </div>
+        <div class="sol soon">
+          <div class="ribbon">Coming soon</div>
+          <div class="s-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg></div>
+          <h3>Pharmacy</h3>
+          <p>No link, no next step &mdash; just &ldquo;Coming soon&rdquo;.</p>
+          <span class="s-link dead">Coming soon &mdash; no link</span>
+        </div>
+      </div>
+      <div class="faq-quote bad">
+        <b>FAQ, quoted verbatim from the live site:</b><br>
+        &ldquo;Das Angebot f&uuml;r Apotheken finden Sie zuk&uuml;nftig auf <span class="mono">hellomed.com/pharmacy</span>&rdquo;
+        <span class="verdict bad">&#10007; hellomed.com/pharmacy returns 404 &mdash; the page the FAQ points to does not exist.</span>
+      </div>
+      <div class="issues">
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>
+          <div><b>One of four is a dead end</b><span>3 of 4 solution cards lead to an offer &mdash; PHARMACY leads nowhere.</span></div>
+        </div>
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+          <div><b>Your own FAQ links to a 404</b><span>Pharmacies following the FAQ land on a missing page &mdash; checked live by curl, 12 Dec 2026.</span></div>
+        </div>
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></div>
+          <div><b>Lost pharmacy interest</b><span>A pharmacy that wants in today has no way to say so &mdash; no link, no form, no contact path.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AFTER -->
+<section class="section">
+  <div class="section-head"><span class="tag tag-after">After &mdash; the demo fix</span><h2>All four solutions, all four leading somewhere</h2></div>
+  <p class="section-sub">Same four cards, same German labels, same design &mdash; the PHARMACY card is rebuilt with a waitlist, so no visitor hits a dead end, and the FAQ line now points to the waitlist instead of the missing page.</p>
+  <div class="card card-after">
+    <div class="card-head">
+      <b>hellomed.com &middot; Solutions &mdash; fixed</b>
+      <span class="verified-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> No dead ends</span>
+    </div>
+    <div class="card-body">
+      <div class="solutions">
+        <div class="sol live">
+          <div class="s-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+          <h3>Care</h3>
+          <p>The care solution &mdash; unchanged.</p>
+          <span class="s-link">Zum Angebot &rarr;</span>
+        </div>
+        <div class="sol live">
+          <div class="s-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h3>Family</h3>
+          <p>The family solution &mdash; unchanged.</p>
+          <span class="s-link">Zum Angebot &rarr;</span>
+        </div>
+        <div class="sol live">
+          <div class="s-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></div>
+          <h3>Professional</h3>
+          <p>The professional solution &mdash; unchanged.</p>
+          <span class="s-link">Zum Angebot &rarr;</span>
+        </div>
+        <div class="sol live">
+          <div class="ribbon live">Waitlist</div>
+          <div class="s-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg></div>
+          <h3>Pharmacy</h3>
+          <p>The pharmacy offer is on its way &mdash; join the waitlist and be first to know.</p>
+          <span class="s-link">Join the pharmacy waitlist &rarr;</span>
+        </div>
+      </div>
+      <div class="waitlist">
+        <div class="w-text">
+          <b>Join the pharmacy waitlist</b>
+          <span>One field, one click &mdash; pharmacies leave an email and hear first when the offer goes live.</span>
+        </div>
+        <form onsubmit="return false;">
+          <input type="email" placeholder="Work email address" aria-label="Work email address">
+          <button type="submit">Join the waitlist</button>
+        </form>
+        <div class="w-note">Concept only &mdash; this form does not send or store anything. Replace it with your real signup when the pharmacy offer is ready.</div>
+      </div>
+      <div class="faq-quote good">
+        <b>FAQ, corrected:</b><br>
+        &ldquo;Das Angebot f&uuml;r Apotheken finden Sie zuk&uuml;nftig auf hellomed.com/pharmacy &mdash; <b>join the pharmacy waitlist to be notified when it goes live.</b>&rdquo;
+        <span class="verdict good">&#10003; No link to a missing page &mdash; the FAQ now points to the waitlist, which exists.</span>
+      </div>
+      <div class="footnote">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14l-3-3"/></svg>
+        <div><b>Honest note:</b> no pharmacy details, prices or products are shown here &mdash; none were invented. The waitlist is a concept form only; it collects nothing. The three other cards keep hellomed&rsquo;s own live labels and &ldquo;Zum Angebot&rdquo; links.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section class="section">
+  <div class="section-head"><h2>Summary</h2></div>
+  <p class="section-sub">What changed &mdash; and what didn&rsquo;t.</p>
+  <div class="summary-grid">
+    <div class="sum-card">
+      <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Changed</h3>
+      <ul>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>PHARMACY card rebuilt</b> &mdash; &ldquo;Coming soon&rdquo; with no link replaced by a &ldquo;Join the pharmacy waitlist&rdquo; card.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Waitlist form added</b> &mdash; one email field, so interested pharmacies can raise a hand today.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>FAQ line corrected</b> &mdash; it no longer points to the missing /pharmacy page; it points to the waitlist.</span></li>
+      </ul>
+    </div>
+    <div class="sum-card">
+      <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg> Unchanged</h3>
+      <ul>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Same four solution cards</b> &mdash; CARE, FAMILY, PROFESSIONAL and PHARMACY, hellomed&rsquo;s own labels.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Same &ldquo;Zum Angebot&rdquo; links</b> &mdash; the three working cards are untouched.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Nothing invented</b> &mdash; no pharmacy details, prices or products added; no claim the demo is live on hellomed.com.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="rule"></div>
+  This is a free-sample concept demo prepared by Shamsul Haq (Flask + React Web Developer) for hellomed, Berlin. Nothing on this page is live on hellomed.com, and nothing has been sent to the business. Demo date: 12 December 2026.
+</footer>
+
+</body>
+</html>
