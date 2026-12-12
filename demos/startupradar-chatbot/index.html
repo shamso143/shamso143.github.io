@@ -217,6 +217,12 @@
     .dash.sb-toggled .sidebar { display: none; }
   }
 </style>
+<link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b1226">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 <div class="app">
@@ -1064,6 +1070,8 @@
   greet();
   document.getElementById("chatInput").focus();
 })();
+  /* Installable app: register the service worker so the demo can be added to the home screen. */
+  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function () {}); }
 </script>
 </body>
 </html>
