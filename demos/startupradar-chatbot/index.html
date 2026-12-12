@@ -298,7 +298,7 @@
               <input id="chatInput" type="text" placeholder="Ask a question — StartupRadar or general…" autocomplete="off" maxlength="300">
               <button class="send" id="sendBtn" type="button">Send <span class="ic"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span></button>
             </div>
-            <div class="demo-note"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span>Demo only — this sample answers StartupRadar and general questions from a small built-in knowledge base. It never sends your text anywhere.</div>
+            <div class="demo-note"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span>Demo only — answers StartupRadar and general questions from a small built-in knowledge base, and is connected to live AI for anything else.</div>
           </div>
 
           <div class="panel-view hidden" id="panelView">
@@ -338,6 +338,10 @@
 <script>
 (function () {
   "use strict";
+
+  /* Live AI: paste the free key here when the demo is published. The live
+     service is only called when the built-in list below has no answer. */
+  var GEMINI_API_KEY = "PASTE_YOUR_GEMINI_KEY_HERE";
 
   /* Knowledge base — every answer traces to startupradar.co (checked live 12 Dec 2026)
      or to the verified demo notes (Karl Lorey bio). Nothing invented. */
@@ -868,6 +872,36 @@
     return FALLBACK;
   }
 
+  /* Live AI fallback — ask the live model when the built-in list has no
+     answer. Returns the reply text, or null on any error. */
+  var LIVE_MODEL_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent";
+  var LIVE_SYSTEM = "You are the StartupRadar Assistant. Answer briefly and helpfully. For StartupRadar questions use only these facts: StartupRadar is autonomous deal-sourcing for venture capital; monitors 20M+ companies across 850+ sources, 100,000+ pages a day; 91% tracked pre-funding; users screen 1,000+ relevant deals a month; private beta, Request Access on startupradar.co; integrates Affinity, Salesforce, HubSpot, REST API; founded by Karl Lorey. Never invent prices or features. If you don't know, say so. Answer Islamic questions respectfully and accurately, show working for maths questions, and answer general and book questions from your knowledge. Do not describe yourself as an AI. Max about 120 words.";
+  function askLiveAI(question) {
+    /* Real keys start with "AIza"; the placeholder above does not, so the
+       live call is skipped until a real key is pasted in. */
+    if (!GEMINI_API_KEY || GEMINI_API_KEY.indexOf("AIza") !== 0) return Promise.resolve(null);
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, 60000);
+    return fetch(LIVE_MODEL_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": GEMINI_API_KEY },
+      body: JSON.stringify({
+        system_instruction: { parts: [{ text: LIVE_SYSTEM }] },
+        contents: [{ parts: [{ text: question }] }]
+      }),
+      signal: controller.signal
+    }).then(function (resp) {
+      clearTimeout(timer);
+      if (!resp.ok) return null;
+      return resp.json();
+    }).then(function (data) {
+      try { return data.candidates[0].content.parts[0].text; } catch (e) { return null; }
+    }).catch(function () {
+      clearTimeout(timer);
+      return null;
+    });
+  }
+
   /* ---------- About overlay ---------- */
   var overlay = document.getElementById("aboutOverlay");
   document.getElementById("aboutBtn").addEventListener("click", function () { overlay.classList.remove("hidden"); });
@@ -922,19 +956,39 @@
     addMessage("user", q);
     inputEl.value = "";
     sendBtn.disabled = true;
-    if (!showTypingIndicator) {
-      addMessage("bot", findAnswer(q));
-      sendBtn.disabled = false;
-      inputEl.focus();
+    var builtIn = findAnswer(q);
+    if (builtIn !== FALLBACK) {
+      if (!showTypingIndicator) {
+        addMessage("bot", builtIn);
+        sendBtn.disabled = false;
+        inputEl.focus();
+        return;
+      }
+      var typing = showTyping();
+      setTimeout(function () {
+        typing.remove();
+        addMessage("bot", builtIn);
+        sendBtn.disabled = false;
+        inputEl.focus();
+      }, 900);
       return;
     }
-    var typing = showTyping();
-    setTimeout(function () {
-      typing.remove();
-      addMessage("bot", findAnswer(q));
+    /* Built-in list has no answer — ask the live service instead. */
+    if (!showTypingIndicator) {
+      askLiveAI(q).then(function (live) {
+        addMessage("bot", live || FALLBACK);
+        sendBtn.disabled = false;
+        inputEl.focus();
+      });
+      return;
+    }
+    var liveTyping = showTyping();
+    askLiveAI(q).then(function (live) {
+      liveTyping.remove();
+      addMessage("bot", live || FALLBACK);
       sendBtn.disabled = false;
       inputEl.focus();
-    }, 900);
+    });
   }
 
   function greet() {
@@ -995,7 +1049,7 @@
       sub: "How to reach StartupRadar — from the live site.",
       html: '<div class="toggle-row"><div><b>Request access</b><p>On the live site, access is requested from the “Request Access” button on startupradar.co. StartupRadar is in private beta with leading VC &amp; PE firms.</p></div></div>'
         + '<div class="toggle-row"><div><b>Prepared for</b><p>Karl Lorey — Co-founder, StartupRadar. Former CTO at First Momentum, a European VC fund. 12 December 2026.</p></div></div>'
-        + '<p class="panel-note"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span><span>Demo only — this page sends nothing anywhere, and no contact details were invented.</span></p>'
+        + '<p class="panel-note"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span><span>Demo only — questions the built-in list cannot answer go to the live service, and no contact details were invented.</span></p>'
     }
   };
 
