@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Initiativ — Article Link Fix Demo | Paris, France</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --accent: #10b981; --accent-soft: #34d399; --accent-deep: #059669; --accent-2: #2dd4bf;
+    --bg: #08110d; --panel: #0f1a14; --panel-2: #14221a; --panel-3: #1a2c22;
+    --ink: #f2f7f3; --muted: #a7b8ac; --muted-dark: #6e7d72;
+    --line: rgba(16,185,129,.4); --line-soft: rgba(255,255,255,.09);
+    --green: #4ade80; --green-bg: rgba(74,222,128,.10); --green-line: rgba(74,222,128,.45);
+    --red: #f87171; --red-bg: rgba(248,113,113,.10); --red-line: rgba(248,113,113,.45);
+    --radius: 16px;
+  }
+  body { font-family: 'Inter', Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  a { color: var(--accent-soft); }
+  .demo-banner { background: linear-gradient(90deg, #059669, #10b981, #059669); color: #fff; text-align: center; padding: 13px 20px; font-size: 14px; letter-spacing: .03em; border-bottom: 2px solid #34d399; }
+  .demo-banner strong { text-transform: uppercase; letter-spacing: .08em; }
+  .topbar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 28px; background: rgba(8,17,13,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line-soft); }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .mark { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: linear-gradient(135deg, #10b981, #059669); color: #fff; font-weight: 800; font-size: 20px; box-shadow: 0 6px 18px rgba(16,185,129,.45); }
+  .brand b { font-size: 17px; letter-spacing: .02em; display: block; line-height: 1.15; }
+  .brand span { font-size: 12px; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; }
+  .topbar .pill { font-size: 12px; font-weight: 600; color: var(--accent-soft); border: 1px solid var(--line); background: rgba(16,185,129,.10); padding: 6px 12px; border-radius: 999px; }
+  .hero { max-width: 1080px; margin: 0 auto; padding: 56px 24px 8px; }
+  .hero .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--accent-soft); border: 1px solid var(--line); background: rgba(16,185,129,.08); padding: 7px 14px; border-radius: 999px; margin-bottom: 20px; }
+  .hero h1 { font-size: 44px; line-height: 1.12; font-weight: 800; letter-spacing: -.02em; max-width: 840px; }
+  .hero h1 em { font-style: normal; color: var(--accent-soft); }
+  .hero p.lead { margin-top: 16px; font-size: 17px; color: var(--muted); max-width: 800px; }
+  .hero p.lead b { color: var(--ink); }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .meta .chip { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); background: var(--panel); border: 1px solid var(--line-soft); padding: 8px 13px; border-radius: 999px; }
+  .section { max-width: 1080px; margin: 0 auto; padding: 34px 24px 8px; }
+  .section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .section-head .tag { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 6px 11px; border-radius: 8px; }
+  .tag-before { color: var(--red); background: var(--red-bg); border: 1px solid var(--red-line); }
+  .tag-after { color: var(--green); background: var(--green-bg); border: 1px solid var(--green-line); }
+  .section-head h2 { font-size: 24px; font-weight: 800; letter-spacing: -.01em; }
+  .section-sub { color: var(--muted); font-size: 15px; margin-bottom: 18px; max-width: 840px; }
+  .card { background: var(--panel); border: 1px solid var(--line-soft); border-radius: var(--radius); overflow: hidden; }
+  .card-before { border-color: var(--red-line); }
+  .card-after { border-color: var(--green-line); }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line-soft); background: var(--panel-2); }
+  .card-head b { font-size: 15px; }
+  .card-head .mini { font-size: 12px; color: var(--muted); }
+  .card-body { padding: 20px; }
+  .article-card { background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 14px; padding: 22px; }
+  .article-card .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 10px; }
+  .article-card h3 { font-size: 21px; line-height: 1.3; font-weight: 800; letter-spacing: -.01em; margin-bottom: 12px; }
+  .article-card p { font-size: 14.5px; color: var(--muted); }
+  .slug-box { margin-top: 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.7; word-break: break-all; background: var(--panel-3); border-radius: 10px; padding: 14px 16px; }
+  .slug-box .lbl { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-dark); margin-bottom: 4px; }
+  .slug-bad { color: var(--red); }
+  .slug-good { color: var(--green); }
+  .slug-bad .missing { color: #fff; background: var(--red); padding: 0 4px; border-radius: 4px; font-weight: 700; }
+  .slug-good .fixed { color: #052e1b; background: var(--green); padding: 0 4px; border-radius: 4px; font-weight: 700; }
+  .status-pill { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; padding: 6px 11px; border-radius: 999px; margin-top: 14px; }
+  .status-bad { color: var(--red); background: var(--red-bg); border: 1px solid var(--red-line); }
+  .status-good { color: var(--green); background: var(--green-bg); border: 1px solid var(--green-line); }
+  .footer-strip { margin-top: 18px; background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 12px; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .footer-strip .f-copy { font-size: 14px; color: var(--muted); }
+  .footer-strip .f-copy b { color: var(--ink); }
+  .footer-strip.bad { border-color: var(--red-line); }
+  .footer-strip.good { border-color: var(--green-line); }
+  .issues { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 16px; }
+  .issue { display: flex; gap: 11px; background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 12px; padding: 14px 15px; }
+  .issue .ic { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--red-bg); color: var(--red); }
+  .issue.good .ic { background: var(--green-bg); color: var(--green); }
+  .issue b { display: block; font-size: 14px; margin-bottom: 2px; }
+  .issue span { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .footnote { margin-top: 16px; padding: 14px 16px; background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 12px; font-size: 13.5px; color: var(--muted); display: flex; gap: 10px; align-items: flex-start; }
+  .footnote svg { flex: none; margin-top: 2px; color: var(--green); }
+  .footnote b { color: var(--ink); }
+  .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .summary-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 32px; } }
+  .sum-card { background: var(--panel); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 20px; }
+  .sum-card h3 { font-size: 15px; margin-bottom: 12px; display: flex; align-items: center; gap: 9px; }
+  .sum-card ul { list-style: none; }
+  .sum-card li { display: flex; gap: 9px; font-size: 14px; color: var(--muted); padding: 6px 0; line-height: 1.55; }
+  .sum-card li svg { flex: none; margin-top: 3px; }
+  .sum-card li b { color: var(--ink); }
+  footer { max-width: 1080px; margin: 0 auto; padding: 40px 24px 48px; color: var(--muted-dark); font-size: 13px; text-align: center; }
+  footer .rule { height: 1px; background: var(--line-soft); margin-bottom: 22px; }
+</style>
+</head>
+<body>
+
+<div class="demo-banner"><strong>Demo &mdash; Concept Fix</strong> &mdash; prepared for Isaure Courcenet &middot; 12 December 2026</div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark">I</div>
+    <div><b>Initiativ</b><span>EU carbon allowances &middot; Paris</span></div>
+  </div>
+  <div class="pill">Article link fix &middot; Demo</div>
+</header>
+
+<section class="hero">
+  <div class="kicker">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    Prepared for Isaure Courcenet, Co-Founder &amp; CEO &middot; 12 December 2026
+  </div>
+  <h1>Your ESMA article link is missing its first letter &mdash; <em>&ldquo;nside&rdquo;</em> instead of <em>&ldquo;inside&rdquo;</em>.</h1>
+  <p class="lead">On <b>initiativ.io</b>, the newsroom article &ldquo;Inside ESMA&rsquo;s tokenisation workshop&hellip;&rdquo; lives at a slug that starts with <b>&ldquo;nside&rdquo;</b> &mdash; the correctly-spelled address returns a <b>404</b>. Anyone typing or sharing the real URL hits a dead page, and the footer still says <b>&copy; 2025</b>. The fix below corrects the slug, adds a redirect from the old one, and updates the footer.</p>
+  <div class="meta">
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Found live in the page source</span>
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Correct slug returns 404</span>
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> No live site changed</span>
+  </div>
+</section>
+
+<!-- BEFORE -->
+<section class="section">
+  <div class="section-head"><span class="tag tag-before">Before</span><h2>As it is live today</h2></div>
+  <p class="section-sub">The article card on initiativ.io, exactly as it is published &mdash; one missing letter in the link, and a stale footer.</p>
+  <div class="card card-before">
+    <div class="card-head"><b>initiativ.io &middot; Newsroom article</b><span class="mini">Verified live 12 December 2026</span></div>
+    <div class="card-body">
+      <div class="article-card">
+        <div class="eyebrow">Articles</div>
+        <h3>Inside ESMA&rsquo;s tokenisation workshop: What Europe needs to move from experimentation to scale</h3>
+        <p>The title is right. The link underneath it is not &mdash; the slug drops the first letter of &ldquo;inside&rdquo;.</p>
+        <div class="slug-box">
+          <span class="lbl">Live URL &mdash; as published</span>
+          <span class="slug-bad">initiativ.io/articles/<span class="missing">?</span>nside-esmas-tokenisation-workshop-what-europe-needs-to-move-from-experimentation-to-scale</span>
+        </div>
+        <div class="slug-box">
+          <span class="lbl">Correctly-spelled URL &mdash; what visitors expect</span>
+          <span class="slug-bad">initiativ.io/articles/inside-esmas-tokenisation-workshop-what-europe-needs-to-move-from-experimentation-to-scale</span>
+        </div>
+        <span class="status-pill status-bad"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6"/><path d="M9 9l6 6"/></svg> Correct URL returns 404 &mdash; page not found</span>
+      </div>
+      <div class="footer-strip bad">
+        <div class="f-copy">Site footer, live today: <b>&copy; 2025 Initiativ</b></div>
+        <span class="status-pill status-bad">Stale &mdash; a year out of date</span>
+      </div>
+      <div class="issues">
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>
+          <div><b>Broken sharing</b><span>Anyone who types or pastes the correctly-spelled article address lands on a 404 instead of the article.</span></div>
+        </div>
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></div>
+          <div><b>Search &amp; credibility</b><span>A mistyped slug weakens the article&rsquo;s search listing and looks unfinished right after a &euro;4M seed round (2 Dec 2026).</span></div>
+        </div>
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div><b>Stale footer</b><span>&ldquo;&copy; 2025 Initiativ&rdquo; is still showing in December 2026 &mdash; a small detail that signals a site nobody maintains.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AFTER -->
+<section class="section">
+  <div class="section-head"><span class="tag tag-after">After &mdash; the demo fix</span><h2>The same article, linked correctly</h2></div>
+  <p class="section-sub">Same article, same title &mdash; the slug is spelled correctly, the old mistyped link redirects to it, and the footer is current.</p>
+  <div class="card card-after">
+    <div class="card-head">
+      <b>initiativ.io &middot; Newsroom article &mdash; fixed</b>
+      <span class="status-pill status-good"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Link works</span>
+    </div>
+    <div class="card-body">
+      <div class="article-card">
+        <div class="eyebrow">Articles</div>
+        <h3>Inside ESMA&rsquo;s tokenisation workshop: What Europe needs to move from experimentation to scale</h3>
+        <p>Same article, same title &mdash; now at the address every reader would expect.</p>
+        <div class="slug-box">
+          <span class="lbl">Corrected URL</span>
+          <span class="slug-good">initiativ.io/articles/<span class="fixed">i</span>nside-esmas-tokenisation-workshop-what-europe-needs-to-move-from-experimentation-to-scale</span>
+        </div>
+        <div class="slug-box">
+          <span class="lbl">Old mistyped URL</span>
+          <span class="slug-good">initiativ.io/articles/nside-esmas-&hellip; &nbsp;&rarr;&nbsp; 301 redirect to the corrected URL</span>
+        </div>
+        <span class="status-pill status-good"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Correct URL loads the article &mdash; old link keeps working via redirect</span>
+      </div>
+      <div class="footer-strip good">
+        <div class="f-copy">Site footer, after the fix: <b>&copy; 2026 Initiativ</b></div>
+        <span class="status-pill status-good">Current</span>
+      </div>
+      <div class="issues">
+        <div class="issue good">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <div><b>Slug corrected</b><span>&ldquo;inside&rdquo; spelled in full &mdash; the article is reachable at the natural address.</span></div>
+        </div>
+        <div class="issue good">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></svg></div>
+          <div><b>301 redirect added</b><span>Any existing link or bookmark to the old &ldquo;nside&rdquo; address still lands on the article &mdash; no link equity lost.</span></div>
+        </div>
+        <div class="issue good">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div><b>Footer updated</b><span>&ldquo;&copy; 2026 Initiativ&rdquo; &mdash; the site reads as maintained.</span></div>
+        </div>
+      </div>
+      <div class="footnote">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14l-3-3"/></svg>
+        <div><b>Honest note:</b> the article title and text are unchanged &mdash; only the address and the footer year are fixed. The fix is a few minutes of work; the demo shows exactly how it looks when done.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section class="section">
+  <div class="section-head"><h2>Summary</h2></div>
+  <p class="section-sub">What changed &mdash; and what didn&rsquo;t.</p>
+  <div class="summary-grid">
+    <div class="sum-card">
+      <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Changed</h3>
+      <ul>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Slug corrected</b> &mdash; &ldquo;nside&rdquo; becomes &ldquo;inside&rdquo; on the ESMA article.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>301 redirect</b> &mdash; the old mistyped URL forwards to the corrected one.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Footer year</b> &mdash; &copy; 2025 becomes &copy; 2026.</span></li>
+      </ul>
+    </div>
+    <div class="sum-card">
+      <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg> Unchanged</h3>
+      <ul>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Same article</b> &mdash; same title, same text, same design.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>No rebrand</b> &mdash; same name, same product (InEx), same claims.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Nothing invented</b> &mdash; only the verified slug and footer issues are shown.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="rule"></div>
+  This is a free-sample concept demo prepared by Shamsul Haq (Flask + React Web Developer) for Initiativ, Paris. Nothing on this page is live on initiativ.io, and nothing has been sent to the business. Demo date: 12 December 2026.
+</footer>
+
+</body>
+</html>
