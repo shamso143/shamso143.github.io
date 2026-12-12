@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sci2sci — Lab Data Blog Fix Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --teal: #14b8a6; --teal-soft: #5eead4; --teal-deep: #0d9488;
+    --mint: #a7f3d0; --mint-deep: #10b981;
+    --bg: #081014; --panel: #0e1a20; --panel-2: #132228; --panel-3: #1a2f37;
+    --ink: #eef6f4; --muted: #9db4b0; --muted-dark: #647d7a;
+    --line: rgba(20,184,166,.4); --line-soft: rgba(255,255,255,.09);
+    --green: #4ade80; --green-bg: rgba(74,222,128,.10); --green-line: rgba(74,222,128,.45);
+    --red: #f87171; --red-bg: rgba(248,113,113,.10); --red-line: rgba(248,113,113,.45);
+    --amber: #fbbf24; --amber-bg: rgba(251,191,36,.10); --amber-line: rgba(251,191,36,.45);
+    --radius: 16px;
+  }
+  body { font-family: 'Inter', Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  a { color: var(--teal-soft); }
+  /* --- DEMO banner --- */
+  .demo-banner { background: linear-gradient(90deg, #0d9488, #14b8a6, #0d9488); color: #fff; text-align: center; padding: 13px 20px; font-size: 14px; letter-spacing: .03em; border-bottom: 2px solid #a7f3d0; }
+  .demo-banner strong { text-transform: uppercase; letter-spacing: .08em; }
+  /* --- Top bar --- */
+  .topbar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 28px; background: rgba(8,16,20,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line-soft); }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .mark { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: linear-gradient(135deg, #14b8a6, #0d9488); color: #fff; font-weight: 800; font-size: 18px; box-shadow: 0 6px 18px rgba(20,184,166,.45); }
+  .brand b { font-size: 17px; letter-spacing: .02em; display: block; line-height: 1.15; }
+  .brand span { font-size: 12px; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; }
+  .topbar .pill { font-size: 12px; font-weight: 600; color: var(--teal-soft); border: 1px solid var(--line); background: rgba(20,184,166,.10); padding: 6px 12px; border-radius: 999px; }
+  /* --- Hero --- */
+  .hero { max-width: 1080px; margin: 0 auto; padding: 56px 24px 8px; }
+  .hero .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--teal-soft); border: 1px solid var(--line); background: rgba(20,184,166,.08); padding: 7px 14px; border-radius: 999px; margin-bottom: 20px; }
+  .hero h1 { font-size: 44px; line-height: 1.12; font-weight: 800; letter-spacing: -.02em; max-width: 840px; }
+  .hero h1 em { font-style: normal; color: var(--teal-soft); }
+  .hero p.lead { margin-top: 16px; font-size: 17px; color: var(--muted); max-width: 800px; }
+  .hero p.lead b { color: var(--ink); }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .meta .chip { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); background: var(--panel); border: 1px solid var(--line-soft); padding: 8px 13px; border-radius: 999px; }
+  .meta .chip svg { flex: none; }
+  /* --- Sections --- */
+  .section { max-width: 1080px; margin: 0 auto; padding: 34px 24px 8px; }
+  .section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .section-head .tag { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 6px 11px; border-radius: 8px; }
+  .tag-before { color: var(--red); background: var(--red-bg); border: 1px solid var(--red-line); }
+  .tag-after { color: var(--green); background: var(--green-bg); border: 1px solid var(--green-line); }
+  .section-head h2 { font-size: 24px; font-weight: 800; letter-spacing: -.01em; }
+  .section-sub { color: var(--muted); font-size: 15px; margin-bottom: 18px; max-width: 840px; }
+  .card { background: var(--panel); border: 1px solid var(--line-soft); border-radius: var(--radius); overflow: hidden; }
+  .card-before { border-color: var(--red-line); }
+  .card-after { border-color: var(--green-line); }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line-soft); background: var(--panel-2); }
+  .card-head b { font-size: 15px; }
+  .card-head .mini { font-size: 12px; color: var(--muted); }
+  .card-body { padding: 20px; }
+  /* --- Blog posts --- */
+  .posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .post { position: relative; background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 14px; padding: 20px; overflow: hidden; display: flex; flex-direction: column; }
+  .post.stale { border-color: var(--red-line); }
+  .post.fresh { border-color: var(--green-line); }
+  .ribbon { position: absolute; top: 14px; right: -34px; transform: rotate(38deg); background: var(--red); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 5px 38px; box-shadow: 0 4px 12px rgba(248,113,113,.4); }
+  .ribbon.fresh { background: var(--mint-deep); color: #fff; box-shadow: 0 4px 12px rgba(16,185,129,.35); }
+  .ribbon.plan { background: var(--amber); color: #081014; box-shadow: 0 4px 12px rgba(251,191,36,.35); }
+  .post .p-meta { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .post .p-meta span { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--panel-3); border: 1px solid var(--line-soft); padding: 4px 9px; border-radius: 999px; }
+  .post h3 { font-size: 17px; line-height: 1.4; margin-bottom: 8px; }
+  .post p { font-size: 13.5px; color: var(--muted); }
+  .post .p-author { margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+  .post .p-date { margin-top: 4px; font-size: 12.5px; color: var(--muted-dark); font-family: 'JetBrains Mono', monospace; }
+  .post.stale h3, .post.stale p { opacity: .6; }
+  .post .p-foot { margin-top: auto; padding-top: 14px; }
+  .issues { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 16px; }
+  .issue { display: flex; gap: 11px; background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 12px; padding: 14px 15px; }
+  .issue .ic { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--red-bg); color: var(--red); }
+  .issue.good .ic { background: var(--green-bg); color: var(--green); }
+  .issue.warn .ic { background: var(--amber-bg); color: var(--amber); }
+  .issue b { display: block; font-size: 14px; margin-bottom: 2px; }
+  .issue span { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .verified-badge { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; color: var(--green); background: var(--green-bg); border: 1px solid var(--green-line); padding: 6px 11px; border-radius: 999px; }
+  .footnote { margin-top: 16px; padding: 14px 16px; background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 12px; font-size: 13.5px; color: var(--muted); display: flex; gap: 10px; align-items: flex-start; }
+  .footnote svg { flex: none; margin-top: 2px; color: var(--green); }
+  .footnote b { color: var(--ink); }
+  /* --- Footer mock --- */
+  .foot-mock { border: 1px solid var(--line-soft); border-radius: 12px; overflow: hidden; margin-top: 14px; }
+  .foot-mock .fm-head { padding: 12px 16px; background: var(--panel-2); border-bottom: 1px solid var(--line-soft); font-size: 13px; font-weight: 700; }
+  .foot-mock .fm-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; padding: 18px 20px; background: var(--panel); }
+  .foot-mock h4 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--teal-soft); margin-bottom: 8px; }
+  .foot-mock p, .foot-mock li { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+  .foot-mock ul { list-style: none; }
+  .foot-mock a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+  .ph { display: inline-block; background: var(--amber-bg); border: 1px dashed var(--amber-line); color: var(--amber); font-size: 12.5px; font-weight: 600; padding: 2px 8px; border-radius: 6px; }
+  /* --- Summary --- */
+  .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .summary-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 32px; } }
+  .sum-card { background: var(--panel); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 20px; }
+  .sum-card h3 { font-size: 15px; margin-bottom: 12px; display: flex; align-items: center; gap: 9px; }
+  .sum-card ul { list-style: none; }
+  .sum-card li { display: flex; gap: 9px; font-size: 14px; color: var(--muted); padding: 6px 0; line-height: 1.55; }
+  .sum-card li svg { flex: none; margin-top: 3px; }
+  .sum-card li b { color: var(--ink); }
+  footer { max-width: 1080px; margin: 0 auto; padding: 40px 24px 48px; color: var(--muted-dark); font-size: 13px; text-align: center; }
+  footer .rule { height: 1px; background: var(--line-soft); margin-bottom: 22px; }
+</style>
+</head>
+<body>
+
+<div class="demo-banner"><strong>Demo / Concept Fix</strong> — this page is a free-sample demo made to show one fix. It is <u>not</u> the business&rsquo;s live site.</div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark">s2</div>
+    <div><b>sci2sci</b><span>AI for biotech &amp; pharma data</span></div>
+  </div>
+  <div class="pill">Lab Data Blog fix &middot; Demo</div>
+</header>
+
+<section class="hero">
+  <div class="kicker">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    Prepared for sci2sci &middot; 12 December 2026
+  </div>
+  <h1>Your blog&rsquo;s newest post is <em>16 months old</em> &mdash; and the footer has no company address.</h1>
+  <p class="lead">On <b>sci2sci.com</b>, the &ldquo;Lab Data Blog&rdquo; stops at <b>20 Aug 2025</b> &mdash; only 4 posts, June to August 2025, then silence. Meanwhile the footer still says <b>&ldquo;&copy; 2025 sci2sci&rdquo;</b> and carries no company address and no Impressum / Imprint link &mdash; only Privacy and Cookies. For a biotech AI company selling trust to pharma teams, a silent blog and missing company details quietly cost credibility. The fix below rebuilds the blog as a fresh, complete section and adds a proper footer &mdash; using your real posts, your real titles, your real dates.</p>
+  <div class="meta">
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Blog verified live 12 Dec 2026</span>
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Newest post: 20 Aug 2025</span>
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> No live site changed</span>
+  </div>
+</section>
+
+<!-- BEFORE -->
+<section class="section">
+  <div class="section-head"><span class="tag tag-before">Before</span><h2>As it is live today</h2></div>
+  <p class="section-sub">The &ldquo;Lab Data Blog&rdquo; on sci2sci.com/blog, exactly as visitors see it &mdash; and the footer underneath it.</p>
+  <div class="card card-before">
+    <div class="card-head"><b>sci2sci.com/blog &middot; Lab Data Blog</b><span class="mini">Verified live 12 December 2026</span></div>
+    <div class="card-body">
+      <div class="posts">
+        <div class="post stale">
+          <div class="ribbon">16 months old</div>
+          <div class="p-meta"><span>Data Management</span><span>Life Sciences</span></div>
+          <h3>What a scientist could learn from an engineer</h3>
+          <p>Can we make data collaboration-ready applying lessons from software development?</p>
+          <div class="p-foot"><div class="p-author">Angelina, CEO at sci2sci</div><div class="p-date">Aug 20, 2025</div></div>
+        </div>
+        <div class="post stale">
+          <div class="ribbon">16 months old</div>
+          <div class="p-meta"><span>AI</span><span>Data management</span></div>
+          <h3>Beyond chats &mdash; LLMs as data management assistants</h3>
+          <p>Can AI help in making data &ldquo;AI-ready&rdquo;? Yes, but there are nuances to it.</p>
+          <div class="p-foot"><div class="p-author">Angelina, CEO at sci2sci</div><div class="p-date">Jul 24, 2025</div></div>
+        </div>
+        <div class="post stale">
+          <div class="ribbon">16 months old</div>
+          <div class="p-meta"><span>AI</span><span>Knowledge management</span></div>
+          <h3>Data and knowledge management in the LLM era</h3>
+          <p>LLMs and research data integration: what we learned working with life-sciences data.</p>
+          <div class="p-foot"><div class="p-author">Angelina, CEO at sci2sci</div><div class="p-date">Jul 10, 2025</div></div>
+        </div>
+        <div class="post stale">
+          <div class="ribbon">16 months old</div>
+          <div class="p-meta"><span>Data Management</span><span>Life Sciences</span></div>
+          <h3>Why biopharma data is different</h3>
+          <p>For the last 4 years I&rsquo;ve been working on life sciences data management. This letter shares what we&rsquo;ve learned about bounded vs unbounded domains and why Office tools persist in scientific workflows.</p>
+          <div class="p-foot"><div class="p-author">Angelina, CEO at sci2sci</div><div class="p-date">Jun 24, 2025</div></div>
+        </div>
+      </div>
+      <div class="issues">
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></div>
+          <div><b>Silent since August 2025</b><span>4 posts in total, June&ndash;August 2025 &mdash; nothing since. A pharma buyer checking the blog sees a project that stopped.</span></div>
+        </div>
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <div><b>Footer says &ldquo;&copy; 2025&rdquo;</b><span>Even the copyright year is a year behind &mdash; another small sign the site is not being maintained.</span></div>
+        </div>
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <div><b>No address, no Impressum</b><span>The homepage HTML carries no company address or country anywhere, and no Impressum / Imprint link &mdash; only Privacy and Cookies.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AFTER -->
+<section class="section">
+  <div class="section-head"><span class="tag tag-after">After &mdash; the demo fix</span><h2>The same blog, fresh and complete</h2></div>
+  <p class="section-sub">Your real posts, real titles and real dates &mdash; rebuilt as a polished, active section, with a fresh lead post slot ready for your next article and a footer that shows the company properly.</p>
+  <div class="card card-after">
+    <div class="card-head">
+      <b>sci2sci.com/blog &middot; Lab Data Blog &mdash; rebuilt</b>
+      <span class="verified-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Real posts &middot; real dates</span>
+    </div>
+    <div class="card-body">
+      <div class="posts">
+        <div class="post fresh">
+          <div class="ribbon plan">Next post &mdash; planned</div>
+          <div class="p-meta"><span>AI</span><span>Data management</span></div>
+          <h3>Your next Lab Data post goes here</h3>
+          <p>A fresh lead article at the top of the blog is what turns a silent archive into a living product. One new post from your team &mdash; on VectorCat or Integrity Cortex &mdash; fills this slot.</p>
+          <div class="p-foot"><div class="p-author">Add your author name here</div><div class="p-date">Dec 2026</div></div>
+        </div>
+        <div class="post fresh">
+          <div class="ribbon fresh">Latest</div>
+          <div class="p-meta"><span>Data Management</span><span>Life Sciences</span></div>
+          <h3>What a scientist could learn from an engineer</h3>
+          <p>Can we make data collaboration-ready applying lessons from software development?</p>
+          <div class="p-foot"><div class="p-author">Angelina, CEO at sci2sci</div><div class="p-date">Aug 20, 2025</div></div>
+        </div>
+        <div class="post fresh">
+          <div class="ribbon fresh">Live</div>
+          <div class="p-meta"><span>AI</span><span>Data management</span></div>
+          <h3>Beyond chats &mdash; LLMs as data management assistants</h3>
+          <p>Can AI help in making data &ldquo;AI-ready&rdquo;? Yes, but there are nuances to it.</p>
+          <div class="p-foot"><div class="p-author">Angelina, CEO at sci2sci</div><div class="p-date">Jul 24, 2025</div></div>
+        </div>
+        <div class="post fresh">
+          <div class="ribbon fresh">Live</div>
+          <div class="p-meta"><span>AI</span><span>Knowledge management</span></div>
+          <h3>Data and knowledge management in the LLM era</h3>
+          <p>LLMs and research data integration: what we learned working with life-sciences data.</p>
+          <div class="p-foot"><div class="p-author">Angelina, CEO at sci2sci</div><div class="p-date">Jul 10, 2025</div></div>
+        </div>
+        <div class="post fresh">
+          <div class="ribbon fresh">Live</div>
+          <div class="p-meta"><span>Data Management</span><span>Life Sciences</span></div>
+          <h3>Why biopharma data is different</h3>
+          <p>For the last 4 years I&rsquo;ve been working on life sciences data management. This letter shares what we&rsquo;ve learned about bounded vs unbounded domains and why Office tools persist in scientific workflows.</p>
+          <div class="p-foot"><div class="p-author">Angelina, CEO at sci2sci</div><div class="p-date">Jun 24, 2025</div></div>
+        </div>
+      </div>
+      <div class="footnote">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14l-3-3"/></svg>
+        <div><b>Honest note:</b> all four post titles, summaries, tags, authors and dates are sci2sci&rsquo;s own live values from sci2sci.com/blog (verified 12 Dec 2026). Only the lead card is a clearly marked placeholder for your next post &mdash; no post title has been invented.</div>
+      </div>
+
+      <div class="foot-mock">
+        <div class="fm-head">Footer &mdash; rebuilt (concept)</div>
+        <div class="fm-cols">
+          <div>
+            <h4>sci2sci</h4>
+            <p>AI-driven data management for biotech &amp; pharma.<br>VectorCat &middot; Integrity Cortex</p>
+          </div>
+          <div>
+            <h4>Company</h4>
+            <p><span class="ph">Add your address here</span><br><span class="ph">Add your country here</span><br><span class="ph">Add your registration details here</span></p>
+          </div>
+          <div>
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Cookies</a></li>
+              <li><a href="#">Impressum / Imprint</a> <span class="ph">add page</span></li>
+              <li>&copy; 2026 sci2sci. All rights reserved.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footnote">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg>
+        <div><b>Honest note:</b> no address or country is shown on the live site, so no address is shown here either &mdash; the placeholders are marked &ldquo;add your details here&rdquo; for the sci2sci team to fill in. The copyright year is updated to 2026 and an Impressum / Imprint link is added to the footer.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section class="section">
+  <div class="section-head"><h2>Summary</h2></div>
+  <p class="section-sub">What changed &mdash; and what didn&rsquo;t.</p>
+  <div class="summary-grid">
+    <div class="sum-card">
+      <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Changed</h3>
+      <ul>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Blog rebuilt as a fresh section</b> &mdash; lead slot ready for your next post, all four real posts polished with tags, author and date on every card.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Footer rebuilt</b> &mdash; company column with clearly marked address placeholders, Impressum / Imprint link added, copyright updated to 2026.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Stale look removed</b> &mdash; the &ldquo;16 months old&rdquo; reading is gone; the blog now reads as an active lab notebook.</span></li>
+      </ul>
+    </div>
+    <div class="sum-card">
+      <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg> Unchanged</h3>
+      <ul>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#5eead4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Same real posts</b> &mdash; all four titles, summaries, tags, authors and dates are sci2sci&rsquo;s own live values. Nothing invented.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#5eead4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>No address invented</b> &mdash; company country and address are unconfirmed, so the footer shows placeholders only.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#5eead4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>No rebrand</b> &mdash; same name, same products (VectorCat / Integrity Cortex), same claims. Only the blog and footer are fixed.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="rule"></div>
+  This is a free-sample concept demo prepared by Shamsul Haq (Flask + React Web Developer) for sci2sci. Nothing on this page is live on sci2sci.com, and nothing has been sent to the business. Demo date: 12 December 2026.
+</footer>
+
+</body>
+</html>
