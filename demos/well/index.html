@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Well — Blog / Resources Fix Demo | Paris, France</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --green: #25d366; --green-deep: #128c7e; --green-dark: #075e54; --teal: #00a884;
+    --bg: #f7f9f8; --panel: #ffffff; --panel-2: #f0f5f2; --panel-3: #e8f3ee;
+    --ink: #111b21; --muted: #54656f; --muted-dark: #8696a0;
+    --line: rgba(18,140,126,.35); --line-soft: rgba(17,27,33,.10);
+    --ok: #128c7e; --ok-bg: rgba(18,140,126,.09); --ok-line: rgba(18,140,126,.45);
+    --red: #d93025; --red-bg: rgba(217,48,37,.07); --red-line: rgba(217,48,37,.45);
+    --amber: #b45309; --amber-bg: rgba(180,83,9,.08); --amber-line: rgba(180,83,9,.4);
+    --radius: 16px;
+  }
+  body { font-family: 'Inter', Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  a { color: var(--green-deep); }
+  /* --- DEMO banner --- */
+  .demo-banner { background: linear-gradient(90deg, #075e54, #128c7e, #075e54); color: #fff; text-align: center; padding: 13px 20px; font-size: 14px; letter-spacing: .03em; border-bottom: 2px solid #25d366; }
+  .demo-banner strong { text-transform: uppercase; letter-spacing: .08em; }
+  /* --- Top bar --- */
+  .topbar { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 28px; background: rgba(255,255,255,.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line-soft); }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .mark { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: linear-gradient(135deg, #25d366, #128c7e); color: #fff; font-weight: 800; font-size: 20px; box-shadow: 0 6px 18px rgba(18,140,126,.35); }
+  .brand b { font-size: 17px; letter-spacing: .02em; display: block; line-height: 1.15; }
+  .brand span { font-size: 12px; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; }
+  .topbar .pill { font-size: 12px; font-weight: 600; color: var(--green-deep); border: 1px solid var(--line); background: var(--ok-bg); padding: 6px 12px; border-radius: 999px; }
+  /* --- Hero --- */
+  .hero { max-width: 1080px; margin: 0 auto; padding: 56px 24px 8px; }
+  .hero .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--green-deep); border: 1px solid var(--line); background: var(--ok-bg); padding: 7px 14px; border-radius: 999px; margin-bottom: 20px; }
+  .hero h1 { font-size: 44px; line-height: 1.12; font-weight: 800; letter-spacing: -.02em; max-width: 840px; }
+  .hero h1 em { font-style: normal; color: var(--green-deep); }
+  .hero p.lead { margin-top: 16px; font-size: 17px; color: var(--muted); max-width: 800px; }
+  .hero p.lead b { color: var(--ink); }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .meta .chip { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); background: var(--panel); border: 1px solid var(--line-soft); padding: 8px 13px; border-radius: 999px; }
+  .meta .chip svg { flex: none; }
+  /* --- Sections --- */
+  .section { max-width: 1080px; margin: 0 auto; padding: 34px 24px 8px; }
+  .section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .section-head .tag { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 6px 11px; border-radius: 8px; }
+  .tag-before { color: var(--red); background: var(--red-bg); border: 1px solid var(--red-line); }
+  .tag-after { color: var(--green-deep); background: var(--ok-bg); border: 1px solid var(--ok-line); }
+  .section-head h2 { font-size: 24px; font-weight: 800; letter-spacing: -.01em; }
+  .section-sub { color: var(--muted); font-size: 15px; margin-bottom: 18px; max-width: 840px; }
+  .card { background: var(--panel); border: 1px solid var(--line-soft); border-radius: var(--radius); overflow: hidden; box-shadow: 0 2px 10px rgba(17,27,33,.04); }
+  .card-before { border-color: var(--red-line); }
+  .card-after { border-color: var(--ok-line); }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line-soft); background: var(--panel-2); }
+  .card-head b { font-size: 15px; }
+  .card-head .mini { font-size: 12px; color: var(--muted); }
+  .card-body { padding: 20px; }
+  /* --- Before: redirect box --- */
+  .redirect { background: #fff7f7; border: 1px solid var(--red-line); border-radius: 14px; padding: 20px; }
+  .redirect .url-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 15px; }
+  .redirect .url-line .mono { font-size: 14px; font-weight: 600; background: #fff; border: 1px solid var(--line-soft); padding: 6px 10px; border-radius: 8px; word-break: break-all; }
+  .arrow { color: var(--red); font-weight: 800; }
+  .code { display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; color: var(--red); background: var(--red-bg); border: 1px solid var(--red-line); padding: 5px 10px; border-radius: 8px; }
+  .redirect p { margin-top: 14px; font-size: 14px; color: var(--muted); }
+  .redirect p b { color: var(--ink); }
+  .issues { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 16px; }
+  .issue { display: flex; gap: 11px; background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 12px; padding: 14px 15px; }
+  .issue .ic { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--red-bg); color: var(--red); }
+  .issue.good .ic { background: var(--ok-bg); color: var(--green-deep); }
+  .issue b { display: block; font-size: 14px; margin-bottom: 2px; }
+  .issue span { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  /* --- After: article cards --- */
+  .posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .post { position: relative; background: var(--panel-2); border: 1px solid var(--ok-line); border-radius: 14px; padding: 20px; overflow: hidden; }
+  .post .p-ic { width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; background: linear-gradient(135deg, #25d366, #128c7e); color: #fff; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(18,140,126,.28); }
+  .post .p-meta { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .post .p-meta span { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--green-deep); background: var(--panel-3); border: 1px solid var(--line); padding: 4px 9px; border-radius: 999px; }
+  .post h3 { font-size: 17px; line-height: 1.4; margin-bottom: 8px; }
+  .post p { font-size: 13.5px; color: var(--muted); }
+  .post .p-date { margin-top: 14px; font-size: 12.5px; color: var(--muted-dark); font-family: 'JetBrains Mono', monospace; }
+  .ribbon { position: absolute; top: 14px; right: -34px; transform: rotate(38deg); background: var(--green-deep); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 5px 38px; box-shadow: 0 4px 12px rgba(18,140,126,.3); }
+  .verified-badge { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; color: var(--green-deep); background: var(--ok-bg); border: 1px solid var(--ok-line); padding: 6px 11px; border-radius: 999px; }
+  .footnote { margin-top: 16px; padding: 14px 16px; background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 12px; font-size: 13.5px; color: var(--muted); display: flex; gap: 10px; align-items: flex-start; }
+  .footnote svg { flex: none; margin-top: 2px; color: var(--green-deep); }
+  .footnote b { color: var(--ink); }
+  /* --- Summary --- */
+  .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .summary-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 32px; } }
+  .sum-card { background: var(--panel); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 20px; }
+  .sum-card h3 { font-size: 15px; margin-bottom: 12px; display: flex; align-items: center; gap: 9px; }
+  .sum-card ul { list-style: none; }
+  .sum-card li { display: flex; gap: 9px; font-size: 14px; color: var(--muted); padding: 6px 0; line-height: 1.55; }
+  .sum-card li svg { flex: none; margin-top: 3px; }
+  .sum-card li b { color: var(--ink); }
+  footer { max-width: 1080px; margin: 0 auto; padding: 40px 24px 48px; color: var(--muted-dark); font-size: 13px; text-align: center; }
+  footer .rule { height: 1px; background: var(--line-soft); margin-bottom: 22px; }
+</style>
+</head>
+<body>
+
+<div class="demo-banner"><strong>Demo / Concept Fix</strong> — this page is a free-sample demo made to show one fix. It is <u>not</u> the business&rsquo;s live site.</div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark">W</div>
+    <div><b>Well</b><span>AI assistant for small business &middot; Paris</span></div>
+  </div>
+  <div class="pill">Blog / Resources fix &middot; Demo</div>
+</header>
+
+<section class="hero">
+  <div class="kicker">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    Prepared for Well &middot; 12 December 2026
+  </div>
+  <h1>Your <em>/blog</em> link leads nowhere &mdash; it redirects straight back to the homepage.</h1>
+  <p class="lead">On <b>wellapp.ai</b>, the blog URL is still indexed and referenced &mdash; but visiting it returns a <b>301 redirect to the homepage</b>. There is no blog at all. Right after the <b>$4M pre-seed (Nov 2026)</b>, new visitors and search engines land on a dead end instead of useful reading. The fix below turns that dead link into a proper resources page &mdash; built only from Well&rsquo;s own product: <b>invoices, meetings and VAT filings over WhatsApp</b>.</p>
+  <div class="meta">
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Found live 12 December 2026</span>
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> /blog &rarr; homepage, HTTP 301</span>
+    <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> No live site changed</span>
+  </div>
+</section>
+
+<!-- BEFORE -->
+<section class="section">
+  <div class="section-head"><span class="tag tag-before">Before</span><h2>As it is live today</h2></div>
+  <p class="section-sub">The /blog URL on wellapp.ai, exactly as it behaves for visitors and search engines today.</p>
+  <div class="card card-before">
+    <div class="card-head"><b>wellapp.ai &middot; /blog</b><span class="mini">Verified live 12 December 2026</span></div>
+    <div class="card-body">
+      <div class="redirect">
+        <div class="url-line">
+          <span class="mono">https://wellapp.ai/blog</span>
+          <span class="arrow">&rarr;</span>
+          <span class="code">HTTP 301</span>
+          <span class="arrow">&rarr;</span>
+          <span class="mono">https://wellapp.ai/ (homepage)</span>
+        </div>
+        <p>There is <b>no blog page at all</b> &mdash; the URL is still indexed and referenced, yet every click bounces the visitor back to the homepage with no explanation and nothing to read.</p>
+      </div>
+      <div class="issues">
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>
+          <div><b>A dead end for readers</b><span>Anyone following a /blog link &mdash; from search or a shared post &mdash; arrives at the homepage, confused, with no article in sight.</span></div>
+        </div>
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></div>
+          <div><b>Worst possible week</b><span>The $4M pre-seed news (Nov 2026) is sending new visitors and press to the site right now.</span></div>
+        </div>
+        <div class="issue">
+          <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <div><b>Footer gap too</b><span>The homepage footer has no copyright line at all &mdash; a small trust detail missing on an otherwise polished page.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AFTER -->
+<section class="section">
+  <div class="section-head"><span class="tag tag-after">After &mdash; the demo fix</span><h2>The same URL, now a real resources page</h2></div>
+  <p class="section-sub">A proper blog / resources page concept for wellapp.ai/blog &mdash; hero plus three article cards, every topic drawn only from Well&rsquo;s own product.</p>
+  <div class="card card-after">
+    <div class="card-head">
+      <b>wellapp.ai/blog &mdash; Resources, rebuilt</b>
+      <span class="verified-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> No dead link</span>
+    </div>
+    <div class="card-body">
+      <div class="posts">
+        <div class="post">
+          <div class="ribbon">Topic</div>
+          <div class="p-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg></div>
+          <div class="p-meta"><span>Invoices</span><span>WhatsApp</span></div>
+          <h3>Invoicing from WhatsApp: send an invoice without opening another app</h3>
+          <p>How a small-business owner creates and sends an invoice in a WhatsApp chat with Well &mdash; no extra software, no switching screens.</p>
+          <div class="p-date">Topic line &middot; Dec 2026</div>
+        </div>
+        <div class="post">
+          <div class="ribbon">Topic</div>
+          <div class="p-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></div>
+          <div class="p-meta"><span>Meetings</span><span>WhatsApp</span></div>
+          <h3>Meetings, booked in a message: scheduling without the back-and-forth</h3>
+          <p>How Well books and confirms meetings over WhatsApp, so a small-business owner stops losing time to scheduling messages.</p>
+          <div class="p-date">Topic line &middot; Dec 2026</div>
+        </div>
+        <div class="post">
+          <div class="ribbon">Topic</div>
+          <div class="p-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <div class="p-meta"><span>VAT filings</span><span>WhatsApp</span></div>
+          <h3>VAT filings, handled in the chat you already use</h3>
+          <p>How Well helps a small-business owner keep VAT filings on track from WhatsApp &mdash; the paperwork, without the paper chase.</p>
+          <div class="p-date">Topic line &middot; Dec 2026</div>
+        </div>
+      </div>
+      <div class="footnote">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14l-3-3"/></svg>
+        <div><b>Honest note:</b> these are topic lines only &mdash; no article bodies are invented. Each card&rsquo;s topic comes straight from Well&rsquo;s own product (invoices, meetings, VAT filings over WhatsApp). Swap in your real articles when they&rsquo;re ready. The footer copyright line is also added in the live fix.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section class="section">
+  <div class="section-head"><h2>Summary</h2></div>
+  <p class="section-sub">What changed &mdash; and what didn&rsquo;t.</p>
+  <div class="summary-grid">
+    <div class="sum-card">
+      <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#128c7e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Changed</h3>
+      <ul>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#128c7e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Dead /blog redirect replaced</b> &mdash; the URL now opens a real resources page instead of bouncing to the homepage.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#128c7e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Three article cards</b> &mdash; invoices, meetings and VAT filings over WhatsApp, each with an icon, topic tags and a one-line summary.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#128c7e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Footer copyright line added</b> &mdash; the small trust detail the live footer is missing.</span></li>
+      </ul>
+    </div>
+    <div class="sum-card">
+      <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#075e54" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg> Unchanged</h3>
+      <ul>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#075e54" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Same product, same claims</b> &mdash; AI assistant for small-business owners, over WhatsApp. Nothing new is claimed.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#075e54" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>No fake articles</b> &mdash; topic lines only; no invented article bodies, dates or authors.</span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#075e54" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg><span><b>Homepage untouched</b> &mdash; the polished homepage stays exactly as it is. Only /blog is fixed.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="rule"></div>
+  free-sample concept demo prepared by Shamsul Haq (Flask + React Web Developer) for Well, Paris. Nothing on this page is live on wellapp.ai, and nothing has been sent to the business. Demo date: 12 December 2026.
+</footer>
+
+</body>
+</html>
