@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BrightStudio — Business Showcase Demo</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Segoe UI',Arial,sans-serif;color:#201a2e;background:#fff;line-height:1.6}
+a{text-decoration:none;color:inherit}.wrap{max-width:1140px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#ffffffee;backdrop-filter:blur(8px);z-index:9;box-shadow:0 2px 14px rgba(32,26,46,.08)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.logo{font-size:23px;font-weight:800}.logo span{color:#7c3aed}
+nav a{margin-left:26px;font-size:15px;font-weight:600}nav a:hover{color:#7c3aed}
+.btn{display:inline-block;background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff;font-weight:700;padding:12px 27px;border-radius:30px}
+.btn.ghost{background:#fff;color:#201a2e;border:2px solid #e5e0f2}
+.hero{text-align:center;padding:88px 0 70px;background:radial-gradient(700px 340px at 50% -60px,#ede9fe,transparent)}
+.pill{display:inline-block;background:#ede9fe;color:#6d28d9;font-weight:700;font-size:13px;padding:6px 16px;border-radius:20px;margin-bottom:20px}
+.hero h1{font-size:48px;line-height:1.14;max-width:760px;margin:auto}
+.hero h1 span{background:linear-gradient(90deg,#7c3aed,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:600px;margin:20px auto 30px;color:#5b5470;font-size:17px}
+section{padding:66px 0}.tag{color:#7c3aed;font-weight:800;letter-spacing:2px;font-size:13px;text-transform:uppercase;text-align:center}
+h2{font-size:33px;text-align:center;margin:8px 0 12px}.sub{text-align:center;color:#5b5470;max-width:600px;margin:0 auto 38px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.work{border-radius:18px;overflow:hidden;box-shadow:0 8px 26px rgba(32,26,46,.10)}
+.thumb{height:190px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:21px;font-weight:800;text-align:center;padding:16px}
+.work .body{padding:20px;background:#fff}.work h3{font-size:18px}.work p{color:#5b5470;font-size:14.5px}
+.chip{display:inline-block;background:#f3f0ff;color:#6d28d9;font-size:12px;font-weight:700;padding:3px 11px;border-radius:16px;margin-top:10px}
+.card{background:#faf9fd;border:1px solid #eee9fa;border-radius:16px;padding:28px;text-align:center}
+.icon{width:56px;height:56px;margin:auto;border-radius:16px;background:linear-gradient(135deg,#7c3aed,#db2777);display:flex;align-items:center;justify-content:center}
+.card h3{margin:15px 0 8px}.card p{color:#5b5470;font-size:15px}
+.stats{background:#201a2e;color:#fff}.stats .grid{text-align:center}
+.stats b{font-size:38px;display:block;background:linear-gradient(90deg,#a78bfa,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{opacity:.85}
+.quote{background:#faf9fd;border-radius:16px;padding:28px;border:1px solid #eee9fa}
+.quote p{font-style:italic;color:#453e5c}.stars{color:#f59e0b;letter-spacing:3px}.quote b{display:block;margin-top:15px}
+.cta{text-align:center;background:linear-gradient(120deg,#7c3aed,#db2777);color:#fff;border-radius:20px;padding:52px 24px}
+footer{background:#201a2e;color:#c9c2dd;padding:42px 0 24px;font-size:14px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px}.copy{text-align:center;margin-top:28px;opacity:.7}
+@media(max-width:700px){.hero h1{font-size:34px}nav{display:none}}
+</style></head><body>
+<header><div class="wrap nav"><div class="logo">Bright<span>Studio</span></div>
+<nav><a href="#work">Our Work</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
+<a class="btn" href="#contact">Start a Project</a></div></header>
+
+<div class="hero"><div class="wrap"><div class="pill">★ Trusted by 300+ businesses</div>
+<h1>We Showcase Your Business <span>Beautifully</span> Online</h1>
+<p>BrightStudio designs modern showcase websites that present your work, your story and your services in the best possible light.</p>
+<a class="btn" href="#work">See Our Work</a> <a class="btn ghost" href="#contact">Get in Touch</a>
+</div></div>
+
+<section id="work"><div class="wrap"><div class="tag">Portfolio</div><h2>Recent Showcase Projects</h2>
+<p class="sub">A selection of websites we designed for growing brands.</p><div class="grid">
+<div class="work"><div class="thumb" style="background:linear-gradient(135deg,#0ea5e9,#2563eb)">☕ Café Aroma</div>
+<div class="body"><h3>Café Aroma Website</h3><p>Warm, inviting showcase with menu, gallery and online reservations.</p><span class="chip">Hospitality</span></div></div>
+<div class="work"><div class="thumb" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">🏋 FitLife Gym</div>
+<div class="body"><h3>FitLife Gym Website</h3><p>Bold design with class schedules, trainer profiles and membership plans.</p><span class="chip">Fitness</span></div></div>
+<div class="work"><div class="thumb" style="background:linear-gradient(135deg,#10b981,#0d9488)">🏡 GreenHome Realty</div>
+<div class="body"><h3>GreenHome Realty</h3><p>Elegant property showcase with search, listings and agent contact.</p><span class="chip">Real Estate</span></div></div>
+</div></div></section>
+
+<section id="services" style="background:#faf9fd"><div class="wrap"><div class="tag">What We Do</div><h2>Everything Your Brand Needs</h2>
+<p class="sub">Design, development and care — handled by one friendly team.</p><div class="grid">
+<div class="card"><div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 010 18M3 12h18"/></svg></div><h3>Showcase Websites</h3><p>Fast, responsive websites that present your business professionally.</p></div>
+<div class="card"><div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5L12 3z"/></svg></div><h3>Brand Identity</h3><p>Logos, colours and style guides that make your brand memorable.</p></div>
+<div class="card"><div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 19V9m6 10V5m6 14v-8m4 8H2"/></svg></div><h3>SEO &amp; Growth</h3><p>Be found on Google and turn searches into real enquiries.</p></div>
+<div class="card"><div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a9 9 0 11-3-6.7M21 4v5h-5"/></svg></div><h3>Ongoing Care</h3><p>Updates, backups and support so your site never lets you down.</p></div>
+</div></div></section>
+
+<section class="stats"><div class="wrap"><div class="grid">
+<div><b>300+</b><span>Websites Launched</span></div><div><b>12</b><span>Industries Served</span></div>
+<div><b>98%</b><span>Happy Clients</span></div><div><b>5★</b><span>Average Rating</span></div>
+</div></div></section>
+
+<section id="reviews"><div class="wrap"><div class="tag">Client Words</div><h2>Loved by Our Clients</h2>
+<p class="sub">Here is what business owners say about working with us.</p><div class="grid">
+<div class="quote"><div class="stars">★★★★★</div><p>“Our showcase site looks stunning and enquiries have grown every month since launch.”</p><b>Emma Wilson</b><span>Café Owner</span></div>
+<div class="quote"><div class="stars">★★★★★</div><p>“Professional, patient and creative. They brought our brand to life online.”</p><b>Lucas Meyer</b><span>Gym Director</span></div>
+<div class="quote"><div class="stars">★★★★★</div><p>“The best investment we made this year. Our clients compliment the website daily.”</p><b>Priya Nair</b><span>Realtor</span></div>
+</div></div></section>
+
+<section id="contact"><div class="wrap"><div class="cta"><h2 style="color:#fff">Let’s Showcase Your Business</h2>
+<p style="margin-bottom:24px;opacity:.93">Tell us about your project — we reply within one working day.</p>
+<a class="btn" href="mailto:hello@example.com" style="background:#fff;color:#7c3aed">Start Your Project</a></div></div></section>
+
+<footer><div class="wrap"><div class="foot">
+<div><b style="color:#fff;font-size:18px">BrightStudio</b><br>Showcase websites for growing brands.</div>
+<div>Explore<br>Our Work · Services<br>Reviews · Contact</div>
+<div>Contact<br>hello@example.com<br>Mon–Sat, 9am–6pm</div></div>
+<div class="copy">© 2026 BrightStudio · Demo by Shamsul Haq</div></div></footer>
+</body></html>
