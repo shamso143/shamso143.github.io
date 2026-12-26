@@ -119,16 +119,16 @@ input:focus,textarea:focus{outline:2px solid var(--gold)}
 .chat-input{display:flex;gap:9px;padding:13px;background:#fff;border-top:1px solid #f0e2c8}
 .chat-input input{flex:1;border-radius:30px}.chat-input button{background:var(--brown);color:#fff;border:0;border-radius:50%;width:48px;height:48px;cursor:pointer;flex:none}
 .chat-input button svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;vertical-align:middle}
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,90px);background:var(--dark);color:#fff;padding:15px 28px;border-radius:40px;z-index:130;transition:.35s;box-shadow:0 18px 40px rgba(0,0,0,.4);font-weight:500}
+.wa-float{position:fixed;left:22px;bottom:22px;z-index:120;background:#1faa55;color:#fff;border-radius:40px;padding:14px 22px;font-weight:600;text-decoration:none;box-shadow:0 18px 38px rgba(31,170,85,.45);display:flex;gap:9px;align-items:center}.wa-float:hover{transform:translateY(-2px)}.wa-btn{background:#1faa55!important;color:#fff!important}.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,90px);background:var(--dark);color:#fff;padding:15px 28px;border-radius:40px;z-index:130;transition:.35s;box-shadow:0 18px 40px rgba(0,0,0,.4);font-weight:500}
 .toast.on{transform:translate(-50%,0)}
 @media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr}.hero-img img{height:380px}.split{grid-template-columns:1fr}.wgrid,.steps,.gallery{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;gap:24px}.fgrid{grid-template-columns:1fr 1fr}nav{display:none}}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.btn.ghost{margin:12px 0 0}.floatcard{left:10px}.logo b{font-size:22px}section{padding:60px 5%}}
+@media(max-width:560px){header .wa-btn{display:none}.wa-float{bottom:92px;padding:12px 18px}.grid{grid-template-columns:1fr}.btn.ghost{margin:12px 0 0}.floatcard{left:10px}.logo b{font-size:22px}section{padding:60px 5%}}
 </style></head><body>
-<div class="top">Madagascar Bourbon Vanilla &nbsp;·&nbsp; Retail &amp; Wholesale &nbsp;·&nbsp; UK Delivery</div>
+<div class="top">Madagascar Bourbon Vanilla &nbsp;·&nbsp; Free UK delivery £25+ &nbsp;·&nbsp; WhatsApp <a href="https://wa.me/447949984210?text=Hi%20OMG%20Vanilla%2C%20I%27d%20like%20to%20order" style="color:#fff;font-weight:700">+44 7949 984210</a></div>
 <header>
 <a class="logo" href="#"><span class="logo-badge">OMG</span><span><b>OMG <span>Vanilla</span></b><small>Madagascar · Bourbon · UK</small></span></a>
 <nav><a href="#shop">Shop</a><a href="#about">Our Vanilla</a><a href="#wholesale">Wholesale</a><a href="#delivery">Delivery</a><a href="#contact">Contact</a></nav>
-<button class="cartbtn" onclick="openCart()">Basket<span id="cartCount">0</span></button>
+<span style="display:flex;gap:10px;align-items:center"><a class="cartbtn wa-btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/447949984210?text=Hi%20OMG%20Vanilla%2C%20I%27d%20like%20to%20order"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3ZM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Zm0-21.6A11.8 11.8 0 0 0 2 17.9L.6 23l5.3-1.4A11.8 11.8 0 1 0 12 .2Z"/></svg> +44 7949 984210</a><button class="cartbtn" onclick="openCart()">Basket<span id="cartCount">0</span></button></span>
 </header>
 
 <div class="hero">
@@ -137,7 +137,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold)}
 <h1>Oh my goodness,<br><i>that's real</i><br>vanilla.</h1>
 <p>Plump, glossy Madagascar Bourbon vanilla pods — hand-cured, rich in seeds and bursting with warm, creamy flavour. For home bakers, chefs, cafés and makers across the UK.</p>
 <div class="price-pill">Pods from <b>£1.29</b> each &nbsp;·&nbsp; retail &amp; wholesale</div><br>
-<a class="btn gold" href="#shop">Shop Vanilla Pods</a><a class="btn ghost" href="#wholesale">Wholesale Enquiry</a>
+<a class="btn gold" href="#shop">Shop Vanilla Pods</a><a class="btn ghost" href="#wholesale">Wholesale Enquiry</a><br><a class="btn wa-btn" style="margin-top:14px" target="_blank" rel="noopener" href="https://wa.me/447949984210?text=Hi%20OMG%20Vanilla%2C%20I%27d%20like%20to%20order"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3ZM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Zm0-21.6A11.8 11.8 0 0 0 2 17.9L.6 23l5.3-1.4A11.8 11.8 0 1 0 12 .2Z"/></svg> Order on WhatsApp · +44 7949 984210</a>
 </div>
 <div class="hero-img"><img src="assets/pods2.jpg" alt="Madagascar Bourbon vanilla pods with vanilla flower">
 <div class="floatcard"><b>Grade A Bourbon Pods</b><small>16–20cm · moist, oily, seed-rich</small></div></div>
@@ -146,7 +146,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold)}
 <div class="stats">
 <div><b>£1.29</b><span>Pods from</span></div>
 <div><b>16–20cm</b><span>Pod length</span></div>
-<div><b>2–4 days</b><span>UK delivery</span></div>
+<div><b>Free £25+</b><span>UK delivery</span></div>
 <div><b>1kg+</b><span>Wholesale packs</span></div>
 </div>
 
@@ -181,14 +181,14 @@ input:focus,textarea:focus{outline:2px solid var(--gold)}
 <div class="wcard"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
 <h3>Regular Supply</h3><p>Standing monthly orders with priority stock reserved for you, so your menu never runs dry.</p></div>
 <div class="wcard"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></div>
-<h3>Talk to Us</h3><p>Email <a href="mailto:omgvanilla.uk@gmail.com" style="color:var(--gold2)">omgvanilla.uk@gmail.com</a> with your quantities for a tailored quote within one working day.</p></div>
+<h3>Talk to Us</h3><p>WhatsApp <a target="_blank" rel="noopener" href="https://wa.me/447949984210?text=Hi%20OMG%20Vanilla%2C%20I%27d%20like%20a%20wholesale%20quote" style="color:var(--gold2);font-weight:700">+44 7949 984210</a> or email omgvanilla.uk@gmail.com with pack size, quantity and delivery postcode for a tailored quote.</p></div>
 </div></div>
 
 <section id="delivery">
 <div class="sec-head"><div class="eyebrow">Delivery &amp; Storage</div><h2>Fresh to your <i>door</i></h2></div>
 <div class="steps">
-<div class="step"><div class="num">01</div><h3>Order Online</h3><p>Add your pods to the basket and check out. You'll get an order confirmation straight away.</p></div>
-<div class="step"><div class="num">02</div><h3>UK Delivery 2–4 Days</h3><p>Tracked UK delivery £3.95, free on orders over £50. Wholesale orders quoted individually.</p></div>
+<div class="step"><div class="num">01</div><h3>Order in Minutes</h3><p>Add pods to your basket, then confirm your order on WhatsApp <b>+44 7949 984210</b> — or message us first with your pack size, quantity and delivery postcode for a quote.</p></div>
+<div class="step"><div class="num">02</div><h3>Free UK Delivery £25+</h3><p>Free standard UK delivery on orders of £25 or more. Smaller orders: delivery confirmed with your quote before you agree. Dispatch and arrival times confirmed before payment.</p></div>
 <div class="step"><div class="num">03</div><h3>Store for Months</h3><p>Keep pods sealed in a cool, dark cupboard — never the fridge. Stored well, they stay supple for 12+ months.</p></div>
 </div>
 <div class="gallery" style="margin-top:55px">
@@ -201,7 +201,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold)}
 <div class="cta" id="contact">
 <h2>Ready for real vanilla?</h2>
 <p>Questions about pack sizes, wholesale or your order? Message us — or ask the chat assistant, bottom right.</p>
-<a class="btn gold" href="mailto:omgvanilla.uk@gmail.com">omgvanilla.uk@gmail.com</a>
+<a class="btn wa-btn" target="_blank" rel="noopener" href="https://wa.me/447949984210?text=Hi%20OMG%20Vanilla%2C%20I%27d%20like%20to%20order"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3ZM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Zm0-21.6A11.8 11.8 0 0 0 2 17.9L.6 23l5.3-1.4A11.8 11.8 0 1 0 12 .2Z"/></svg> WhatsApp +44 7949 984210</a> <a class="btn gold" href="mailto:omgvanilla.uk@gmail.com">omgvanilla.uk@gmail.com</a>
 </div>
 
 <footer>
@@ -210,7 +210,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold)}
 <p>Premium Madagascar Bourbon vanilla pods for UK homes and businesses. Retail and wholesale, from £1.29 per pod.</p></div>
 <div><h4>Shop</h4><a href="#shop">10 Pods</a><a href="#shop">50 Pods</a><a href="#shop">250g Trade Pack</a><a href="#shop">1kg Wholesale</a></div>
 <div><h4>Help</h4><a href="#delivery">Delivery</a><a href="#delivery">Storage</a><a href="#wholesale">Wholesale</a><a href="#about">About Our Vanilla</a></div>
-<div><h4>Contact</h4><a href="mailto:omgvanilla.uk@gmail.com">omgvanilla.uk@gmail.com</a><p>United Kingdom<br>Replies within 1 working day</p></div>
+<div><h4>Contact &amp; Delivery</h4><a target="_blank" rel="noopener" href="https://wa.me/447949984210">WhatsApp +44 7949 984210</a><a href="mailto:omgvanilla.uk@gmail.com">omgvanilla.uk@gmail.com</a><p>United Kingdom · Free UK delivery £25+<br>Instagram @omgvanilla.uk</p></div>
 </div>
 <div class="copy"><span>© 2026 OMG Vanilla. All rights reserved.</span><span>Demo by SA Web Studio</span></div>
 </footer>
@@ -223,8 +223,8 @@ input:focus,textarea:focus{outline:2px solid var(--gold)}
 <div class="row"><span>Subtotal</span><b id="subTotal">£0.00</b></div>
 <div class="row"><span>UK delivery</span><b id="delCost">£3.95</b></div>
 <div class="row total"><span>Total</span><span id="grandTotal">£0.00</span></div>
-<button class="btn gold" onclick="openCheckout()">Checkout Securely</button>
-<div class="note">Free UK delivery on orders over £50</div>
+<button class="btn gold" onclick="openCheckout()">Checkout</button><button class="btn wa-btn" onclick="confirmWhatsApp()">Confirm Order on WhatsApp</button>
+<div class="note">Free standard UK delivery on orders £25+ · WhatsApp +44 7949 984210</div>
 </div></aside>
 
 <div class="modal" id="checkoutModal"><div class="modal-box" id="checkoutBox">
@@ -241,6 +241,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold)}
 <button class="btn ghost" style="width:100%;margin:12px 0 0" type="button" onclick="closeAll()">Continue Shopping</button>
 </form></div></div>
 
+<a class="wa-float" target="_blank" rel="noopener" href="https://wa.me/447949984210?text=Hi%20OMG%20Vanilla%2C%20I%27d%20like%20to%20order"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3ZM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Zm0-21.6A11.8 11.8 0 0 0 2 17.9L.6 23l5.3-1.4A11.8 11.8 0 1 0 12 .2Z"/></svg> WhatsApp us</a>
 <button class="chat-fab" onclick="toggleChat()"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg>Ask OMG Vanilla</button>
 <div class="chat" id="chat">
 <div class="chat-head"><span class="logo-badge">OMG</span><span><b>Vanilla Assistant</b><small>Online · replies instantly</small></span><button class="x" onclick="toggleChat()">×</button></div>
@@ -270,7 +271,7 @@ function toast(t){const el=document.getElementById('toast');el.textContent=t;el.
 function addToCart(id){cart[id]=(cart[id]||0)+1;renderCart();const p=PRODUCTS.find(x=>x.id===id);toast(p.name+" added to your basket");openCart()}
 function changeQty(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];renderCart()}
 function totals(){let sub=0,count=0;for(const id in cart){const p=PRODUCTS.find(x=>x.id==id);sub+=p.price*cart[id];count+=cart[id]}
-const del=sub===0?0:(sub>=50?0:3.95);return{sub,del,total:sub+del,count}}
+const del=sub===0?0:(sub>=25?0:3.95);return{sub,del,total:sub+del,count}}
 function renderCart(){const t=totals();document.getElementById('cartCount').textContent=t.count;
 const box=document.getElementById('cartItems');
 if(t.count===0){box.innerHTML='<div class="empty"><span class="serif" style="font-size:24px;color:var(--brown)">Your basket is empty</span><br>Add some vanilla pods from the shop and they will appear here.</div>'}
@@ -279,11 +280,15 @@ else box.innerHTML=Object.keys(cart).map(id=>{const p=PRODUCTS.find(x=>x.id==id)
 <div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><b>${cart[id]}</b><button onclick="changeQty(${p.id},1)">+</button></div></div>
 <span class="ci-price">${money(p.price*cart[id])}</span></div>`}).join('');
 document.getElementById('subTotal').textContent=money(t.sub);
-document.getElementById('delCost').textContent=t.sub>=50?"FREE":money(t.del);
+document.getElementById('delCost').textContent=t.sub>=25?"FREE":money(t.del);
 document.getElementById('grandTotal').textContent=money(t.total);
 document.getElementById('coTotal').textContent=money(t.total)}
 function openCart(){document.getElementById('drawer').classList.add('on');document.getElementById('overlay').classList.add('on')}
 function closeAll(){document.getElementById('drawer').classList.remove('on');document.getElementById('overlay').classList.remove('on');document.getElementById('checkoutModal').classList.remove('on')}
+function confirmWhatsApp(){const t=totals();if(t.count===0){toast("Your basket is empty — add some pods first");return}
+const lines=Object.keys(cart).map(id=>{const p=PRODUCTS.find(x=>x.id==id);return cart[id]+" x "+p.name+" ("+money(p.price*cart[id])+")"}).join("\n");
+const msg=encodeURIComponent("Hi OMG Vanilla, I'd like to order:\n"+lines+"\nDelivery: "+(t.del===0?"FREE (order £25+)":money(t.del))+"\nTotal: "+money(t.total)+"\nMy delivery postcode is: ");
+window.open("https://wa.me/447949984210?text="+msg,"_blank")}
 function openCheckout(){if(totals().count===0){toast("Your basket is empty — add some pods first");return}
 closeAll();document.getElementById('checkoutModal').classList.add('on')}
 document.getElementById('checkoutForm').addEventListener('submit',e=>{e.preventDefault();
@@ -294,8 +299,8 @@ document.getElementById('checkoutBox').innerHTML=`<div class="success">
 <div class="tick"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div>
 <h3>Thank you, ${name.split(' ')[0]}!</h3>
 <p style="color:var(--mut);margin-top:8px">Your order is confirmed. A confirmation would be emailed to <b>${email}</b>, and your vanilla will arrive within 2–4 working days.</p>
-<div class="orderno"><b>Order ${orderNo}</b><br>${lines}<br><b>Total: ${money(t.total)}</b>${t.del===0?" (free delivery)":""}</div>
-<button class="btn gold" onclick="location.reload()">Continue Shopping</button>
+<div class="orderno"><b>Order ${orderNo}</b><br>${lines}<br><b>Total: ${money(t.total)}</b>${t.del===0?" (free UK delivery)":""}</div>
+<a class="btn wa-btn" target="_blank" rel="noopener" href="https://wa.me/447949984210?text=${encodeURIComponent('Hi OMG Vanilla, I just placed demo order '+orderNo+' — please confirm delivery.')}">Confirm on WhatsApp +44 7949 984210</a><br><br><button class="btn gold" onclick="location.reload()">Continue Shopping</button>
 <p class="note" style="margin-top:14px">Demo checkout — no payment was taken.</p></div>`;
 cart={};renderCart()});
 renderCart();
@@ -323,22 +328,22 @@ botSay("Here are our packs:\n\n• 10 pods — £12.90 (£1.29 per pod)\n• 50 
 else if(/wholesale|trade|bulk|business|cafe|bakery|restaurant|quote/.test(q)){
 leadStep=1;botSay("We'd love to supply your business. Trade packs are 250g for £89 and 1kg for £299, with regular monthly supply available.\n\nI can take your details for a tailored quote. First, what is your name?")}
 else if(/deliver|shipping|post|arrive|how long/.test(q))
-botSay("UK delivery takes 2–4 working days and costs £3.95 — and it's FREE on orders over £50.\n\nPods are vacuum-sealed and sent tracked, so they arrive fresh and fragrant. Wholesale delivery is quoted with your order.");
+botSay("Free standard UK delivery on orders of £25 or more. For smaller orders, delivery is confirmed with your quote before you agree — dispatch and arrival times are confirmed before payment.\n\nOrder or ask on WhatsApp: +44 7949 984210\nhttps://wa.me/447949984210");
 else if(/use|recipe|bake|extract|split|seed|cook/.test(q))
 botSay("Using your pods is easy:\n\n1. Split the pod lengthways with a sharp knife.\n2. Scrape out the seeds with the back of the knife — that's the vanilla caviar.\n3. Stir seeds into custard, cream, cake batter or ice cream. One pod flavours roughly 500ml of cream.\n\nBonus: bury the empty pod in a jar of sugar for homemade vanilla sugar, or steep pods in vodka for 8+ weeks to make your own extract.");
 else if(/store|storage|keep|fresh|shelf|expire/.test(q))
 botSay("Keep pods sealed in their pack (or an airtight jar) in a cool, dark cupboard — never the fridge, as cold and moisture can cause mould.\n\nStored this way, Grade A pods stay plump and fragrant for 12 months or more.");
 else if(/contact|email|phone|talk|human/.test(q))
-botSay("You can reach the OMG Vanilla team at:\n\nomgvanilla.uk@gmail.com\n\nWe reply within one working day. For wholesale, tell us your quantities and we'll send a tailored quote.");
+botSay("WhatsApp OMG Vanilla on +44 7949 984210:\nhttps://wa.me/447949984210\n\nEmail: omgvanilla.uk@gmail.com · Instagram @omgvanilla.uk\nFor a quote, send pack size, quantity and delivery postcode.");
 else if(/madagascar|bourbon|origin|where|grade|quality/.test(q))
 botSay("Our pods are Grade A Madagascar Bourbon vanilla from the SAVA region — hand-pollinated, sun-cured for months, 16–20cm long, plump, oily and packed with seeds.\n\nBourbon vanilla is famous for its warm, creamy, caramel-like flavour — the gold standard for baking and desserts.");
 else if(/order|buy|checkout|basket|cart/.test(q))
-botSay("Ordering is simple: scroll to the Shop, tap \"Add to Basket\" on your pack, then check out with your name and address. Delivery is £3.95, or free over £50.");
+botSay("Ordering is simple: add your pack to the basket, then tap \"Confirm Order on WhatsApp\" — your order opens ready to send to +44 7949 984210. Free UK delivery on orders £25+.");
 else if(/hello|hi|hey/.test(q))
 botSay("Hello! Lovely to meet you. Ask me about prices, wholesale, delivery, storage or how to use vanilla pods — or tap a button below.");
 else if(/thank/.test(q))
 botSay("You're very welcome! Anything else about our vanilla I can help with?");
 else
-botSay("I can help with prices and pack sizes, wholesale, delivery, storage, and how to use your pods. Try one of the buttons below — or email omgvanilla.uk@gmail.com for anything else.")}
+botSay("I can help with prices and pack sizes, wholesale, delivery, storage, and how to use your pods. Try one of the buttons below — or WhatsApp +44 7949 984210 for anything else.")}
 if(new URLSearchParams(location.search).get('chat')==='1'){setTimeout(()=>{toggleChat();setTimeout(()=>ask('Prices'),1200)},400)}
 </script></body></html>
