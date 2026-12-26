@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Castle Farm, Midford Bath — Restaurant, Deli, Shop, Stay & Takeaway</title>
+<meta name="description" content="Castle Farm in Midford, Bath: farm restaurant, deli and shop, places to stay, Friday curry and Sunday roast takeaway to order online for collection.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sage:#5b6b4f; --sage-d:#3f4c37; --sage-l:#e6ead9; --cream:#faf6ec; --paper:#fffdf7;
+  --terra:#c05f3c; --terra-d:#a34e30; --ink:#2e3328; --muted:#6b7161; --line:#e3dcc9;
+  --shadow:0 18px 40px rgba(63,76,55,.16); --shadow-s:0 8px 22px rgba(63,76,55,.13);
+  --r:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Nunito Sans",system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+h1,h2,h3,.serif{font-family:"Fraunces",Georgia,serif;line-height:1.12;color:var(--sage-d)}
+img{display:block;max-width:100%}
+a{color:var(--terra-d);text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;font-weight:800;color:var(--terra)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--terra);color:#fff;font-weight:800;
+  padding:14px 26px;border-radius:999px;border:0;cursor:pointer;font-size:1rem;font-family:inherit;
+  box-shadow:0 10px 24px rgba(192,95,60,.35);transition:transform .18s,background .18s}
+.btn:hover{background:var(--terra-d);transform:translateY(-2px)}
+.btn.ghost{background:rgba(255,253,247,.92);color:var(--sage-d);box-shadow:var(--shadow-s)}
+.btn.sage{background:var(--sage);box-shadow:0 10px 24px rgba(91,107,79,.35)}
+.btn.sage:hover{background:var(--sage-d)}
+
+/* ---------- header ---------- */
+.topbar{background:var(--sage-d);color:#eef1e2;font-size:.85rem;padding:8px 0}
+.topbar .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.topbar a{color:#fff;font-weight:700}
+header{position:sticky;top:0;z-index:50;background:rgba(250,246,236,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:13px}
+.logo-badge{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#7d8f6c,var(--sage-d));
+  display:grid;place-items:center;box-shadow:var(--shadow-s);flex:none;border:2px solid #d9dfc6}
+.logo-name{font-family:"Fraunces",Georgia,serif;font-size:1.65rem;font-weight:700;color:var(--sage-d);line-height:1}
+.logo-sub{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--terra);font-weight:800;margin-top:3px}
+nav.links{display:flex;gap:26px;font-weight:700;font-size:.95rem}
+nav.links a{color:var(--ink)}
+nav.links a:hover{color:var(--terra-d)}
+.nav-cta{display:flex;gap:10px;align-items:center}
+.nav-cta .btn{padding:11px 20px;font-size:.92rem}
+.cart-pill{position:relative;background:var(--sage-l);color:var(--sage-d);border:1px solid #cfd8ba;
+  font-weight:800;padding:10px 16px;border-radius:999px;cursor:pointer;font-family:inherit;font-size:.92rem}
+.cart-count{background:var(--terra);color:#fff;border-radius:999px;padding:1px 8px;font-size:.78rem;margin-left:5px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover}
+.hero-bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(92deg,rgba(38,46,32,.88) 0%,rgba(38,46,32,.68) 46%,rgba(38,46,32,.18) 78%)}
+.hero-in{position:relative;padding:92px 0 96px;max-width:640px;color:#f4f1e4}
+.hero-in .eyebrow{color:#eec39f}
+.hero h1{color:#fffdf7;font-size:clamp(2.6rem,5.4vw,4.1rem);font-weight:600;margin:14px 0 16px}
+.hero h1 em{font-style:italic;color:#eec39f}
+.hero p{font-size:1.13rem;color:#ece9d8;max-width:540px}
+.hero-ctas{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.hero-points{display:flex;gap:22px;flex-wrap:wrap;margin-top:36px;font-size:.9rem;font-weight:700;color:#e6ead9}
+.hero-points span{display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:#e0a458;flex:none}
+
+/* ---------- strips / sections ---------- */
+section{padding:78px 0}
+.sec-head{max-width:680px;margin-bottom:42px}
+.sec-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin:10px 0 12px}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+.strip{background:var(--sage);color:#eef1e2;padding:26px 0}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.strip b{font-family:"Fraunces",Georgia,serif;font-size:1.7rem;display:block;color:#fff}
+.strip span{font-size:.86rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:#d5dcc4}
+
+/* 3D cards */
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;perspective:1100px}
+.card3d{background:var(--paper);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-s);
+  border:1px solid var(--line);transition:transform .35s cubic-bezier(.2,.8,.25,1),box-shadow .35s;transform-style:preserve-3d}
+.card3d:hover{transform:translateY(-10px) rotateX(3deg) rotateY(-3deg);box-shadow:var(--shadow)}
+.card3d .ph{height:185px;overflow:hidden}
+.card3d .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card3d:hover .ph img{transform:scale(1.07)}
+.card3d .bd{padding:20px 21px 23px}
+.card3d h3{font-size:1.32rem;margin-bottom:7px}
+.card3d p{color:var(--muted);font-size:.94rem}
+.card3d .more{display:inline-block;margin-top:13px;font-weight:800;font-size:.9rem}
+.tag{display:inline-block;background:var(--sage-l);color:var(--sage-d);font-size:.7rem;font-weight:800;
+  letter-spacing:.12em;text-transform:uppercase;padding:4px 11px;border-radius:999px;margin-bottom:10px}
+
+/* ---------- takeaway ---------- */
+#takeaway{background:linear-gradient(180deg,#f3eedd, var(--cream))}
+.order-layout{display:grid;grid-template-columns:1fr 375px;gap:30px;align-items:start}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.dish{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  box-shadow:var(--shadow-s);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.dish:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.dish .ph{height:168px;position:relative;overflow:hidden}
+.dish .ph img{width:100%;height:100%;object-fit:cover}
+.dish .day-badge{position:absolute;top:12px;left:12px;background:var(--terra);color:#fff;font-size:.72rem;
+  font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px;box-shadow:var(--shadow-s)}
+.dish .day-badge.sun{background:var(--sage)}
+.dish .bd{padding:17px 19px 19px;display:flex;flex-direction:column;flex:1}
+.dish h3{font-size:1.22rem}
+.dish p{color:var(--muted);font-size:.92rem;flex:1;margin-top:5px}
+.dish .row{display:flex;justify-content:space-between;align-items:center;margin-top:15px}
+.price{font-family:"Fraunces",Georgia,serif;font-size:1.45rem;font-weight:700;color:var(--terra-d)}
+.add-btn{background:var(--sage);color:#fff;border:0;font-family:inherit;font-weight:800;font-size:.92rem;
+  padding:10px 19px;border-radius:999px;cursor:pointer;transition:background .18s,transform .18s}
+.add-btn:hover{background:var(--sage-d);transform:translateY(-1px)}
+.add-btn.added{background:var(--terra)}
+.menu-note{margin-top:20px;background:#fff8ea;border:1px dashed #ddc48f;border-radius:14px;
+  padding:14px 18px;font-size:.93rem;color:#6d5a2e}
+
+/* basket */
+.basket{position:sticky;top:96px;background:var(--paper);border:1px solid var(--line);border-radius:24px;
+  box-shadow:var(--shadow);padding:24px;overflow:hidden}
+.basket::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;
+  background:linear-gradient(90deg,var(--sage),#a9ba8f,var(--terra))}
+.basket h3{font-size:1.45rem;display:flex;justify-content:space-between;align-items:center}
+.basket h3 .n{background:var(--sage-l);color:var(--sage-d);font-size:.8rem;font-family:"Nunito Sans",sans-serif;
+  font-weight:800;padding:3px 12px;border-radius:999px}
+.b-empty{color:var(--muted);text-align:center;padding:24px 8px;font-size:.95rem}
+.b-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #efe9d6}
+.b-item .nm{font-weight:700;font-size:.95rem;line-height:1.3}
+.b-item .un{color:var(--muted);font-size:.82rem}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:27px;height:27px;border-radius:50%;border:1px solid #cfd8ba;background:var(--sage-l);
+  color:var(--sage-d);font-weight:800;cursor:pointer;font-size:1rem;line-height:1}
+.qty b{min-width:16px;text-align:center}
+.b-line{font-weight:800;min-width:58px;text-align:right}
+.b-total{display:flex;justify-content:space-between;font-family:"Fraunces",Georgia,serif;
+  font-size:1.3rem;font-weight:700;color:var(--sage-d);padding:15px 0 4px}
+.basket label{display:block;font-weight:800;font-size:.83rem;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--sage-d);margin:16px 0 7px}
+.basket input,.basket select,.basket textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);
+  border-radius:12px;font-family:inherit;font-size:.97rem;background:#fff;color:var(--ink)}
+.basket input:focus,.basket select:focus,.basket textarea:focus{outline:2px solid #b7c69c;border-color:var(--sage)}
+.day-toggle{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.day-toggle button{padding:12px 6px;border-radius:12px;border:1.5px solid var(--line);background:#fff;
+  font-family:inherit;font-weight:800;cursor:pointer;color:var(--muted);font-size:.93rem}
+.day-toggle button small{display:block;font-weight:600;font-size:.76rem}
+.day-toggle button.on{border-color:var(--sage);background:var(--sage-l);color:var(--sage-d)}
+.b-err{display:none;background:#fbeae3;border:1px solid #efc3ae;color:#8c3d1f;border-radius:12px;
+  padding:11px 14px;font-size:.9rem;margin-top:14px;font-weight:600}
+.place{width:100%;justify-content:center;margin-top:18px}
+.b-small{text-align:center;color:var(--muted);font-size:.83rem;margin-top:11px}
+.confirm{display:none;text-align:center;padding:8px 2px}
+.confirm .tick{width:68px;height:68px;border-radius:50%;background:var(--sage-l);display:grid;place-items:center;margin:6px auto 14px}
+.confirm h3{justify-content:center}
+.confirm .ref{display:inline-block;background:var(--sage-d);color:#fff;font-weight:800;letter-spacing:.08em;
+  padding:7px 18px;border-radius:999px;margin:12px 0}
+.confirm .sum{text-align:left;background:var(--cream);border:1px solid var(--line);border-radius:14px;
+  padding:14px 17px;font-size:.94rem;margin:8px 0 16px}
+.confirm .sum div{display:flex;justify-content:space-between;padding:3px 0}
+
+/* about / hours */
+.about{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.about .ph{border-radius:26px;overflow:hidden;box-shadow:var(--shadow);transform:rotate(-1.4deg)}
+.about .ph img{height:430px;width:100%;object-fit:cover}
+.about h2{font-size:clamp(1.9rem,3.4vw,2.6rem);margin:10px 0 14px}
+.about p{color:var(--muted);margin-bottom:14px;font-size:1.04rem}
+.checks{list-style:none;margin:18px 0 26px}
+.checks li{padding:6px 0 6px 34px;position:relative;font-weight:700}
+.checks li::before{content:"";position:absolute;left:0;top:9px;width:21px;height:21px;border-radius:50%;
+  background:var(--sage-l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233f4c37' stroke-width='3.4'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.hours-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.info-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px;
+  box-shadow:var(--shadow-s)}
+.info-card h3{font-size:1.3rem;margin-bottom:13px;display:flex;align-items:center;gap:10px}
+.info-card .ic{width:38px;height:38px;border-radius:12px;background:var(--sage-l);display:grid;place-items:center;flex:none}
+.hrow{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #e9e2cd;font-size:.96rem}
+.hrow:last-child{border:0}
+.hrow b{color:var(--sage-d)}
+.info-card p{color:var(--muted);font-size:.96rem}
+footer{background:var(--sage-d);color:#dfe4cf;padding:52px 0 30px}
+.foot{display:flex;justify-content:space-between;gap:34px;flex-wrap:wrap}
+footer .logo-name{color:#fff}
+footer a{color:#eec39f;font-weight:700}
+.foot-links{display:flex;gap:24px;flex-wrap:wrap;font-weight:700}
+.foot-base{border-top:1px solid rgba(255,255,255,.16);margin-top:34px;padding-top:20px;
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.88rem;color:#b9c2a4}
+
+/* ---------- chatbot ---------- */
+.chat-fab{position:fixed;right:22px;bottom:22px;z-index:90;display:flex;align-items:center;gap:10px;
+  background:var(--terra);color:#fff;border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:.98rem;
+  padding:15px 22px 15px 18px;border-radius:999px;box-shadow:0 16px 36px rgba(163,78,48,.45);transition:transform .2s}
+.chat-fab:hover{transform:translateY(-3px)}
+.chat-fab .ping{position:absolute;top:-4px;right:-2px;width:15px;height:15px;border-radius:50%;
+  background:#7fae5a;border:3px solid var(--cream)}
+.chat-panel{position:fixed;right:22px;bottom:92px;z-index:91;width:392px;max-width:calc(100vw - 28px);
+  height:588px;max-height:calc(100vh - 120px);background:var(--paper);border-radius:24px;overflow:hidden;
+  box-shadow:0 30px 70px rgba(46,51,40,.35);display:none;flex-direction:column;border:1px solid var(--line)}
+.chat-panel.open{display:flex;animation:pop .28s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.chat-head{background:linear-gradient(120deg,var(--sage-d),var(--sage));color:#fff;padding:16px 18px;
+  display:flex;align-items:center;gap:12px}
+.chat-head .av{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);
+  display:grid;place-items:center;flex:none;border:1.5px solid rgba(255,255,255,.4)}
+.chat-head b{font-family:"Fraunces",Georgia,serif;font-size:1.13rem;display:block;line-height:1.15}
+.chat-head span{font-size:.8rem;color:#d5dcc4;display:flex;align-items:center;gap:6px}
+.online{width:8px;height:8px;border-radius:50%;background:#9ed07a;display:inline-block}
+.chat-close{margin-left:auto;background:rgba(255,255,255,.16);border:0;color:#fff;width:34px;height:34px;
+  border-radius:50%;cursor:pointer;font-size:1.05rem;line-height:1}
+.chat-body{flex:1;overflow-y:auto;padding:18px 16px 8px;background:
+  radial-gradient(circle at 85% 0%,#f1ecd9 0,transparent 46%),var(--cream)}
+.msg{max-width:84%;padding:11px 15px;border-radius:18px;margin-bottom:11px;font-size:.94rem;line-height:1.5;
+  white-space:pre-line;box-shadow:0 3px 10px rgba(63,76,55,.08)}
+.msg.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.user{background:var(--sage);color:#fff;margin-left:auto;border-bottom-right-radius:5px}
+.msg b{color:var(--terra-d)}
+.msg.user b{color:#fff}
+.typing{display:none;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);
+  width:fit-content;padding:13px 16px;border-radius:18px;border-bottom-left-radius:5px;margin-bottom:11px}
+.typing i{width:8px;height:8px;border-radius:50%;background:#a9ba8f;animation:blink 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px 4px;background:var(--cream)}
+.quick button{background:#fff;border:1.5px solid #cfd8ba;color:var(--sage-d);font-family:inherit;
+  font-weight:800;font-size:.84rem;padding:8px 14px;border-radius:999px;cursor:pointer;transition:all .15s}
+.quick button:hover{background:var(--sage);color:#fff;border-color:var(--sage)}
+.chat-input{display:flex;gap:9px;padding:13px 14px;background:var(--paper);border-top:1px solid var(--line)}
+.chat-input input{flex:1;padding:12px 15px;border:1.5px solid var(--line);border-radius:999px;
+  font-family:inherit;font-size:.95rem;background:#fff}
+.chat-input input:focus{outline:2px solid #b7c69c}
+.chat-input button{width:47px;height:47px;border-radius:50%;border:0;background:var(--terra);cursor:pointer;
+  display:grid;place-items:center;flex:none;box-shadow:0 8px 18px rgba(192,95,60,.4)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,80px);z-index:95;background:var(--sage-d);
+  color:#fff;font-weight:800;padding:13px 24px;border-radius:999px;box-shadow:var(--shadow);transition:transform .35s;
+  font-size:.95rem;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+
+@media(max-width:1020px){
+  .cards4{grid-template-columns:1fr 1fr}
+  .order-layout{grid-template-columns:1fr}
+  .basket{position:static}
+  nav.links{display:none}
+}
+@media(max-width:640px){
+  section{padding:54px 0}
+  .menu-grid,.cards4,.hours-grid,.about{grid-template-columns:1fr}
+  .strip .wrap{grid-template-columns:1fr 1fr}
+  .hero-in{padding:62px 0 70px}
+  .topbar .wrap{justify-content:center;text-align:center}
+  .chat-panel{right:14px;bottom:86px}
+  .chat-fab{right:14px;bottom:16px}
+  .logo-name{font-size:1.35rem}
+  .nav-cta .btn{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <span>Midford, Bath — restaurant · deli · shop · stay</span>
+  <span>Friday curry &amp; Sunday roast takeaway — <a href="#takeaway">order online for collection</a></span>
+</div></div>
+
+<header><div class="wrap nav">
+  <a class="logo" href="#top" aria-label="Castle Farm home">
+    <span class="logo-badge">
+      <svg width="32" height="32" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M10 42V20l4-3v-5h6v4h8v-4h6v5l4 3v22" stroke="#f3ecd9" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M20 42v-9a4 4 0 0 1 8 0v9" stroke="#e0a458" stroke-width="3" stroke-linecap="round"/>
+        <path d="M6 42h36" stroke="#f3ecd9" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span><span class="logo-name">Castle Farm</span><span class="logo-sub" style="display:block">Midford · Bath</span></span>
+  </a>
+  <nav class="links">
+    <a href="#visit">Restaurant</a><a href="#visit">Deli &amp; Shop</a><a href="#visit">Stay</a>
+    <a href="#takeaway">Takeaway</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-cta">
+    <button class="cart-pill" onclick="document.getElementById('basket').scrollIntoView({behavior:'smooth'})">
+      Basket<span class="cart-count" id="cartCount">0</span></button>
+    <a class="btn" href="#takeaway">Order takeaway</a>
+  </div>
+</div></header>
+
+<main id="top">
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"><img src="assets/hero.jpg" alt="Seasonal dishes served at the Castle Farm restaurant table"></div>
+  <div class="wrap"><div class="hero-in">
+    <span class="eyebrow">A working farm kitchen in the Midford valley</span>
+    <h1>Good food, grown close to home — <em>now to take away, too.</em></h1>
+    <p>Castle Farm is a restaurant, deli and farm shop with rooms to stay in, just outside Bath.
+       Order our Friday curry or Sunday roast online, choose your collection time, and we will have it hot and ready at the farm gate.</p>
+    <div class="hero-ctas">
+      <a class="btn" href="#takeaway">Order Friday curry — £14.95</a>
+      <a class="btn ghost" href="#visit">Explore the farm</a>
+    </div>
+    <div class="hero-points">
+      <span><i class="dot"></i>Friday curry night</span>
+      <span><i class="dot"></i>Sunday roast takeaway</span>
+      <span><i class="dot"></i>Collect from the deli</span>
+    </div>
+  </div></div>
+</div>
+
+<div class="strip"><div class="wrap">
+  <div><b>4 in 1</b><span>Restaurant · Deli · Shop · Stay</span></div>
+  <div><b>Fri</b><span>Curry night takeaway</span></div>
+  <div><b>Sun</b><span>Roast takeaway</span></div>
+  <div><b>Midford</b><span>Minutes from Bath</span></div>
+</div></div>
+
+<!-- VISIT -->
+<section id="visit"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">Visit us</span>
+    <h2>One farm, four good reasons to come</h2>
+    <p>Eat in the restaurant, fill a basket in the deli and shop, or stay the night and wake up to the valley.</p>
+  </div>
+  <div class="cards4">
+    <article class="card3d">
+      <div class="ph"><img src="assets/breakfast.jpg" alt="Farm breakfast with eggs on toast"></div>
+      <div class="bd"><span class="tag">Restaurant</span>
+        <h3>The Farm Restaurant</h3>
+        <p>Seasonal breakfasts, lunches and suppers cooked from what the farm and our neighbours produce best.</p>
+        <a class="more" href="#contact">Book a table →</a></div>
+    </article>
+    <article class="card3d">
+      <div class="ph"><img src="assets/deli.jpg" alt="Cheeses and cured meats on the deli counter"></div>
+      <div class="bd"><span class="tag">Deli</span>
+        <h3>The Deli Counter</h3>
+        <p>West Country cheeses, cured meats, fresh bread, pies and salads — lunch sorted, picnic ready.</p>
+        <a class="more" href="#takeaway">See takeaway →</a></div>
+    </article>
+    <article class="card3d">
+      <div class="ph"><img src="assets/shop.jpg" alt="Fresh vegetables and produce in the farm shop"></div>
+      <div class="bd"><span class="tag">Shop</span>
+        <h3>The Farm Shop</h3>
+        <p>Vegetables, eggs, preserves, cider and store-cupboard staples from local makers we know by name.</p>
+        <a class="more" href="#contact">Opening hours →</a></div>
+    </article>
+    <article class="card3d">
+      <div class="ph"><img src="assets/stay.jpg" alt="A calm farm bedroom for overnight stays"></div>
+      <div class="bd"><span class="tag">Stay</span>
+        <h3>Stay at the Farm</h3>
+        <p>Restful rooms above the valley, a proper farm breakfast, and Bath just down the road.</p>
+        <a class="more" href="#contact">Check availability →</a></div>
+    </article>
+  </div>
+</div></section>
+
+<!-- TAKEAWAY -->
+<section id="takeaway"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">Takeaway — order online</span>
+    <h2>Friday curry &amp; Sunday roast, ready to collect</h2>
+    <p>No more phoning in your order. Add your dishes, pick a collection day and time, and pay on collection.
+       Curry is served on Fridays, the roast on Sundays — sides and puddings travel with either.</p>
+  </div>
+
+  <div class="order-layout">
+    <div>
+      <div class="menu-grid" id="menuGrid"></div>
+      <div class="menu-note"><b>How collection works:</b> choose Friday for curry or Sunday for the roast,
+        pick a time slot, and collect from the deli counter. We will have your order hot, boxed and ready —
+        just give your name. Allergies? Tell us in the order notes and we will take care.</div>
+    </div>
+
+    <aside class="basket" id="basket">
+      <div id="basketMain">
+        <h3>Your basket <span class="n" id="basketN">0 items</span></h3>
+        <div id="basketItems"><p class="b-empty">Your basket is empty.<br>Add a curry, a roast, or a pudding to get started.</p></div>
+        <div class="b-total" id="basketTotal" style="display:none"><span>Total to pay on collection</span><span id="totalVal">£0.00</span></div>
+
+        <label>Collection day</label>
+        <div class="day-toggle">
+          <button type="button" id="dayFri" class="on" onclick="setDay('Friday')">Friday<small>Curry night</small></button>
+          <button type="button" id="daySun" onclick="setDay('Sunday')">Sunday<small>Roast day</small></button>
+        </div>
+        <label for="slot">Collection time</label>
+        <select id="slot"></select>
+
+        <label for="custName">Your name</label>
+        <input id="custName" type="text" placeholder="e.g. Alex Morgan" autocomplete="name">
+        <label for="custPhone">Phone (for order updates)</label>
+        <input id="custPhone" type="tel" placeholder="e.g. 07700 900123" autocomplete="tel">
+        <label for="custNotes">Notes — allergies, spice level…</label>
+        <textarea id="custNotes" rows="2" placeholder="Anything we should know?"></textarea>
+
+        <div class="b-err" id="orderErr"></div>
+        <button class="btn place" onclick="placeOrder()">Place collection order</button>
+        <p class="b-small">Pay on collection · No account needed · Demo checkout</p>
+      </div>
+
+      <div class="confirm" id="confirmBox">
+        <div class="tick">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#3f4c37" stroke-width="3" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+        </div>
+        <h3>Order confirmed</h3>
+        <p style="color:var(--muted);font-size:.95rem">Thank you — the kitchen has your order.</p>
+        <span class="ref" id="orderRef">CF-0000</span>
+        <div class="sum" id="confirmSum"></div>
+        <p style="font-size:.93rem;color:var(--muted)">Collect from the deli counter and give your name.
+           A confirmation would normally be sent to your phone.</p>
+        <button class="btn sage" style="margin-top:16px" onclick="resetOrder()">Start a new order</button>
+      </div>
+    </aside>
+  </div>
+</div></section>
+
+<!-- ABOUT -->
+<section id="about"><div class="wrap about">
+  <div class="ph"><img src="assets/farm.jpg" alt="Golden fields and a lone tree in the Somerset countryside"></div>
+  <div>
+    <span class="eyebrow">About Castle Farm</span>
+    <h2>A farm kitchen with its feet in the soil</h2>
+    <p>Tucked into the Midford valley on the edge of Bath, Castle Farm brings together a restaurant,
+       deli, farm shop and places to stay — all under one roof, all shaped by the seasons.</p>
+    <p>Our Friday curries and Sunday roasts have become a local ritual. This demo shows how ordering
+       them could work online: no phone queue, no guessing, just a collection time that suits you.</p>
+    <ul class="checks">
+      <li>Seasonal menus from local producers</li>
+      <li>Deli, shop and restaurant in one visit</li>
+      <li>Rooms to stay, minutes from Bath</li>
+      <li>Takeaway every Friday and Sunday</li>
+    </ul>
+    <a class="btn sage" href="#takeaway">Try the takeaway ordering</a>
+  </div>
+</div></section>
+
+<!-- HOURS / CONTACT -->
+<section id="contact" style="padding-top:10px"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">Plan your visit</span>
+    <h2>Opening hours &amp; contact</h2>
+  </div>
+  <div class="hours-grid">
+    <div class="info-card">
+      <h3><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3f4c37" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>Opening hours</h3>
+      <div class="hrow"><span>Monday – Thursday</span><b>9:00 – 17:00</b></div>
+      <div class="hrow"><span>Friday (curry night)</span><b>9:00 – 21:00</b></div>
+      <div class="hrow"><span>Saturday</span><b>9:00 – 17:00</b></div>
+      <div class="hrow"><span>Sunday (roast day)</span><b>9:00 – 16:00</b></div>
+      <p style="margin-top:12px">Takeaway collection: Fridays 17:00–20:30, Sundays 12:00–15:30.</p>
+    </div>
+    <div class="info-card">
+      <h3><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3f4c37" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>Find us</h3>
+      <p><b style="color:var(--sage-d)">Castle Farm</b><br>Midford, Bath, Somerset</p>
+      <p style="margin-top:12px">On the edge of the Midford valley, a short drive or cycle from Bath city centre.
+         Parking is available at the farm.</p>
+      <p style="margin-top:12px">Collect takeaway orders from the deli counter.</p>
+    </div>
+    <div class="info-card">
+      <h3><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3f4c37" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>Get in touch</h3>
+      <p>Table bookings, stays, events and anything else:</p>
+      <p style="margin:12px 0"><a href="mailto:hello@castlefarm.kitchen" style="font-size:1.08rem;font-weight:800">hello@castlefarm.kitchen</a></p>
+      <p>Or tap the chat button — our assistant can answer menu, collection and booking questions straight away,
+         and take your details for the team.</p>
+      <button class="btn sage" style="margin-top:16px;padding:12px 22px" onclick="openChat()">Chat with us</button>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot">
+    <div>
+      <span class="logo-name serif">Castle Farm</span>
+      <p style="max-width:340px;margin-top:10px;color:#c3cbac">Restaurant, deli, shop and stay in Midford, Bath.
+        Friday curry and Sunday roast takeaway, ready to collect.</p>
+    </div>
+    <div class="foot-links">
+      <a href="#visit">Restaurant</a><a href="#visit">Deli &amp; Shop</a><a href="#visit">Stay</a>
+      <a href="#takeaway">Takeaway</a><a href="#about">About</a>
+      <a href="mailto:hello@castlefarm.kitchen">hello@castlefarm.kitchen</a>
+    </div>
+  </div>
+  <div class="foot-base">
+    <span>© Castle Farm, Midford Bath — concept demo. Prices and hours shown for illustration.</span>
+    <span>Demo by <b style="color:#eec39f">SA Web Studio</b></span>
+  </div>
+</div></footer>
+
+<!-- CHATBOT -->
+<button class="chat-fab" id="chatFab" onclick="toggleChat()" aria-label="Open chat">
+  <span class="ping"></span>
+  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="3"/></svg>
+  Ask Castle Farm
+</button>
+
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Castle Farm assistant">
+  <div class="chat-head">
+    <span class="av">
+      <svg width="24" height="24" viewBox="0 0 48 48" fill="none"><path d="M10 42V20l4-3v-5h6v4h8v-4h6v5l4 3v22" stroke="#f3ecd9" stroke-width="3.4" stroke-linejoin="round"/><path d="M20 42v-9a4 4 0 0 1 8 0v9" stroke="#e0a458" stroke-width="3.4" stroke-linecap="round"/></svg>
+    </span>
+    <div><b>Castle Farm Assistant</b><span><i class="online"></i>Online — replies straight away</span></div>
+    <button class="chat-close" onclick="toggleChat()" aria-label="Close chat">✕</button>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="typing" id="typing"><i></i><i></i><i></i></div>
+  </div>
+  <div class="quick" id="quickReplies"></div>
+  <form class="chat-input" onsubmit="return sendChat(event)">
+    <input id="chatText" type="text" placeholder="Ask about curry, roast, bookings…" autocomplete="off">
+    <button type="submit" aria-label="Send message">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+    </button>
+  </form>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= MENU & ORDERING ================= */
+const MENU = [
+  {id:"curry",   name:"Friday Curry",            price:14.95, day:"Friday", img:"assets/curry.jpg",
+   desc:"Our Friday-night curry of the week, gently spiced and served with rice and a warm naan. Vegetarian option available."},
+  {id:"roast",   name:"Sunday Roast",            price:16.95, day:"Sunday", img:"assets/roast.jpg",
+   desc:"Roast of the day with crisp roast potatoes, seasonal vegetables, Yorkshire pudding and proper gravy."},
+  {id:"naan",    name:"Garlic & Coriander Flatbread", price:3.50, day:"Either", img:"assets/bread.jpg",
+   desc:"Blistered in the oven to order — made for mopping up every last bit of curry sauce."},
+  {id:"rice",    name:"Pilau Rice",              price:3.95,  day:"Either", img:"assets/rice.jpg",
+   desc:"Fragrant basmati with whole spices, the perfect partner for Friday curry."},
+  {id:"potatoes",name:"Roast Potatoes",          price:4.50,  day:"Either", img:"assets/potatoes.jpg",
+   desc:"Golden, crisp-edged and fluffy inside, roasted with rosemary and sea salt."},
+  {id:"cauli",   name:"Cauliflower Cheese",      price:4.95,  day:"Either", img:"assets/cauliflower.jpg",
+   desc:"West Country cheddar sauce with a crunchy crumb — a Sunday essential."},
+  {id:"sticky",  name:"Sticky Toffee Pudding",   price:6.50,  day:"Either", img:"assets/dessert.jpg",
+   desc:"Warm date sponge with toffee sauce. Add cream at home, or ask us to pack it in."},
+  {id:"cheesecake",name:"Farm Cheesecake",       price:6.95,  day:"Either", img:"assets/cake.jpg",
+   desc:"Baked cheesecake with seasonal fruit from the shop shelves."}
+];
+const SLOTS = {
+  Friday:["17:00","17:30","18:00","18:30","19:00","19:30","20:00","20:30"],
+  Sunday:["12:00","12:30","13:00","13:30","14:00","14:30","15:00","15:30"]
+};
+let cart = {};            // id -> qty
+let collectionDay = "Friday";
+const gbp = n => "£" + n.toFixed(2);
+const byId = id => MENU.find(m => m.id === id);
+
+function renderMenu(){
+  document.getElementById("menuGrid").innerHTML = MENU.map(m => `
+    <article class="dish">
+      <div class="ph"><img src="${m.img}" alt="${m.name}" loading="lazy">
+        ${m.day!=="Either" ? `<span class="day-badge ${m.day==="Sunday"?"sun":""}">${m.day} only</span>` : ""}
+      </div>
+      <div class="bd">
+        <h3>${m.name}</h3><p>${m.desc}</p>
+        <div class="row"><span class="price">${gbp(m.price)}</span>
+          <button class="add-btn" id="add-${m.id}" onclick="addItem('${m.id}')">Add to order</button></div>
+      </div>
+    </article>`).join("");
+}
+function cartCount(){ return Object.values(cart).reduce((a,b)=>a+b,0); }
+function cartTotal(){ return Object.entries(cart).reduce((s,[id,q])=>s+byId(id).price*q,0); }
+
+function addItem(id){
+  cart[id] = (cart[id]||0) + 1;
+  renderBasket();
+  const b = document.getElementById("add-"+id);
+  if(b){ b.classList.add("added"); b.textContent = "Added ✓";
+    setTimeout(()=>{ b.classList.remove("added"); b.textContent = "Add to order"; }, 1200); }
+  toast(byId(id).name + " added — " + cartCount() + " item" + (cartCount()>1?"s":"") + " in your basket");
+  hideErr();
+}
+function changeQty(id, d){
+  cart[id] = (cart[id]||0) + d;
+  if(cart[id] <= 0) delete cart[id];
+  renderBasket(); hideErr();
+}
+function renderBasket(){
+  const n = cartCount();
+  document.getElementById("cartCount").textContent = n;
+  document.getElementById("basketN").textContent = n + (n===1 ? " item" : " items");
+  const box = document.getElementById("basketItems");
+  if(n === 0){
+    box.innerHTML = '<p class="b-empty">Your basket is empty.<br>Add a curry, a roast, or a pudding to get started.</p>';
+    document.getElementById("basketTotal").style.display = "none";
+    return;
+  }
+  box.innerHTML = Object.entries(cart).map(([id,q]) => {
+    const m = byId(id);
+    return `<div class="b-item">
+      <div style="flex:1"><div class="nm">${m.name}</div><div class="un">${gbp(m.price)} each${m.day!=="Either" ? " · "+m.day : ""}</div></div>
+      <div class="qty"><button onclick="changeQty('${id}',-1)" aria-label="Remove one">−</button><b>${q}</b>
+      <button onclick="changeQty('${id}',1)" aria-label="Add one">+</button></div>
+      <div class="b-line">${gbp(m.price*q)}</div></div>`;
+  }).join("");
+  document.getElementById("basketTotal").style.display = "flex";
+  document.getElementById("totalVal").textContent = gbp(cartTotal());
+}
+function setDay(day){
+  collectionDay = day;
+  document.getElementById("dayFri").classList.toggle("on", day==="Friday");
+  document.getElementById("daySun").classList.toggle("on", day==="Sunday");
+  document.getElementById("slot").innerHTML =
+    SLOTS[day].map(t => `<option>${t}</option>`).join("");
+  hideErr();
+}
+function showErr(msg){ const e=document.getElementById("orderErr"); e.textContent=msg; e.style.display="block"; }
+function hideErr(){ document.getElementById("orderErr").style.display="none"; }
+
+function placeOrder(){
+  if(cartCount() === 0){ showErr("Your basket is empty — add a dish from the menu first."); return; }
+  const wrong = Object.keys(cart).map(byId).filter(m => m.day!=="Either" && m.day!==collectionDay);
+  if(wrong.length){
+    const w = wrong[0];
+    showErr(w.name + " is served on " + w.day + "s. Switch the collection day to " + w.day +
+            ", or remove it from your basket.");
+    return;
+  }
+  const name  = document.getElementById("custName").value.trim();
+  const phone = document.getElementById("custPhone").value.trim();
+  const slot  = document.getElementById("slot").value;
+  if(name.length < 2){ showErr("Please add your name so we know who is collecting."); document.getElementById("custName").focus(); return; }
+  if(phone.replace(/\D/g,"").length < 7){ showErr("Please add a phone number so we can update you on your order."); document.getElementById("custPhone").focus(); return; }
+
+  const ref = "CF-" + Math.floor(1000 + Math.random()*9000);
+  document.getElementById("orderRef").textContent = "Order " + ref;
+  const rows = Object.entries(cart).map(([id,q]) =>
+    `<div><span>${q} × ${byId(id).name}</span><b>${gbp(byId(id).price*q)}</b></div>`).join("");
+  document.getElementById("confirmSum").innerHTML = rows +
+    `<div style="border-top:1px dashed #ddd2b4;margin-top:7px;padding-top:8px"><span>Total on collection</span><b>${gbp(cartTotal())}</b></div>
+     <div><span>Collect</span><b>${collectionDay} at ${slot}</b></div>
+     <div><span>Name</span><b>${name.replace(/</g,"&lt;")}</b></div>`;
+  document.getElementById("basketMain").style.display = "none";
+  document.getElementById("confirmBox").style.display = "block";
+  document.getElementById("basket").scrollIntoView({behavior:"smooth", block:"center"});
+  toast("Order " + ref + " confirmed for " + collectionDay + " " + slot);
+}
+function resetOrder(){
+  cart = {}; renderBasket();
+  ["custName","custPhone","custNotes"].forEach(i => document.getElementById(i).value = "");
+  document.getElementById("confirmBox").style.display = "none";
+  document.getElementById("basketMain").style.display = "block";
+}
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove("show"), 2600);
+}
+
+/* ================= CHATBOT (rule-based, no API keys) ================= */
+const QUICK = ["Takeaway menu","Friday curry","Sunday roast","Opening hours","Contact"];
+let chatOpened = false;
+let lead = null;   // {step, data:{}} while capturing a booking / lead
+
+function toggleChat(){
+  const p = document.getElementById("chatPanel");
+  p.classList.toggle("open");
+  if(p.classList.contains("open") && !chatOpened){
+    chatOpened = true;
+    botSay("Hello, and welcome to Castle Farm in Midford, Bath.\n\nI can help with our Friday curry and Sunday roast takeaway, opening hours, table bookings and stays. What would you like to know?");
+    renderQuick(QUICK);
+  }
+  if(p.classList.contains("open")) setTimeout(()=>document.getElementById("chatText").focus(), 120);
+}
+function openChat(){ if(!document.getElementById("chatPanel").classList.contains("open")) toggleChat(); }
+
+function renderQuick(list){
+  document.getElementById("quickReplies").innerHTML =
+    list.map(q => `<button onclick="quickSend('${q.replace(/'/g,"\\'")}')">${q}</button>`).join("");
+}
+function addMsg(text, who){
+  const body = document.getElementById("chatBody");
+  const d = document.createElement("div");
+  d.className = "msg " + who;
+  d.innerHTML = text.replace(/</g,"&lt;").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+  body.insertBefore(d, document.getElementById("typing"));
+  body.scrollTop = body.scrollHeight;
+}
+function botSay(text, quick){
+  const body = document.getElementById("chatBody");
+  const ty = document.getElementById("typing");
+  ty.style.display = "flex";
+  body.scrollTop = body.scrollHeight;
+  setTimeout(()=>{
+    ty.style.display = "none";
+    addMsg(text, "bot");
+    renderQuick(quick && quick.length ? quick : QUICK);
+  }, 750);
+}
+function quickSend(text){ addMsg(text, "user"); answer(text); }
+function sendChat(e){
+  e.preventDefault();
+  const inp = document.getElementById("chatText");
+  const text = inp.value.trim();
+  if(!text) return false;
+  inp.value = "";
+  addMsg(text, "user");
+  answer(text);
+  return false;
+}
+
+const MENU_TEXT =
+  "Here is the takeaway menu:\n\n" +
+  "• **Friday Curry — £14.95** (Fridays, with rice & naan)\n" +
+  "• **Sunday Roast — £16.95** (Sundays, with all the trimmings)\n" +
+  "• Garlic & Coriander Flatbread — £3.50\n" +
+  "• Pilau Rice — £3.95\n" +
+  "• Roast Potatoes — £4.50\n" +
+  "• Cauliflower Cheese — £4.95\n" +
+  "• Sticky Toffee Pudding — £6.50\n" +
+  "• Farm Cheesecake — £6.95\n\n" +
+  "Add dishes in the Takeaway section, choose your collection time, and pay when you collect. Shall I take you there?";
+
+function answer(raw){
+  const t = " " + raw.toLowerCase() + " ";
+
+  /* --- lead capture flow (booking / contact details) --- */
+  if(lead){
+    if(/cancel|stop|never mind/.test(t)){ lead = null;
+      return botSay("No problem, I have cancelled that. Anything else I can help with?"); }
+    if(lead.step === "name"){
+      lead.data.name = raw.trim(); lead.step = "detail";
+      return botSay(lead.kind === "table"
+        ? "Thank you, " + lead.data.name + ". How many guests, and which day and time were you thinking?"
+        : "Thank you, " + lead.data.name + ". What would you like the team to help with — a stay, an event, or something else?");
+    }
+    if(lead.step === "detail"){
+      lead.data.detail = raw.trim(); lead.step = "contact";
+      return botSay("Lovely. And what is the best phone number or email for us to confirm on?");
+    }
+    if(lead.step === "contact"){
+      lead.data.contact = raw.trim();
+      const d = lead.data, kind = lead.kind; lead = null;
+      return botSay("Perfect — I have passed that to the team:\n\n" +
+        "• Name: **" + d.name + "**\n• " + (kind==="table" ? "Table" : "Enquiry") + ": " + d.detail +
+        "\n• Contact: " + d.contact + "\n\nWe will confirm shortly. If it is urgent, email **hello@castlefarm.kitchen**.",
+        ["Takeaway menu","Opening hours","Contact"]);
+    }
+  }
+
+  /* --- intents --- */
+  if(/take me|yes please|go there|show me the menu page/.test(t) && /menu|order|takeaway|yes|there/.test(t)){
+    document.getElementById("takeaway").scrollIntoView({behavior:"smooth"});
+    return botSay("There you go — the takeaway menu is on screen. Add what you fancy and pick a collection time.",
+      ["Friday curry","Sunday roast","Opening hours"]);
+  }
+  if(/curry|friday/.test(t))
+    return botSay("**Friday Curry — £14.95.**\nOur curry of the week, gently spiced, served with rice and a warm naan. A vegetarian option is always available.\n\nCollection is on Fridays between 17:00 and 20:30 from the deli counter. Order in the Takeaway section and pay on collection.",
+      ["Takeaway menu","Sunday roast","Book a table"]);
+  if(/roast|sunday/.test(t))
+    return botSay("**Sunday Roast — £16.95.**\nRoast of the day with crisp roast potatoes, seasonal vegetables, Yorkshire pudding and proper gravy.\n\nCollection is on Sundays between 12:00 and 15:30. Cauliflower cheese (£4.95) and sticky toffee pudding (£6.50) travel very well with it.",
+      ["Takeaway menu","Friday curry","Opening hours"]);
+  if(/menu|takeaway|take away|order|price|cost|how much/.test(t))
+    return botSay(MENU_TEXT, ["Friday curry","Sunday roast","Book a table"]);
+  if(/collect|pick ?up|when.*ready|how.*order/.test(t))
+    return botSay("Collection is simple:\n\n1. Add dishes in the Takeaway section\n2. Choose Friday (curry, 17:00–20:30) or Sunday (roast, 12:00–15:30) and a time slot\n3. Add your name and phone, then place the order\n4. Collect from the deli counter and pay there\n\nNo account and no phone queue needed.",
+      ["Takeaway menu","Opening hours","Contact"]);
+  if(/hour|open|close|when/.test(t))
+    return botSay("Our opening hours:\n\n• Monday – Thursday: 9:00 – 17:00\n• **Friday (curry night): 9:00 – 21:00**\n• Saturday: 9:00 – 17:00\n• **Sunday (roast day): 9:00 – 16:00**\n\nTakeaway collection: Fridays 17:00–20:30, Sundays 12:00–15:30.",
+      ["Takeaway menu","Book a table","Contact"]);
+  if(/book|table|reserve|reservation/.test(t)){
+    lead = {kind:"table", step:"name", data:{}};
+    return botSay("I would be glad to take a table booking for the team. First, what name shall I put it under?",
+      ["Cancel"]);
+  }
+  if(/stay|room|sleep|overnight|accommodation|bed/.test(t)){
+    lead = {kind:"stay", step:"name", data:{}};
+    return botSay("We have restful rooms at the farm with a proper breakfast, minutes from Bath. I can pass your details to the team to check dates — what is your name?",
+      ["Cancel","Opening hours"]);
+  }
+  if(/deli|shop|cheese|bread|grocer/.test(t))
+    return botSay("The deli counter is full of West Country cheeses, cured meats, fresh bread, pies and salads, and the farm shop stocks vegetables, eggs, preserves and cider from local makers.\n\nBoth are open whenever the farm is — shall I share the hours?",
+      ["Opening hours","Takeaway menu","Contact"]);
+  if(/vegetarian|vegan|gluten|allerg|nut|dairy/.test(t))
+    return botSay("We always have a vegetarian curry on Fridays, and the kitchen is careful with allergies. Add a note in the order notes when you order, or email **hello@castlefarm.kitchen** before you come and we will look after you.",
+      ["Friday curry","Takeaway menu","Contact"]);
+  if(/where|location|address|park|directions|find you|bath/.test(t))
+    return botSay("We are at **Castle Farm, Midford, Bath** — in the Midford valley, a short drive or cycle from Bath city centre. Parking is available at the farm, and takeaway is collected from the deli counter.",
+      ["Opening hours","Takeaway menu","Contact"]);
+  if(/contact|email|phone|call|talk|human|person/.test(t))
+    return botSay("You can reach the team at **hello@castlefarm.kitchen** for bookings, stays and events.\n\nOr leave your details with me here and I will pass them on — just say “book a table” or “leave my details”.",
+      ["Book a table","Leave my details","Opening hours"]);
+  if(/leave my details|my details|call me back|get back to me/.test(t)){
+    lead = {kind:"enquiry", step:"name", data:{}};
+    return botSay("Of course. What is your name?", ["Cancel"]);
+  }
+  if(/hello|hi|hey|morning|afternoon|evening/.test(t))
+    return botSay("Hello! Lovely to see you at Castle Farm. Are you thinking Friday curry, Sunday roast, or a visit to the restaurant, deli and shop?");
+  if(/thank|great|perfect|lovely/.test(t))
+    return botSay("You are very welcome. We hope to see you at the farm soon — curry on Friday, roast on Sunday.");
+  if(/pay|card|cash|payment/.test(t))
+    return botSay("For takeaway you simply pay on collection at the deli counter — card or cash. No prepayment needed when you order online.",
+      ["Takeaway menu","Opening hours"]);
+
+  return botSay("I can help with the takeaway menu, Friday curry, Sunday roast, collection times, opening hours, table bookings and stays.\n\nTry one of the options below, or email the team at **hello@castlefarm.kitchen**.");
+}
+
+/* ================= init ================= */
+renderMenu();
+renderBasket();
+setDay("Friday");
+
+/* Demo helpers for screenshots / walkthroughs: ?chat=1 or ?order=1 */
+const params = new URLSearchParams(location.search);
+if(params.get("order") === "1"){
+  cart = {curry:2, naan:1, sticky:1};
+  renderBasket();
+  document.getElementById("custName").value = "Alex Morgan";
+  document.getElementById("custPhone").value = "07700 900123";
+  document.getElementById("slot").selectedIndex = 3;
+}
+if(params.get("chat") === "1"){
+  document.getElementById("takeaway").scrollIntoView({behavior:"auto"});
+  toggleChat();
+  setTimeout(()=>{ addMsg("What is on the takeaway menu?", "user"); }, 900);
+  setTimeout(()=>{ addMsg(MENU_TEXT, "bot"); renderQuick(["Friday curry","Sunday roast","Book a table"]); }, 1750);
+}
+</script>
+</body>
+</html>
