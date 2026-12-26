@@ -1,0 +1,42 @@
+name: Unzip demo
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'demos/sa-web-studio-chatbot/SA-Web-Studio-Chatbot-Demo.zip'
+      - '.github/workflows/unzip-demo.yml'
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract
+        run: |
+          python3 << 'PY'
+          import zipfile, pathlib, shutil
+          dest = pathlib.Path('demos/sa-web-studio-chatbot')
+          zpath = dest/'SA-Web-Studio-Chatbot-Demo.zip'
+          with zipfile.ZipFile(zpath) as z:
+              print(z.namelist())
+              z.extractall(dest/'_extracted')
+          ext = dest/'_extracted'
+          idx = list(ext.rglob('index.html'))
+          if idx:
+              src = idx[0].parent
+              for p in src.rglob('*'):
+                  if p.is_file():
+                      target = dest/p.relative_to(src)
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copy2(p, target)
+          shutil.rmtree(ext, ignore_errors=True)
+          zpath.unlink(missing_ok=True)
+          PY
+      - name: Commit extracted
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet || git commit -m 'Add SA Web Studio chatbot demo'
+          git push
