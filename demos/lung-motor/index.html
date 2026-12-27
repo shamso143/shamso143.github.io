@@ -70,10 +70,20 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
 .cin button{background:var(--acc);color:#fff;border:0;border-radius:30px;padding:0 18px;font-weight:700;cursor:pointer}
 @media(max-width:640px){.chat{right:4vw;bottom:150px}.chatbtn{bottom:86px}}
 
+
+.mapsec{background:#fff}
+.mapwrap{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1.4fr;gap:26px;align-items:stretch}
+.mapcard{background:linear-gradient(135deg,var(--dark),var(--acc));color:#fff;border-radius:26px;padding:34px;box-shadow:0 30px 60px rgba(0,0,0,.25);display:flex;flex-direction:column;justify-content:center}
+.mapcard h3{font-size:26px;margin-bottom:12px}.mapcard p{opacity:.92;line-height:1.7}
+.mapaddr{font-size:18px;font-weight:700;margin:14px 0;line-height:1.6}
+.dirbtn{display:inline-block;margin-top:20px;background:#fff;color:var(--dark);text-decoration:none;padding:16px 26px;border-radius:34px;font-weight:800;font-size:16px;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.dirbtn:hover{transform:translateY(-2px)}
+.mapframe{border:0;width:100%;height:100%;min-height:380px;border-radius:26px;box-shadow:0 30px 60px rgba(0,0,0,.22)}
+@media(max-width:820px){.mapwrap{grid-template-columns:1fr}.mapframe{min-height:320px}}
 </style></head><body>
 <div class="top">SALES CENTRE WHATSAPP · <a href="https://wa.me/60128873786">+60128873786</a> · SARIKEI, SARAWAK</div>
 <header><div class="logo">LUNG <span>MOTOR</span><small>SARIKEI · SARAWAK</small></div>
-<nav><a href="#stock">Cars</a><a href="#loan">Loan</a><a href="#testdrive">Test Drive</a><a href="#contact">Contact</a>
+<nav><a href="#stock">Cars</a><a href="#loan">Loan</a><a href="#testdrive">Test Drive</a><a href="#visit">Visit Us</a><a href="#contact">Contact</a>
 <a class="wabtn" href="https://wa.me/60128873786?text=Hello%20Lung%20Motor%2C%20I%20am%20looking%20for%20a%20car.">WhatsApp +60128873786</a></nav></header>
 
 <div class="hero"><div class="in"><div class="tag">SARIKEI · SARAWAK · MALAYSIA</div>
@@ -116,6 +126,14 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
 </div>
 <button class="sendwa" onclick="sendTD()">Book via WhatsApp</button></div></section>
 
+
+<section id="visit" class="mapsec"><div class="sec-t"><h2>Visit Us — Find Our Shop</h2><p>See us on the map. Tap the button to open Google Maps and get directions to Lung Motor.</p></div>
+<div class="mapwrap">
+<div class="mapcard"><h3>📍 Lung Motor</h3><p>Visit our sales centre in Bandar Sarikei to see cars in person and book a test drive. Tap the button and Google Maps will guide you straight to our shop.</p><p class="mapaddr">71, Jln Kiong Soon, Bandar Sarikei, 96100 Sarikei, Sarawak, Malaysia</p>
+<a class="dirbtn" href="https://www.google.com/maps/search/?api=1&query=Lung+Motor+71+Jln+Kiong+Soon+Sarikei" target="_blank" rel="noopener">🧭 Open in Google Maps / Get Directions</a></div>
+<iframe class="mapframe" src="https://maps.google.com/maps?q=2.115343,111.521946&z=16&output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="Lung Motor location map"></iframe>
+</div></section>
+
 <section id="contact" class="contact"><div class="sec-t"><h2>Contact Lung Motor</h2><p>Sarikei, Sarawak, Malaysia · Follow us on Facebook for latest stock</p></div>
 <p class="big">WhatsApp +60128873786</p></section>
 
@@ -128,7 +146,7 @@ Sarikei, Sarawak, Malaysia<br><small>Demo website concept — sample stock and g
 
 <button class="chatbtn" id="chatbtn">💬 Chat with us</button>
 <div class="chat" id="chat"><header><div><b>Lung Motor Assistant</b><small>Online · replies instantly</small></div><button class="x" id="chatx">×</button></header>
-<div class="msgs" id="msgs"></div><div class="quick"><button>Cars in stock</button><button>Loan & monthly</button><button>Insurance renewal</button><button>Book a test drive</button><button>Contact</button></div>
+<div class="msgs" id="msgs"></div><div class="quick"><button>Cars in stock</button><button>Loan & monthly</button><button>Insurance renewal</button><button>Book a test drive</button><button>Where are you located?</button><button>Contact</button></div>
 <div class="cin"><input id="cin" placeholder="Type your question..."><button id="send">Send</button></div></div>
 <script>
 function calc(){const p=+document.getElementById('lp').value||0,d=+document.getElementById('ld').value||0,y=+document.getElementById('ly').value,r=(+document.getElementById('lr').value||0)/100;
@@ -145,7 +163,7 @@ window.open('https://wa.me/60128873786?text='+encodeURIComponent(t),'_blank')}
 <script>document.querySelectorAll('img[data-i]').forEach(im=>{const v=getComputedStyle(document.documentElement).getPropertyValue('--'+im.dataset.i).trim();im.src=v.slice(5,-2)})</script>
 
 <script>
-const CFG={"wa": "+60128873786", "hello": "Hello! Welcome to Lung Motor Sarikei. Ask me about cars in stock, prices, loan, insurance renewal or booking a test drive.", "demoQ": "Can I book a test drive?", "rules": [[["test drive", "test-drive", "try"], "Yes! Fill the Test Drive form on this page and it sends straight to our WhatsApp +60128873786. Or WhatsApp us your name, car model and preferred date/time."], [["loan", "finance", "monthly", "installment", "instalment"], "We help with car loan applications. Use the Loan Calculator on this page for an estimate, then WhatsApp +60128873786 with your IC income details for a proper check. Final approval is by the bank."], [["insurance", "renew"], "Yes, we do insurance renewal. WhatsApp +60128873786 with your car plate number and we will quote your renewal."], [["price", "stock", "car", "available", "suv", "sedan"], "See the Sample Stock section on this page for cars and guide prices. Stock changes fast \u2014 WhatsApp +60128873786 to confirm the latest cars available in Sarikei."], [["contact", "whatsapp", "phone", "location", "where", "sarikei"], "Sales Centre WhatsApp: +60128873786\\nLocation: Sarikei, Sarawak, Malaysia\\nFollow us on Facebook for latest stock."], [["hi", "hello", "salam"], "Hello! Looking for a car, loan help, insurance renewal, or a test drive?"]]};
+const CFG={"wa": "+60128873786", "hello": "Hello! Welcome to Lung Motor Sarikei. Ask me about cars in stock, prices, loan, insurance renewal or booking a test drive.", "demoQ": "Can I book a test drive?", "rules": [[["test drive", "test-drive", "try"], "Yes! Fill the Test Drive form on this page and it sends straight to our WhatsApp +60128873786. Or WhatsApp us your name, car model and preferred date/time."], [["loan", "finance", "monthly", "installment", "instalment"], "We help with car loan applications. Use the Loan Calculator on this page for an estimate, then WhatsApp +60128873786 with your IC income details for a proper check. Final approval is by the bank."], [["insurance", "renew"], "Yes, we do insurance renewal. WhatsApp +60128873786 with your car plate number and we will quote your renewal."], [["price", "stock", "car", "available", "suv", "sedan"], "See the Sample Stock section on this page for cars and guide prices. Stock changes fast \u2014 WhatsApp +60128873786 to confirm the latest cars available in Sarikei."], [["where", "located", "location", "direction", "directions", "map", "address", "visit", "shop"], "We are located at: 71, Jln Kiong Soon, Bandar Sarikei, 96100 Sarikei, Sarawak, Malaysia\nTap here for directions on Google Maps:\nhttps://www.google.com/maps/search/?api=1&query=Lung+Motor+71+Jln+Kiong+Soon+Sarikei\nYou can also see the map in the Visit Us section on this page."], [["contact", "whatsapp", "phone", "location", "where", "sarikei"], "Sales Centre WhatsApp: +60128873786\\nLocation: Sarikei, Sarawak, Malaysia\\nFollow us on Facebook for latest stock."], [["hi", "hello", "salam"], "Hello! Looking for a car, loan help, insurance renewal, or a test drive?"]]};
 const chat=document.getElementById('chat'),msgs=document.getElementById('msgs');
 function add(t,who){const d=document.createElement('div');d.className='m '+who;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
 function bot(t){setTimeout(()=>add(t,'bot'),350)}
