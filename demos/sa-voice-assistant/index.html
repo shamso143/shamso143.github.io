@@ -58,6 +58,11 @@
   .seg button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 6px 16px rgba(109,92,255,.5)}
   .tgl{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);background:rgba(0,0,0,.3);border:1px solid var(--line);padding:8px 14px;border-radius:999px;cursor:pointer;user-select:none}
   .tgl input{accent-color:var(--acc);width:16px;height:16px;cursor:pointer}
+  .voicerow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:12px}
+  .voicerow label{font-size:13px;color:var(--mut)}
+  .voicerow select{max-width:100%;background:rgba(0,0,0,.45);color:var(--txt,#fff);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer}
+  .voicenote{font-size:12.5px;color:var(--mut);text-align:center;line-height:1.6;margin-top:8px;max-width:560px;margin-left:auto;margin-right:auto}
+  .voicenote b{color:var(--txt,#fff)}
   .typerow{display:flex;gap:10px;margin-top:16px}
   .typerow input{flex:1;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:14px;padding:13px 16px;color:var(--txt);font-size:15px;outline:none;min-width:0}
   .typerow input:focus{border-color:var(--acc2)}
@@ -173,6 +178,12 @@
       <label class="tgl"><input type="checkbox" id="voiceOn" checked> 🔊 Voice reply</label>
       <label class="tgl"><input type="checkbox" id="panelOn" checked> 👁️ Steps panel</label>
     </div>
+    <div class="voicerow">
+      <label for="voicePick">🗣️ Awaz / Voice:</label>
+      <select id="voicePick" aria-label="Voice choose karein"></select>
+      <button class="smallbtn" id="voiceTest" type="button">▶ Awaz suno</button>
+    </div>
+    <p class="voicenote" id="voiceNote">Awaz load ho rahi hai…</p>
 
     <div class="typerow">
       <input id="typeInput" type="text" placeholder="Type here… e.g. add task buy milk / waqt kya hai" autocomplete="off">
@@ -446,16 +457,96 @@ function brain(raw){
   return null;
 }
 
-/* ---------- Speak ---------- */
+/* ---------- Speak / Urdu voice ---------- */
+var allVoices=[],chosenVoice=null;
+function voiceRank(v){
+  var l=(v.lang||'').toLowerCase().replace('_','-');
+  if(ur()){
+    if(l==='ur-pk')return 0;
+    if(l.indexOf('ur')===0)return 1;
+    if(l==='hi-in')return 2;
+    if(l.indexOf('hi')===0)return 3;
+    if(l.indexOf('en')===0)return 4;
+    return 5;
+  }
+  if(l==='en-us')return 0;
+  if(l.indexOf('en')===0)return 1;
+  if(l.indexOf('ur')===0)return 2;
+  if(l.indexOf('hi')===0)return 3;
+  return 4;
+}
+function pickBestVoice(){
+  if(!allVoices.length)return null;
+  var saved='';try{saved=localStorage.getItem('sa-assistant-voice')||''}catch(e){}
+  if(saved){
+    var m=allVoices.filter(function(v){return v.name+'|'+v.lang===saved})[0];
+    if(m)return m;
+  }
+  return allVoices.slice().sort(function(a,b){return voiceRank(a)-voiceRank(b)})[0];
+}
+function renderVoiceUI(){
+  var sel=$('voicePick'),note=$('voiceNote');
+  if(!('speechSynthesis' in window)){
+    sel.innerHTML='<option>Voice is browser mein nahi</option>';
+    note.innerHTML='Is browser mein bolne wali awaz nahi hai. Chrome use karein.';
+    return;
+  }
+  if(!allVoices.length){
+    sel.innerHTML='<option>Awaz load ho rahi hai…</option>';
+    note.textContent='Device ki awazein load ho rahi hain, thora intezar karein.';
+    return;
+  }
+  var list=allVoices.filter(function(v){
+    var l=(v.lang||'').toLowerCase();
+    return l.indexOf('ur')===0||l.indexOf('hi')===0||l.indexOf('en')===0;
+  }).sort(function(a,b){return voiceRank(a)-voiceRank(b)});
+  if(!list.length)list=allVoices.slice();
+  sel.innerHTML='';
+  list.forEach(function(v){
+    var o=document.createElement('option');
+    o.value=v.name+'|'+v.lang;
+    o.textContent=v.name+' ('+v.lang+')';
+    sel.appendChild(o);
+  });
+  chosenVoice=pickBestVoice();
+  if(chosenVoice)sel.value=chosenVoice.name+'|'+chosenVoice.lang;
+  var hasUrdu=allVoices.some(function(v){return (v.lang||'').toLowerCase().indexOf('ur')===0});
+  var hasHindi=allVoices.some(function(v){return (v.lang||'').toLowerCase().indexOf('hi')===0});
+  if(ur()&&!hasUrdu&&!hasHindi){
+    note.innerHTML='⚠️ <b>Is device mein Urdu awaz nahi hai</b>, is liye jawab English awaz mein sunai dega. Phone ki Settings mein ja kar Text-to-speech / Speech services mein <b>Urdu (Pakistan)</b> voice add karein, phir page dobara kholein — awaz khud Urdu ho jayegi.';
+  }else if(ur()&&!hasUrdu&&hasHindi){
+    note.innerHTML='Is device mein Urdu awaz nahi mili, is liye qareebi <b>Hindi awaz</b> use ho rahi hai — lafz Urdu jaisay hi sunai denge. Asal Urdu ke liye Settings → Text-to-speech mein Urdu (Pakistan) voice add karein.';
+  }else{
+    note.innerHTML='Abhi ye awaz chal rahi hai: <b>'+escapeHtml(chosenVoice?chosenVoice.name+' ('+chosenVoice.lang+')':'—')+'</b>. Pasand na aye to upar list se doosri awaz chun lein.';
+  }
+}
+function loadVoices(){
+  if(!('speechSynthesis' in window))return;
+  allVoices=speechSynthesis.getVoices()||[];
+  renderVoiceUI();
+}
+if('speechSynthesis' in window){
+  loadVoices();
+  speechSynthesis.onvoiceschanged=loadVoices;
+  /* Kuch browsers voices dair se dete hain */
+  setTimeout(loadVoices,300);setTimeout(loadVoices,1000);setTimeout(loadVoices,2500);
+  setTimeout(function(){
+    if(!allVoices.length){
+      $('voicePick').innerHTML='<option>Koi awaz nahi mili</option>';
+      $('voiceNote').innerHTML='⚠️ <b>Is device/browser mein bolne wali awaz nahi mili.</b> Phone ki Settings mein Text-to-speech / Speech services mein <b>Urdu (Pakistan)</b> voice add karein aur Chrome mein page dobara kholein.';
+    }
+  },4000);
+}
 function speak(text){
   if(!$('voiceOn').checked||!('speechSynthesis' in window))return;
   try{
+    if(!allVoices.length)loadVoices();
+    if(!chosenVoice)chosenVoice=pickBestVoice();
     speechSynthesis.cancel();
     var u=new SpeechSynthesisUtterance(text.replace(/\n/g,'. '));
-    u.lang=lang;u.rate=0.98;
-    var vs=speechSynthesis.getVoices();
-    var v=vs.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(lang.slice(0,2))===0})[0];
-    if(v)u.voice=v;
+    if(chosenVoice){u.voice=chosenVoice;u.lang=chosenVoice.lang}
+    else u.lang=lang;
+    u.rate=0.95;
     u.onstart=function(){$('orb').classList.add('speaking');setAvatar('speaking')};
     u.onend=u.onerror=function(){$('orb').classList.remove('speaking');setAvatar('idle')};
     speechSynthesis.speak(u);
@@ -557,11 +648,20 @@ function setLang(l){
   lang=l;
   $('langUr').classList.toggle('on',ur());
   $('langEn').classList.toggle('on',!ur());
-  renderToday();renderChips();renderMemory();setAvatar('idle');
+  renderToday();renderChips();renderMemory();setAvatar('idle');chosenVoice=pickBestVoice();renderVoiceUI();
 }
 $('langUr').onclick=function(){setLang('ur-PK')};
 $('langEn').onclick=function(){setLang('en-US')};
 $('panelOn').onchange=function(){$('panelCard').style.display=this.checked?'':'none'};
+$('voicePick').onchange=function(){
+  try{localStorage.setItem('sa-assistant-voice',this.value)}catch(e){}
+  chosenVoice=pickBestVoice();renderVoiceUI();
+  speak(ur()?'Assalamualaikum, main SA Assistant hoon. Ye meri nayi awaz hai.':'Hello, I am SA Assistant. This is my new voice.');
+};
+$('voiceTest').onclick=function(){
+  if(!chosenVoice)chosenVoice=pickBestVoice();
+  speak(ur()?'Assalamualaikum, main SA Assistant hoon. Aaj ka din kaisa guzar raha hai?':'Hello, I am SA Assistant. How is your day going?');
+};
 $('sendBtn').onclick=function(){var v=$('typeInput').value;$('typeInput').value='';ask(v,'type')};
 $('typeInput').addEventListener('keydown',function(e){if(e.key==='Enter')$('sendBtn').click()});
 function renderChips(){
@@ -574,7 +674,6 @@ function renderChips(){
   });
 }
 renderToday();renderChips();
-if('speechSynthesis' in window)speechSynthesis.getVoices();
 
 /* Demo/test hooks: ?say=...&fail=1&lang=en — used for screenshots and checks */
 var q=new URLSearchParams(location.search);
@@ -582,7 +681,7 @@ if(q.get('lang')==='en')setLang('en-US');
 addMsg('bot',dayGreeting()+who()+'! Main SA Assistant hoon. '+(ur()?'Mic dabao aur bolo, ya chip dabao. Pehle apna naam batao: “Mera naam … hai”.':'Tap the mic and speak, or tap a chip. First tell me your name: “My name is …”.'));
 if(q.get('fail')==='1')$('failSwitch').checked=true;
 if(q.get('say'))setTimeout(function(){ask(q.get('say'),'type')},500);
-window.__voiceAssistant={ask:ask,tasks:function(){return tasks},memory:function(){return memory},state:function(){return avatarState}};
+window.__voiceAssistant={ask:ask,voice:function(){return chosenVoice?chosenVoice.name+' ('+chosenVoice.lang+')':null},voices:function(){return allVoices.length},tasks:function(){return tasks},memory:function(){return memory},state:function(){return avatarState}};
 })();
 </script>
 </body>
