@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SA Voice Assistant — Talking AI Assistant Demo</title>
-<meta name="description" content="A talking voice assistant demo with a step-by-step 'Why did it say that?' panel. Urdu and English.">
+<title>SA Assistant — Jarvis-Style Voice Assistant</title>
+<meta name="description" content="SA Assistant: a Jarvis-style talking assistant with a particle avatar, memory, day plan and step-by-step panel. Urdu and English.">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   :root{
@@ -116,7 +116,21 @@
   .feat b{display:block;margin-bottom:6px}
   .feat p{color:var(--mut);font-size:13.5px;line-height:1.6}
   footer{text-align:center;color:var(--mut);font-size:12.5px;padding:0 20px 34px;line-height:1.7}
-  @media(max-width:920px){.layout{grid-template-columns:1fr}.feats{grid-template-columns:1fr}.orb{width:148px;height:148px;font-size:50px}.chat{max-height:300px}}
+  /* Jarvis HUD */
+  .hud{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+  .hudbox{background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.35);border-radius:14px;padding:10px 12px;text-align:center;
+    clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+  .hudbox .lab{font-size:10px;letter-spacing:1.6px;color:var(--acc2);text-transform:uppercase;display:block}
+  .hudbox .val{font-size:15px;font-weight:800;margin-top:3px;display:block}
+  .orb{width:248px;height:248px;background:radial-gradient(circle,rgba(0,212,255,.10),rgba(109,92,255,.05) 60%,transparent 72%);
+    box-shadow:none;font-size:34px}
+  .orb canvas{position:absolute;inset:0;width:100%;height:100%}
+  .orb .micic{position:relative;z-index:2;text-shadow:0 0 18px rgba(0,212,255,.9);pointer-events:none}
+  .orb.listening,.orb.speaking{background:radial-gradient(circle,rgba(255,84,112,.12),transparent 72%)}
+  .orb.speaking{background:radial-gradient(circle,rgba(46,230,168,.12),transparent 72%)}
+  .memlist{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .memlist li{background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.25);border-radius:12px;padding:10px 13px;font-size:14px;line-height:1.45}
+  @media(max-width:920px){.hud{grid-template-columns:repeat(3,1fr)}.orb{width:210px;height:210px}}{.layout{grid-template-columns:1fr}.feats{grid-template-columns:1fr}.orb{width:148px;height:148px;font-size:50px}.chat{max-height:300px}}
 </style>
 </head>
 <body>
@@ -125,24 +139,28 @@
 <header>
   <div class="brand">
     <div class="logo">🎙️</div>
-    <div><b>SA Voice Assistant</b><span>Bolny wala AI assistant — demo</span></div>
+    <div><b>SA Assistant</b><span>Jarvis-style bolny wala assistant</span></div>
   </div>
   <div class="pill">● <b>Demo brain</b> · real AI not connected yet</div>
 </header>
 
 <section class="hero">
-  <h1>Talk to it. It talks back.<br><span class="grad">And shows every step.</span></h1>
-  <p>Apna voice assistant — Urdu ya English mein bolo, ye jawab bol kar dega, aaj ke kaam yaad rakhega, din ka plan banayega. Aur side panel mein step by step dikhega ke jawab kaise bana, kahan galti hui.</p>
+  <h1>Meet SA Assistant.<br><span class="grad">It lives in your system.</span></h1>
+  <p>Jarvis jaisa assistant — Urdu ya English mein bolo, ye bol kar jawab dega, tumhari baatein yaad rakhega, din ka plan banayega. Particle avatar us ki shakal hai, aur side panel mein har jawab ke steps dikhenge.</p>
 </section>
 
 <main class="layout">
   <!-- Assistant -->
   <section class="card">
-    <h2>🎙️ Assistant</h2>
-    <p class="sub">Mic dabao aur bolo — ya neeche likh kar bhejo. Try: “Mera kaam likho client ko call karni hai”</p>
+    <div class="hud">
+      <div class="hudbox"><span class="lab">Assistant</span><span class="val">SA Assistant</span></div>
+      <div class="hudbox"><span class="lab">Status</span><span class="val" id="hudStatus">Idle</span></div>
+      <div class="hudbox"><span class="lab">Mood</span><span class="val" id="hudMood">😌 Calm</span></div>
+    </div>
+    <p class="sub">Mic dabao aur bolo — ya neeche likh kar bhejo. Try: “Mera naam … hai” phir “Yaad rakho …”</p>
 
     <div class="orbwrap">
-      <button class="orb" id="orb" aria-label="Tap to talk">🎤</button>
+      <button class="orb" id="orb" aria-label="Tap to talk"><canvas id="avatar" width="496" height="496"></canvas><span class="micic">🎤</span></button>
       <div class="status" id="status"><b>Tap the mic</b> and speak — Urdu ya English</div>
       <div class="transcript"><span class="lab">You said / Aap ne kaha</span><span id="transcript">…</span></div>
     </div>
@@ -180,6 +198,16 @@
       <p class="note">Tasks isi browser mein save hotay hain (localStorage). Bolo: “add task …” ya “mera kaam likho …”, phir “din ka plan banao”.</p>
     </section>
 
+    <!-- Memory -->
+    <section class="card panel">
+      <div class="todayhead">
+        <div><h2>🧠 Memory / Yaad</h2><div class="sub" style="margin:2px 0 0">Jo batao ge, SA Assistant yaad rakhega</div></div>
+        <button class="smallbtn" id="clearMem">Bhool jao</button>
+      </div>
+      <ul class="memlist" id="memList"></ul>
+      <p class="note">Bolo: “Mera naam … hai”, “Yaad rakho …”, phir poochho “Tumhein kya yaad hai”. Memory isi browser mein save hoti hai.</p>
+    </section>
+
     <!-- Steps panel -->
     <section class="card panel" id="panelCard">
       <h2>🔍 Why did it say that?</h2>
@@ -197,7 +225,7 @@
 <section class="feats">
   <div class="feat"><div class="ic">🗣️</div><b>Bolny wala — Urdu + English</b><p>Browser ki speech recognition se sunta hai aur voice mein jawab deta hai. Mic na chale to likh kar bhi kaam karta hai.</p></div>
   <div class="feat"><div class="ic">🪜</div><b>Step-by-step panel</b><p>Har jawab ka saboot: konsa intent match hua, source kya tha, Model A chala ya fail hua, backup ne jawab diya ya nahi.</p></div>
-  <div class="feat"><div class="ic">📋</div><b>Din ka plan</b><p>Awaz se kaam add karo, list suno, kaam complete karo — assistant aaj ka plan bana kar bol kar sunata hai.</p></div>
+  <div class="feat"><div class="ic">🧠</div><b>Memory + personality</b><p>Naam aur baatein yaad rakhta hai, mood badalta hai, waqt ke hisaab se salaam karta hai — Jarvis jaisa character.</p></div>
 </section>
 
 <footer>SA Web Studio — voice assistant demo · Demo brain, real AI model baad mein server se connect hoga (README dekho)<br>Mic ke liye Chrome + HTTPS (ya localhost) chahiye</footer>
@@ -215,6 +243,84 @@ if(!Array.isArray(tasks)){
 }
 function saveTasks(){try{localStorage.setItem('sa-voice-tasks',JSON.stringify(tasks))}catch(e){}}
 function ur(){return lang==='ur-PK'}
+
+/* ---------- Memory ---------- */
+var memory={name:'',facts:[]};
+try{var _m=JSON.parse(localStorage.getItem('sa-assistant-memory')||'null');if(_m&&Array.isArray(_m.facts))memory=_m}catch(e){}
+function saveMemory(){try{localStorage.setItem('sa-assistant-memory',JSON.stringify(memory))}catch(e){}}
+function renderMemory(){
+  var ul=$('memList');ul.innerHTML='';
+  var items=[];
+  if(memory.name)items.push('👤 Naam: '+memory.name);
+  memory.facts.forEach(function(f){items.push('📌 '+f)});
+  if(!items.length){ul.innerHTML='<li class="empty">Abhi kuch yaad nahi. Bolo: “Mera naam … hai”</li>';return}
+  items.forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li)});
+}
+$('clearMem').onclick=function(){memory={name:'',facts:[]};saveMemory();renderMemory();setMood('😌','Calm')};
+function who(){return memory.name?(' '+memory.name):''}
+function dayGreeting(){
+  var h=new Date().getHours();
+  if(ur())return h<12?'Subah bakhair':(h<17?'Assalam o alaikum':(h<21?'Shaam bakhair':'Assalam o alaikum'));
+  return h<12?'Good morning':(h<17?'Good afternoon':'Good evening');
+}
+
+/* ---------- Avatar + mood ---------- */
+var avatarState='idle';
+function setAvatar(st){
+  avatarState=st;
+  $('hudStatus').textContent=st.charAt(0).toUpperCase()+st.slice(1);
+}
+function setMood(icon,label){$('hudMood').textContent=icon+' '+label}
+(function avatar(){
+  var cv=$('avatar');if(!cv||!cv.getContext)return;
+  var ctx=cv.getContext('2d'),W=cv.width,H=cv.height,cx=W/2,cy=H/2;
+  var N=650,pts=[],i;
+  for(i=0;i<N;i++){
+    var y=1-(i/(N-1))*2,r=Math.sqrt(Math.max(0,1-y*y)),th=i*2.399963;
+    pts.push({x:Math.cos(th)*r,y:y,z:Math.sin(th)*r});
+  }
+  var rot=0,t=0;
+  var colors={idle:[0,212,255],listening:[255,84,112],thinking:[177,140,255],speaking:[46,230,168]};
+  function frame(){
+    t+=0.016;
+    var speed=avatarState==='thinking'?0.045:(avatarState==='listening'?0.02:0.008);
+    rot+=speed;
+    var pulse=avatarState==='speaking'?1+Math.sin(t*14)*0.10+Math.sin(t*23)*0.05
+      :avatarState==='listening'?1.06+Math.sin(t*6)*0.05
+      :avatarState==='thinking'?0.96+Math.sin(t*9)*0.04
+      :1+Math.sin(t*2)*0.025;
+    var R=165*pulse,c=colors[avatarState]||colors.idle;
+    ctx.clearRect(0,0,W,H);
+    var glow=ctx.createRadialGradient(cx,cy,10,cx,cy,R*1.35);
+    glow.addColorStop(0,'rgba('+c[0]+','+c[1]+','+c[2]+',0.28)');
+    glow.addColorStop(1,'rgba('+c[0]+','+c[1]+','+c[2]+',0)');
+    ctx.fillStyle=glow;ctx.beginPath();ctx.arc(cx,cy,R*1.35,0,7);ctx.fill();
+    var cosr=Math.cos(rot),sinr=Math.sin(rot),tilt=0.42,cost=Math.cos(tilt),sint=Math.sin(tilt);
+    var proj=pts.map(function(p){
+      var x=p.x*cosr+p.z*sinr,z=-p.x*sinr+p.z*cosr;
+      var y2=p.y*cost-z*sint,z2=p.y*sint+z*cost;
+      return{x:cx+x*R,y:cy+y2*R,z:z2};
+    }).sort(function(a,b){return a.z-b.z});
+    proj.forEach(function(p){
+      var a=0.25+((p.z+1)/2)*0.75,sz=1.2+((p.z+1)/2)*2.6;
+      ctx.fillStyle='rgba('+c[0]+','+c[1]+','+c[2]+','+a+')';
+      ctx.beginPath();ctx.arc(p.x,p.y,sz,0,7);ctx.fill();
+    });
+    /* eyes */
+    ctx.fillStyle='rgba(255,255,255,0.95)';
+    [-0.34,0.34].forEach(function(ex){
+      ctx.beginPath();ctx.arc(cx+ex*R,cy-0.12*R,avatarState==='listening'?9:7,0,7);ctx.fill();
+    });
+    /* mouth arc, opens when speaking */
+    var mo=avatarState==='speaking'?14+Math.abs(Math.sin(t*14))*22:8;
+    ctx.strokeStyle='rgba(255,255,255,0.9)';ctx.lineWidth=5;ctx.lineCap='round';
+    ctx.beginPath();ctx.arc(cx,cy+0.30*R,0.30*R,Math.PI*0.18,Math.PI*0.82);ctx.stroke();
+    ctx.beginPath();ctx.ellipse(cx,cy+0.42*R,0.16*R,mo,0,0,7);
+    ctx.strokeStyle='rgba('+c[0]+','+c[1]+','+c[2]+',0.55)';ctx.lineWidth=3;ctx.stroke();
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
 
 /* ---------- Today panel ---------- */
 function renderToday(){
@@ -237,7 +343,7 @@ $('clearDone').onclick=function(){tasks=tasks.filter(function(x){return !x.done}
 /* ---------- Chat + steps ---------- */
 function addMsg(who,text){
   var d=document.createElement('div');d.className='msg '+who;
-  d.innerHTML='<span class="who">'+(who==='user'?'You':'Assistant')+'</span>';
+  d.innerHTML='<span class="who">'+(who==='user'?'You':'SA Assistant')+'</span>';
   d.appendChild(document.createTextNode(text));
   $('chat').appendChild(d);$('chat').scrollTop=$('chat').scrollHeight;
 }
@@ -272,13 +378,34 @@ function calc(text){
 }
 function brain(raw){
   var text=raw.trim(),low=text.toLowerCase();
-  var R=function(intent,source,reply){return{intent:intent,source:source,reply:reply}};
+  var R=function(intent,source,reply,mood){return{intent:intent,source:source,reply:reply,mood:mood}};
+  var nameM=text.match(/(?:mera naam|my name is)\s+(.+?)(?:\s+hai|\s*\.|$)/i);
+  if(nameM&&nameM[1].trim().length>1){
+    memory.name=nameM[1].trim().replace(/\b\w/g,function(ch){return ch.toUpperCase()});
+    saveMemory();renderMemory();
+    return R('Remember name','Memory (localStorage)',ur()?'Khush aamdeed,'+who()+'! Naam yaad kar liya hai. Ab main aap ko naam se bulaunga.':'Nice to meet you,'+who()+'! I have remembered your name.',['😊','Happy']);
+  }
+  var remM=text.match(/^(?:yaad rakho|remember(?: that)?)\s*[:\-]?\s+(.+)$/i);
+  if(remM&&remM[1].trim().length>2){
+    var fact=remM[1].trim();memory.facts.push(fact);saveMemory();renderMemory();
+    return R('Remember fact','Memory (localStorage)',ur()?'Yaad kar liya'+who()+': “'+fact+'”. Bhoolunga nahi.':'Remembered'+who()+': “'+fact+'”. I will not forget.',['🧠','Remembering']);
+  }
+  if(/kya yaad hai|what do you remember|meri memory|tumhein.*yaad/.test(low)){
+    var bits=[];if(memory.name)bits.push((ur()?'Aap ka naam ':'Your name is ')+memory.name);
+    memory.facts.forEach(function(f){bits.push(f)});
+    if(!bits.length)return R('Recall memory','Memory (localStorage)',ur()?'Abhi mujhe kuch yaad nahi. Apna naam batao, ya bolo “yaad rakho …”.':'I do not remember anything yet. Tell me your name, or say “remember …”.',['🤔','Curious']);
+    return R('Recall memory','Memory (localStorage)',(ur()?'Mujhe ye yaad hai:\n• ':'Here is what I remember:\n• ')+bits.join('\n• '),['🧠','Remembering']);
+  }
+  if(/kaise ho|kese ho|how are you|kya haal/.test(low))
+    return R('Small talk','Personality',ur()?'Main bilkul theek hoon'+who()+', shukriya poochne ke liye! Aap sunao, aaj ka din kaisa ja raha hai?':'I am doing great'+who()+', thanks for asking! How is your day going?',['😊','Happy']);
+  if(/shukriya|thank/.test(low))
+    return R('Thanks','Personality',ur()?'Koi baat nahi'+who()+'! Hamesha hazir hoon.':'You are welcome'+who()+'! Always here for you.',['😊','Happy']);
   if(/^(hi|hello|hey|salam|assalam|aoa)\b/.test(low)||/السلام/.test(text))
-    return R('Greeting','Built-in replies',ur()?'Wa alaikum assalam! Main aap ka voice assistant hoon. Bolo, aaj kya karna hai? “Din ka plan banao” keh kar dekho.':'Hello! I am your voice assistant. Say “plan my day” or “add task …” to begin.');
+    return R('Greeting','Personality + clock',dayGreeting()+who()+'! Main SA Assistant hoon, aap ka apna assistant. '+(ur()?'Bolo, aaj kya karna hai? “Din ka plan banao” keh kar dekho.':'Say “plan my day” or “add task …” to begin.'),['😊','Happy']);
   if(/\b(help|madad|commands|kya kar sakte|kya kya)\b/.test(low))
     return R('Help / commands','Built-in help',ur()?
-      'Main ye kar sakta hoon:\n• “Waqt kya hai” — time\n• “Aaj tareekh kya hai” — date\n• “Mera kaam likho …” — task add\n• “Mere kaam batao” — task list\n• “Din ka plan banao” — aaj ka plan\n• “Pehla kaam ho gaya” — task complete\n• “25 guna 4 kitna hota hai” — hisaab':
-      'I can do this:\n• “What is the time”\n• “What is the date today”\n• “Add task …”\n• “List my tasks”\n• “Plan my day”\n• “Complete task 1”\n• “Calculate 25 times 4”');
+      'Main ye kar sakta hoon:\n• “Waqt kya hai” — time\n• “Aaj tareekh kya hai” — date\n• “Mera kaam likho …” — task add\n• “Mere kaam batao” — task list\n• “Din ka plan banao” — aaj ka plan\n• “Pehla kaam ho gaya” — task complete\n• “25 guna 4 kitna hota hai” — hisaab\n• “Mera naam … hai” / “Yaad rakho …” — memory\n• “Tumhein kya yaad hai” — yaad suno':
+      'I can do this:\n• “What is the time”\n• “What is the date today”\n• “Add task …”\n• “List my tasks”\n• “Plan my day”\n• “Complete task 1”\n• “Calculate 25 times 4”\n• “My name is …” / “Remember …” — memory\n• “What do you remember”');
   if(/add task|add a task|new task|task add|mera kaam likho|kaam likho|reminder|yaad dilao/.test(low)){
     var t=cleanTask(text);
     if(t.length<2)return R('Add task (empty)','Task list',ur()?'Kaam kya likhoon? Bolo: “mera kaam likho” ke baad kaam batao.':'What should I add? Say “add task” followed by the task.');
@@ -291,7 +418,7 @@ function brain(raw){
     else if(/dusra|second/.test(low))idx=1;
     else if(/teesra|third/.test(low))idx=2;
     if(tasks[idx]&&!tasks[idx].done){tasks[idx].done=true;saveTasks();renderToday();
-      return R('Complete task','Task list',ur()?'Shabash! “'+tasks[idx].t+'” complete ho gaya.':'Done! “'+tasks[idx].t+'” is complete.');}
+      return R('Complete task','Task list',ur()?'Shabash'+who()+'! “'+tasks[idx].t+'” complete ho gaya. Mujhe khushi hui!':'Done'+who()+'! “'+tasks[idx].t+'” is complete. Proud of you!',['🎉','Proud']);}
     return R('Complete task (not found)','Task list',ur()?'Woh kaam list mein nahi mila ya pehle se complete hai.':'That task was not found, or it is already done.');
   }
   if(/plan my day|din ka plan|aaj ka plan|plan banao|schedule/.test(low)){
@@ -299,8 +426,8 @@ function brain(raw){
     if(!open.length)return R('Plan my day','Task list + clock',ur()?'Aaj koi kaam baqi nahi. Din khali hai — naya kaam bolo, main likh dunga.':'No open tasks today. Your day is clear — tell me a task and I will add it.');
     var lines=open.map(function(x,i){return (i+1)+'. '+x.t}).join('\n');
     return R('Plan my day','Task list + clock',ur()?
-      'Aaj ka plan, abhi '+fmtTime(new Date())+' baje hain. '+open.length+' kaam baqi hain:\n'+lines+'\nPehle number 1 wala karo, phir agla.':
-      'Here is your day plan. It is '+fmtTime(new Date())+'. '+open.length+' open tasks:\n'+lines+'\nStart with number 1.');
+      'Aaj ka plan, abhi '+fmtTime(new Date())+' baje hain. '+open.length+' kaam baqi hain:\n'+lines+'\nPehle number 1 wala karo, phir agla. Main saath hoon.':
+      'Here is your day plan. It is '+fmtTime(new Date())+'. '+open.length+' open tasks:\n'+lines+'\nStart with number 1.',['🎯','Focused']);
   }
   if(/list.*task|my tasks|mere kaam|kaam batao|tasks batao/.test(low)){
     if(!tasks.length)return R('List tasks','Task list',ur()?'Aaj koi kaam nahi likha.':'No tasks today.');
@@ -315,7 +442,7 @@ function brain(raw){
   var c=calc(text);
   if(c)return R('Calculation','Calculator',c.expr+' = '+c.val+(ur()?' — hisaab ho gaya.':''));
   if(/tumhara naam|your name|kon ho|who are you/.test(low))
-    return R('Identity','Built-in replies',ur()?'Main SA Voice Assistant hoon, aap ka bolny wala assistant. Abhi demo brain chal raha hai, asal AI baad mein connect hoga.':'I am SA Voice Assistant. I am running a demo brain right now; a real AI model connects later.');
+    return R('Identity','Personality',ur()?'Main SA Assistant hoon'+who()+', aap ke system mein rehne wala aap ka apna assistant. Abhi demo brain chal raha hai, asal AI baad mein connect hoga.':'I am SA Assistant'+who()+', your own assistant living in your system. Demo brain for now; a real AI model connects later.',['😌','Calm']);
   return null;
 }
 
@@ -329,8 +456,8 @@ function speak(text){
     var vs=speechSynthesis.getVoices();
     var v=vs.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(lang.slice(0,2))===0})[0];
     if(v)u.voice=v;
-    u.onstart=function(){$('orb').classList.add('speaking')};
-    u.onend=u.onerror=function(){$('orb').classList.remove('speaking')};
+    u.onstart=function(){$('orb').classList.add('speaking');setAvatar('speaking')};
+    u.onend=u.onerror=function(){$('orb').classList.remove('speaking');setAvatar('idle')};
     speechSynthesis.speak(u);
   }catch(e){}
 }
@@ -344,6 +471,7 @@ function ask(raw,via){
   $('transcript').textContent=text;
   addMsg('user',text);
   $('status').innerHTML='<b>Thinking…</b> steps panel dekho';
+  setAvatar('thinking');setMood('🤔','Thinking');
   var fail=$('failSwitch').checked;
   var steps=[
     {cls:'ok',icon:'✓',title:'Heard / Suna',detail:'“'+escapeHtml(text)+'” · '+(via==='mic'?'mic se':'likha hua')},
@@ -374,7 +502,11 @@ function ask(raw,via){
       steps.push({cls:outcome.indexOf('Answered')===0?'ok':'warn',icon:outcome.indexOf('Answered')===0?'✓':'!',title:'Outcome',detail:escapeHtml(outcome)+' · '+ms+' ms'});
       renderSteps(steps);
       addMsg('bot',reply);
+      if(r&&r.mood)setMood(r.mood[0],r.mood[1]);
+      else if(!r)setMood('🤔','Curious');
+      if(fail)setMood('⚠️','Alert');
       $('status').innerHTML='<b>Tap the mic</b> and speak — Urdu ya English';
+      setAvatar('idle');
       speak(reply);
       busy=false;
     },420);
@@ -397,7 +529,7 @@ $('orb').onclick=function(){
   }
   recog=new SR();recog.lang=lang;recog.interimResults=true;recog.maxAlternatives=1;
   var finalText='';
-  recog.onstart=function(){listening=true;$('orb').classList.add('listening');$('status').innerHTML='<b>Sun raha hoon…</b> bolo';$('transcript').textContent='…'};
+  recog.onstart=function(){listening=true;$('orb').classList.add('listening');setAvatar('listening');setMood('👂','Listening');$('status').innerHTML='<b>Sun raha hoon…</b> bolo';$('transcript').textContent='…'};
   recog.onresult=function(e){
     var interim='';
     for(var i=e.resultIndex;i<e.results.length;i++){
@@ -407,13 +539,13 @@ $('orb').onclick=function(){
     $('transcript').textContent=finalText||interim||'…';
   };
   recog.onerror=function(e){
-    listening=false;$('orb').classList.remove('listening');
+    listening=false;$('orb').classList.remove('listening');setAvatar('idle');
     $('status').innerHTML=e.error==='not-allowed'?
       '<b>Mic ki ijazat nahi mili.</b> Browser mein mic allow karo, ya likh kar bhejo.':
       '<b>Awaz samajh nahi ayi.</b> Dobara bolo ya likh kar bhejo.';
   };
   recog.onend=function(){
-    listening=false;$('orb').classList.remove('listening');
+    listening=false;$('orb').classList.remove('listening');if(avatarState==='listening')setAvatar('idle');
     if(finalText.trim())ask(finalText,'mic');
     else if($('status').textContent.indexOf('Sun raha')>-1)$('status').innerHTML='<b>Tap the mic</b> and speak — Urdu ya English';
   };
@@ -425,7 +557,7 @@ function setLang(l){
   lang=l;
   $('langUr').classList.toggle('on',ur());
   $('langEn').classList.toggle('on',!ur());
-  renderToday();renderChips();
+  renderToday();renderChips();renderMemory();setAvatar('idle');
 }
 $('langUr').onclick=function(){setLang('ur-PK')};
 $('langEn').onclick=function(){setLang('en-US')};
@@ -433,8 +565,8 @@ $('panelOn').onchange=function(){$('panelCard').style.display=this.checked?'':'n
 $('sendBtn').onclick=function(){var v=$('typeInput').value;$('typeInput').value='';ask(v,'type')};
 $('typeInput').addEventListener('keydown',function(e){if(e.key==='Enter')$('sendBtn').click()});
 function renderChips(){
-  var list=ur()?['Waqt kya hai','Din ka plan banao','Mera kaam likho client ko call karni hai','Mere kaam batao','25 guna 4 kitna hota hai','Madad']:
-                ['What is the time','Plan my day','Add task call the client','List my tasks','Calculate 25 times 4','Help'];
+  var list=ur()?['Waqt kya hai','Din ka plan banao','Mera kaam likho client ko call karni hai','Yaad rakho mujhe chai pasand hai','Tumhein kya yaad hai','Madad']:
+                ['What is the time','Plan my day','Add task call the client','Remember I like tea','What do you remember','Help'];
   var c=$('chips');c.innerHTML='';
   list.forEach(function(s){
     var b=document.createElement('button');b.className='chip';b.textContent=s;
@@ -447,11 +579,10 @@ if('speechSynthesis' in window)speechSynthesis.getVoices();
 /* Demo/test hooks: ?say=...&fail=1&lang=en — used for screenshots and checks */
 var q=new URLSearchParams(location.search);
 if(q.get('lang')==='en')setLang('en-US');
-addMsg('bot',ur()?'Assalam o alaikum! Mic dabao aur bolo, ya neeche koi chip dabao. “Din ka plan banao” se shuru karo.':
-                  'Hello! Tap the mic and speak, or tap a chip below. Start with “Plan my day”.');
+addMsg('bot',dayGreeting()+who()+'! Main SA Assistant hoon. '+(ur()?'Mic dabao aur bolo, ya chip dabao. Pehle apna naam batao: “Mera naam … hai”.':'Tap the mic and speak, or tap a chip. First tell me your name: “My name is …”.'));
 if(q.get('fail')==='1')$('failSwitch').checked=true;
 if(q.get('say'))setTimeout(function(){ask(q.get('say'),'type')},500);
-window.__voiceAssistant={ask:ask,tasks:function(){return tasks}};
+window.__voiceAssistant={ask:ask,tasks:function(){return tasks},memory:function(){return memory},state:function(){return avatarState}};
 })();
 </script>
 </body>
