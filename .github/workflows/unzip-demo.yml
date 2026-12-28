@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract
+      - name: Extract and commit
         run: |
           python3 << 'PY'
           import zipfile, pathlib, shutil
@@ -20,24 +20,31 @@ jobs:
               dest = zpath.parent
               print(zpath, dest)
               with zipfile.ZipFile(zpath) as z:
-                  print(z.namelist()[:20])
-                  z.extractall(dest/'_extracted')
-              ext = dest/'_extracted'
-              idx = list(ext.rglob('index.html'))
-              if idx:
-                  src = idx[0].parent
-                  for p in src.rglob('*'):
-                      if p.is_file():
-                          target = dest/p.relative_to(src)
-                          target.parent.mkdir(parents=True, exist_ok=True)
-                          shutil.copy2(p, target)
+                  names = z.namelist()
+                  print(names[:40])
+                  print('files', len(names))
+                  z.extractall(dest / '_extracted')
+              ext = dest / '_extracted'
+              if (ext / 'demos').is_dir():
+                  src = ext / 'demos'
+              elif dest.name == 'demos':
+                  src = ext
+              else:
+                  idx = list(ext.rglob('index.html'))
+                  src = idx[0].parent if idx else ext
+              for p in src.rglob('*'):
+                  if p.is_file():
+                      target = dest / p.relative_to(src)
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copy2(p, target)
+                      print('copied', target)
               shutil.rmtree(ext, ignore_errors=True)
               zpath.unlink(missing_ok=True)
           PY
-      - name: Commit extracted
-        run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
-          git diff --cached --quiet || git commit -m 'Add client demos'
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'Add Day 1 client demos 28 Dec'
+          git pull --rebase origin main
           git push
