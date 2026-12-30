@@ -3,130 +3,162 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shamsul Haq — Flask + React Web Developer</title>
-<meta name="description" content="Web developer from Pakistan building fast, reliable web apps for startups and small businesses. Python, Flask, JavaScript, React, HTML/CSS, SQLite.">
+<title>Shamsul Haq — Web Developer in Lahore, Pakistan | Flask, React, Websites &amp; Chatbots</title>
+<meta name="description" content="Shamsul Haq is a web developer in Lahore, Pakistan (remote) building Flask and React web apps, small-business websites and website chatbots. See live work: Sahula chat and Sahulat Tools.">
+<link rel="canonical" href="https://shamso143.github.io/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Shamsul Haq — Web Developer in Lahore, Pakistan">
+<meta property="og:description" content="Flask &amp; React web apps, small-business websites and website chatbots. Live work: Sahula and Sahulat Tools.">
+<meta property="og:url" content="https://shamso143.github.io/">
+<meta property="og:site_name" content="Shamsul Haq — Portfolio">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Shamsul Haq — Web Developer in Lahore, Pakistan">
+<meta name="twitter:description" content="Flask &amp; React web apps, small-business websites and website chatbots.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://shamso143.github.io/#shamsul-haq",
+      "name": "Shamsul Haq",
+      "url": "https://shamso143.github.io/",
+      "jobTitle": "Web Developer",
+      "description": "Web developer in Lahore, Pakistan (remote) building Flask and React web apps, small-business websites and website chatbots.",
+      "address": { "@type": "PostalAddress", "addressLocality": "Lahore", "addressCountry": "PK" },
+      "knowsAbout": ["Python", "Flask", "JavaScript", "React.js", "HTML", "CSS", "SQLite", "Responsive Web Design", "Android Development", "Website Chatbots"],
+      "sameAs": [
+        "https://www.linkedin.com/in/shamsul-haq-25b37a448/",
+        "https://github.com/shamso143",
+        "https://www.freelancer.com/u/shamso143",
+        "https://contra.com/shamso143",
+        "https://www.fiverr.com/users/shamas_rizvi"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://shamso143.github.io/#website",
+      "url": "https://shamso143.github.io/",
+      "name": "Shamsul Haq — Web Developer Portfolio",
+      "publisher": { "@id": "https://shamso143.github.io/#shamsul-haq" },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Who is Shamsul Haq?", "acceptedAnswer": { "@type": "Answer", "text": "Shamsul Haq is a web developer based in Lahore, Pakistan, working remotely. He builds web apps with Python, Flask and React.js, small-business websites, and website chatbots." } },
+        { "@type": "Question", "name": "What services does Shamsul Haq offer?", "acceptedAnswer": { "@type": "Answer", "text": "Three services: (1) web applications with Flask backends and React frontends, (2) fast mobile-friendly websites for small businesses, and (3) website chatbots that answer customer questions and collect enquiries." } },
+        { "@type": "Question", "name": "What has Shamsul Haq built?", "acceptedAnswer": { "@type": "Answer", "text": "Live work includes Sahula, a messaging web app with accounts, chats and groups, and Sahulat Tools, a free online tools portal. He has also built the Anti Theft Pro Android app and sample demo websites for small businesses." } },
+        { "@type": "Question", "name": "How can I hire Shamsul Haq?", "acceptedAnswer": { "@type": "Answer", "text": "Message him on LinkedIn, or hire him through Freelancer (@shamso143), Contra (shamso143) or Fiverr (shamas_rizvi). He works remotely with clients in Pakistan and abroad." } },
+        { "@type": "Question", "name": "Does Shamsul Haq work remotely?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. He is based in Lahore, Pakistan and works remotely, communicating by message and email." } }
+      ]
+    }
+  ]
+}
+</script>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #0a1128; color: #e8ecf4; line-height: 1.6; }
-  a { color: #5ea0ff; text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-  header { padding: 72px 0 48px; text-align: center; background: linear-gradient(180deg, #0d1b4c 0%, #0a1128 100%); }
-  header .badge { display: inline-block; background: #1d4ed8; color: #fff; font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 999px; margin-bottom: 18px; letter-spacing: .04em; }
-  header h1 { font-size: 44px; line-height: 1.15; margin-bottom: 12px; }
-  header h1 span { color: #5ea0ff; }
-  header p.lead { font-size: 19px; color: #b9c4da; max-width: 640px; margin: 0 auto 26px; }
-  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .btn { display: inline-block; padding: 12px 26px; border-radius: 8px; font-weight: 600; font-size: 15px; }
-  .btn-primary { background: #2563eb; color: #fff; }
-  .btn-primary:hover { background: #1d4ed8; text-decoration: none; }
-  .btn-ghost { border: 1px solid #3b4a6b; color: #e8ecf4; }
-  .btn-ghost:hover { border-color: #5ea0ff; text-decoration: none; }
-  section { padding: 48px 0; }
-  h2 { font-size: 28px; margin-bottom: 8px; }
-  .sub { color: #9aa8c4; margin-bottom: 28px; }
-  .stack { display: flex; flex-wrap: wrap; gap: 10px; }
-  .chip { background: #16213f; border: 1px solid #2a3a5f; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-  .card { background: #111c3a; border: 1px solid #24335c; border-radius: 14px; padding: 26px; }
-  .card h3 { font-size: 20px; margin-bottom: 6px; }
-  .card .tag { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5ea0ff; margin-bottom: 10px; }
-  .card p { color: #b9c4da; font-size: 15px; margin-bottom: 14px; }
-  .card .meta { font-size: 13px; color: #8b98b5; margin-bottom: 16px; }
-  .card a { font-weight: 600; }
-  .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-  .app { background: #111c3a; border: 1px solid #24335c; border-radius: 14px; padding: 26px; }
-  .app h3 { font-size: 20px; margin-bottom: 6px; }
-  .app p { color: #b9c4da; font-size: 15px; margin-bottom: 14px; }
-  .links { display: flex; flex-wrap: wrap; gap: 12px; }
-  .link-card { flex: 1 1 180px; background: #111c3a; border: 1px solid #24335c; border-radius: 12px; padding: 18px; text-align: center; font-weight: 600; color: #e8ecf4; }
-  .link-card:hover { border-color: #5ea0ff; text-decoration: none; }
-  .link-card small { display: block; font-weight: 400; color: #8b98b5; font-size: 13px; margin-top: 4px; }
-  footer { text-align: center; color: #8b98b5; font-size: 14px; padding: 36px 0 48px; border-top: 1px solid #1c2947; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:#0a1128; color:#e8ecf4; line-height:1.65; }
+  a { color:#5ea0ff; text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+  header { padding:72px 0 52px; text-align:center; background:linear-gradient(180deg,#0d1b4c 0%,#0a1128 100%); }
+  .badge { display:inline-block; background:#1d4ed8; color:#fff; font-size:13px; font-weight:600; padding:6px 14px; border-radius:999px; margin-bottom:18px; letter-spacing:.04em; }
+  h1 { font-size:42px; line-height:1.18; margin-bottom:14px; } h1 span { color:#5ea0ff; }
+  .lead { font-size:19px; color:#b9c4da; max-width:680px; margin:0 auto 28px; }
+  .cta { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:12px 26px; border-radius:8px; font-weight:600; font-size:15px; }
+  .btn-primary { background:#2563eb; color:#fff; } .btn-primary:hover { background:#1d4ed8; text-decoration:none; }
+  .btn-ghost { border:1px solid #3b4a6b; color:#e8ecf4; } .btn-ghost:hover { border-color:#5ea0ff; text-decoration:none; }
+  section { padding:46px 0; } h2 { font-size:28px; margin-bottom:8px; }
+  .sub { color:#9aa8c4; margin-bottom:26px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:20px; }
+  .card { background:#111c3a; border:1px solid #24335c; border-radius:14px; padding:26px; }
+  .card h3 { font-size:20px; margin-bottom:6px; }
+  .tag { font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#5ea0ff; margin-bottom:10px; }
+  .card p { color:#b9c4da; font-size:15px; margin-bottom:14px; }
+  .meta { font-size:13px; color:#8b98b5; margin-bottom:16px; }
+  .stack { display:flex; flex-wrap:wrap; gap:10px; }
+  .chip { background:#16213f; border:1px solid #2a3a5f; padding:8px 16px; border-radius:999px; font-size:14px; font-weight:600; }
+  .faq details { background:#111c3a; border:1px solid #24335c; border-radius:12px; padding:18px 22px; margin-bottom:12px; }
+  .faq summary { font-weight:600; cursor:pointer; font-size:16px; }
+  .faq p { color:#b9c4da; margin-top:10px; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:12px; }
+  .link-card { flex:1 1 160px; background:#111c3a; border:1px solid #24335c; border-radius:12px; padding:18px; text-align:center; font-weight:600; color:#e8ecf4; }
+  .link-card:hover { border-color:#5ea0ff; text-decoration:none; }
+  .link-card small { display:block; font-weight:400; color:#8b98b5; font-size:13px; margin-top:4px; }
+  footer { text-align:center; color:#8b98b5; font-size:14px; padding:36px 0 48px; border-top:1px solid #1c2947; }
+  @media (max-width:600px){ h1{font-size:32px} .lead{font-size:17px} }
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
     <div class="badge">Available for remote work</div>
-    <h1>Shamsul Haq<br><span>Flask + React Web Developer</span></h1>
-    <p class="lead">I build fast, reliable web apps for startups and small businesses — backends in Flask, frontends in React, delivered on deadline.</p>
+    <h1>Shamsul Haq<br><span>Web Developer in Lahore, Pakistan</span></h1>
+    <p class="lead">I build Flask &amp; React web apps, small-business websites and website chatbots — fast, mobile-friendly, and delivered on deadline.</p>
     <div class="cta">
       <a class="btn btn-primary" href="https://www.linkedin.com/in/shamsul-haq-25b37a448/">Message me on LinkedIn</a>
-      <a class="btn btn-ghost" href="#work">See my work</a>
+      <a class="btn btn-ghost" href="#work">See my live work</a>
     </div>
   </div>
 </header>
-
-<section>
+<section id="about">
   <div class="wrap">
-    <h2>What I do</h2>
-    <p class="sub">One offer: a complete web app — Flask backend, React frontend, or the full thing.</p>
+    <h2>About Shamsul Haq</h2>
+    <p class="sub">Web developer based in Lahore, Pakistan, working remotely with clients in Pakistan and abroad. I build complete products myself — backend, frontend, database and deployment — and I show live, working software instead of mockups. My family supported my web development course, and I now build for small clients while working towards a role with a larger company.</p>
     <div class="stack">
-      <span class="chip">Python</span><span class="chip">Flask</span><span class="chip">JavaScript</span><span class="chip">React</span><span class="chip">HTML / CSS</span><span class="chip">SQLite</span><span class="chip">REST APIs</span><span class="chip">Android</span>
+      <span class="chip">Python</span><span class="chip">Flask</span><span class="chip">JavaScript</span><span class="chip">React.js</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">SQLite</span><span class="chip">Responsive Web Design</span><span class="chip">Android Development</span>
     </div>
   </div>
 </section>
-
+<section id="services">
+  <div class="wrap">
+    <h2>Services</h2>
+    <p class="sub">Three clear services. Message me with what your business needs and I will reply with a plan and a fixed price before starting.</p>
+    <div class="cards">
+      <div class="card"><div class="tag">Service 1</div><h3>Web Apps — Flask &amp; React</h3><p>Complete web applications: accounts and login, dashboards, databases, REST APIs and admin panels. Flask backend, React frontend, SQLite database.</p><div class="meta">Python · Flask · React.js · SQLite</div></div>
+      <div class="card"><div class="tag">Service 2</div><h3>Small-Business Websites</h3><p>Fast, mobile-friendly websites for shops, clinics, salons, restaurants and services — with your photos, prices, map with directions, and a WhatsApp contact button.</p><div class="meta">HTML · CSS · JavaScript · Responsive design</div></div>
+      <div class="card"><div class="tag">Service 3</div><h3>Website Chatbots</h3><p>A chatbot on your website that answers common customer questions, shows prices and opening hours, and collects enquiries while you are busy.</p><div class="meta">JavaScript · Flask · <a href="https://shamso143.github.io/demos/sa-web-studio-chatbot/">See a live chatbot demo</a></div></div>
+    </div>
+  </div>
+</section>
 <section id="work">
   <div class="wrap">
-    <h2>Case studies</h2>
-    <p class="sub">Real projects, live on the web — not mockups.</p>
+    <h2>Live work &amp; case studies</h2>
+    <p class="sub">Real projects, live on the web — open them and try them yourself.</p>
     <div class="cards">
-      <div class="card">
-        <div class="tag">Messaging web app</div>
-        <h3>Sahula</h3>
-        <p>A WhatsApp-style messaging web app with chats, groups, and calls — accounts, contacts, and real-time messaging built from scratch.</p>
-        <div class="meta">Python · Flask · SQLite · JavaScript</div>
-        <a href="https://sahula.pythonanywhere.com/">Visit Sahula &rarr;</a>
-      </div>
-      <div class="card">
-        <div class="tag">Tools portal</div>
-        <h3>Sahulat Tools</h3>
-        <p>38 free online tools for everyday tasks in one fast portal — government service links, calculators, and utilities, used by real visitors.</p>
-        <div class="meta">Python · Flask · HTML / CSS · JavaScript</div>
-        <a href="https://sahulattools2.pythonanywhere.com/">Visit Sahulat Tools &rarr;</a>
-      </div>
+      <div class="card"><div class="tag">Messaging web app</div><h3>Sahula</h3><p>A WhatsApp-style messaging web app with accounts, contacts, chats and groups, built from scratch and running live.</p><div class="meta">Python · Flask · SQLite · JavaScript</div><a href="sahula-case-study.html">Read the Sahula case study &rarr;</a><br><a href="https://sahula.pythonanywhere.com/">Visit Sahula live &rarr;</a></div>
+      <div class="card"><div class="tag">Tools portal</div><h3>Sahulat Tools</h3><p>A free online tools portal — calculators and everyday utilities in one fast, mobile-friendly site.</p><div class="meta">Python · Flask · HTML / CSS · JavaScript</div><a href="https://sahulattools2.pythonanywhere.com/">Visit Sahulat Tools &rarr;</a></div>
+      <div class="card"><div class="tag">Android app</div><h3>Anti Theft Pro</h3><p>Android app to protect a lost or stolen phone: remote locate, lock and alarm commands by SMS. Tested on a real phone.</p><div class="meta">Android Development</div></div>
+      <div class="card"><div class="tag">Sample demos</div><h3>Small-Business Demo Websites</h3><p>Sample demo websites I built for small businesses — each with a moving offer ticker, logo-style name, map and chatbot. These are labelled demos, shown so you can judge the quality before hiring.</p><div class="meta">HTML · CSS · JavaScript · Chatbots</div><a href="https://shamso143.github.io/demos/sa-web-studio-chatbot/">See the chatbot demo &rarr;</a></div>
     </div>
   </div>
 </section>
-
-<section>
+<section id="faq" class="faq">
   <div class="wrap">
-    <h2>Android apps</h2>
-    <p class="sub">Built with Python-backed services and native Android.</p>
-    <div class="apps">
-      <div class="app">
-        <h3>Voice Locker</h3>
-        <p>Lock any app with your voice — open with any phrase in your own voice, no password to type.</p>
-        <a href="https://www.youtube.com/watch?v=ygGJU3Gu5JY">Watch the demo video &rarr;</a>
-      </div>
-      <div class="app">
-        <h3>Anti Theft Pro</h3>
-        <p>Protect your phone with remote locate, lock, and alarm commands sent by SMS.</p>
-      </div>
-    </div>
+    <h2>Frequently asked questions</h2>
+    <p class="sub">Real questions clients ask me.</p>
+    <details><summary>Who is Shamsul Haq?</summary><p>Shamsul Haq is a web developer based in Lahore, Pakistan, working remotely. He builds web apps with Python, Flask and React.js, small-business websites, and website chatbots.</p></details>
+    <details><summary>What services does Shamsul Haq offer?</summary><p>Three services: (1) web applications with Flask backends and React frontends, (2) fast mobile-friendly websites for small businesses, and (3) website chatbots that answer customer questions and collect enquiries.</p></details>
+    <details><summary>What has Shamsul Haq built?</summary><p>Live work includes <a href="https://sahula.pythonanywhere.com/">Sahula</a>, a messaging web app with accounts, chats and groups, and <a href="https://sahulattools2.pythonanywhere.com/">Sahulat Tools</a>, a free online tools portal. He has also built the Anti Theft Pro Android app and sample demo websites for small businesses.</p></details>
+    <details><summary>How can I hire Shamsul Haq?</summary><p>Message him on <a href="https://www.linkedin.com/in/shamsul-haq-25b37a448/">LinkedIn</a>, or hire him through Freelancer (@shamso143), Contra (shamso143) or Fiverr (shamas_rizvi). He works remotely with clients in Pakistan and abroad.</p></details>
+    <details><summary>Does Shamsul Haq work remotely?</summary><p>Yes. He is based in Lahore, Pakistan and works remotely, communicating by message and email.</p></details>
   </div>
 </section>
-
-<section>
+<section id="contact">
   <div class="wrap">
     <h2>Work with me</h2>
-    <p class="sub">I reply fast and deliver on deadline. Find me on any of these platforms.</p>
+    <p class="sub">I reply fast and deliver on deadline. Find me on any of these platforms — same name, same person.</p>
     <div class="links">
       <a class="link-card" href="https://www.linkedin.com/in/shamsul-haq-25b37a448/">LinkedIn<small>Shamsul Haq</small></a>
-      <a class="link-card" href="https://www.freelancer.com/u/shamso143">Freelancer<small>@shamso143</small></a>
-      <a class="link-card" href="https://www.fiverr.com/users/shamas_rizvi">Fiverr<small>shamas_rizvi</small></a>
-      <a class="link-card" href="https://contra.com/shamso143">Contra<small>shamso143</small></a>
       <a class="link-card" href="https://github.com/shamso143">GitHub<small>shamso143</small></a>
+      <a class="link-card" href="https://www.freelancer.com/u/shamso143">Freelancer<small>@shamso143</small></a>
+      <a class="link-card" href="https://contra.com/shamso143">Contra<small>shamso143</small></a>
+      <a class="link-card" href="https://www.fiverr.com/users/shamas_rizvi">Fiverr<small>shamas_rizvi</small></a>
     </div>
   </div>
 </section>
-
-<footer>
-  <div class="wrap">
-    Shamsul Haq — Flask + React Web Developer · Remote · Fort Abbas, Pakistan
-  </div>
-</footer>
+<footer><div class="wrap">Shamsul Haq — Web Developer · Lahore, Pakistan (remote) · Flask, React, Websites &amp; Chatbots</div></footer>
 </body>
 </html>
